@@ -1,28 +1,24 @@
-# Robotics Odyssey
+# Robotics Odyssey — 3D campus, v0.2
 
-An interactive, isometric robotics portfolio for Yichen Yao. Private draft, v0.1.
+Live website: https://yichenyyao.github.io/robotics-odyssey/
 
-## Run locally
+The root landing page presents two distinct navigation modes. `resume.html` is deliberately reserved for a future conventional portfolio. Explore opens the true full-viewport Three.js orthographic 3D world.
 
-Open `index.html` in a modern browser, or run `python3 -m http.server 8000` from the repository directory and open `http://localhost:8000`. No dependencies or external assets required.
+## Controls
+WASD / arrows (camera-relative), on-screen directional pad, E interaction, point-to-ground A* navigation on a 1m grid, minimap navigation, fast travel, zoom / rotate / reset. Right mouse drag also rotates the camera; mouse wheel zooms. Equipment and figures animate procedurally. Research demonstrations are illustrative and not measured/published algorithm outputs.
 
-## Explore
+## Custom assets
+Export Blender models to GLB with embedded textures, Y-up (glTF), meters. Place in `assets/`, then edit `assets.js` with the filename and scale/offset/rotation. A null URL keeps a procedural fallback. The slots are for player, companion, Yichen, DMU and GMU landmarks/crests, quadrupeds, humanoids, drone, manipulation arm, generic AGV and WellWit AGV. Preserve model pivot at ground level; avoid extremely high-poly geometry. Moving characters have placeholder procedural animation; imported character skeletal animation is not wired yet. Imported volumes may require updating the obstacle rectangles in world.js, and third-party meshes should have appropriate redistributable licenses.
 
-- WASD / arrow keys or on-screen controls: drive the rover.
-- Click open ground: move toward that point (with basic collision handling).
-- E: open the nearest zone.
-- Click zone markers / mission log: fast-travel and open the zone.
-- Quick portfolio: browse all sections without driving.
+## Robot asset research
+- Unitree ROS: https://github.com/unitreerobotics/unitree_ros — Go2 and G1 description meshes; convert from URDF/DAE/STL; check package-specific licenses and credit prior to redistributing.
+- Spot ROS: https://github.com/UTNuclearRoboticsPublic/spot_ros — provides a simulation description; proprietary mesh usage is called out explicitly. Use only licensed/authorized geometry, or keep the original quadruped placeholder.
+- DJI Matrice 100 simulation: https://github.com/dji-m100-ros/dji_m100_description — check model-specific licenses before conversion or redistribution.
+- DJI primitive model alternative: https://github.com/omnilink-tech/omnisim — its notice distinguishes original primitive geometry from DJI CAD; check terms and attribution.
+- WellWit: no authenticated redistributable production CAD confirmed. Use the existing generic fleet placeholder until a company-authorized model or original Blender asset is supplied.
+- School buildings, crests, and Yichen's own likeness: supplied later by the owner. Bachelor major is not verified and intentionally marked for confirmation.
 
-## Current contents
+No third-party robot meshes or logos are included in this initial 3D version. All geometry is original procedural placeholder art. Three.js is loaded from a pinned CDN. WebGL is the primary renderer; if WebGL creation fails, software.js projects the same 3D scene onto a CPU-rendered canvas as a simplified fallback.
 
-Central Hub, Academic Tower, Research Lab, Industrial Zone, Project Arena, Skills Workshop, Publication Library. Personal and research details are draft summaries; the planned demonstrations are marked as unfinished.
-
-## Roadmap
-
-- Add verified paper links, résumé, contact links and research results.
-- Add camera controls, minimap, obstacle-aware path planning and richer rover animation.
-- Expand the pursuit–evasion, coordination and resource allocation simulations.
-- Consider React Three Fiber and true 3D models after the isometric prototype is approved.
-
-No public deployment is configured in this repository.
+## Local run
+Serve the repo directory using a static HTTP server (e.g. `python3 -m http.server 8000`) and open http://localhost:8000. GitHub Pages publishes from main/root.
