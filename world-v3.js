@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {ASSETS} from './assets.js';
-import {SoftwareRenderer} from './software.js';
+import {SoftwareRenderer} from './software-v3.js';
 const $=id=>document.getElementById(id), scene=new T.Scene();
 scene.background=new T.Color('#b8d8e9');scene.fog=new T.Fog('#b8d8e9',165,310);
 let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08}catch(e){renderer=new SoftwareRenderer();console.info('WebGL unavailable; using CPU 3D renderer.')}renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));$('game').append(renderer.domElement);
