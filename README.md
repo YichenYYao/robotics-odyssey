@@ -1,8 +1,11 @@
-# Robotics Odyssey — 3D campus, v0.2
+# Robotics Odyssey — 3D campus, v0.3
 
 Live website: https://yichenyyao.github.io/robotics-odyssey/
 
 The root landing page presents two distinct navigation modes. `resume.html` is deliberately reserved for a future conventional portfolio. Explore opens the true full-viewport Three.js orthographic 3D world.
+
+## Campus layout
+The world is now approximately 174 × 180 metres (over five times the previous bounding area), with a non-rectangular park boundary, five districts, curved roads, a lake, woodland and independent facility placement/orientation. The map reflects the actual terrain, routes, stations, district boundaries and current navigation path.
 
 ## Controls
 WASD / arrows (camera-relative), on-screen directional pad, E interaction, point-to-ground A* navigation on a 1m grid, minimap navigation, fast travel, zoom / rotate / reset. Right mouse drag also rotates the camera; mouse wheel zooms. Equipment and figures animate procedurally. Research demonstrations are illustrative and not measured/published algorithm outputs.
