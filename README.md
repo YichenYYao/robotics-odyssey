@@ -5,7 +5,7 @@ Live website: https://yichenyyao.github.io/robotics-odyssey/
 The root landing page presents two distinct navigation modes. `resume.html` is deliberately reserved for a future conventional portfolio. Explore opens the true full-viewport Three.js orthographic 3D world.
 
 ## Campus layout
-The expanded roughly 250 × 290 m world has six interconnected districts: Education, Research, Industry, Arena, Skills and Recreation & Adventure Park. All districts load together. The map has ground-printed district names, irregular roads and a lake, plus original stylized robot patrols, detailed fitness studio with animated athletes, lap swimming pool, continuous alpine terrain with ski runs and chairlift, hiking trail, and 40 roaming delivery, AMR, inspection, quadruped, humanoid, wheeled-humanoid and aerial robots; all roads share continuous asphalt surfacing. The canonical website address remains https://yichenyyao.github.io/robotics-odyssey/. No version query is needed.
+The expanded roughly 374 × 462 m world has six interconnected districts: Education, Research, Industry, Arena, Skills and Recreation & Adventure Park. All districts load together. The map has ground-printed district names, irregular roads and a lake, plus original stylized robot patrols, detailed fitness studio with animated athletes, lap swimming pool, continuous alpine terrain with ski runs and chairlift, hiking trail, and 42 roaming delivery, AMR, inspection, quadruped, humanoid, wheeled-humanoid and aerial robots; all roads share continuous asphalt surfacing. The canonical website address remains https://yichenyyao.github.io/robotics-odyssey/. No version query is needed.
 
 ## Controls
 WASD / arrows; left mouse drag pans the map, right mouse drag rotates (camera-relative), on-screen directional pad (desktop); phone: tap the ground or minimap to navigate, virtual analog joystick, single-finger map pan, two-finger pinch/twist, collapsible map and touchscreen exhibit button, E interaction, point-to-ground A* navigation on a 1m grid, minimap navigation, fast travel, zoom / rotate / reset. Right mouse drag also rotates the camera; mouse wheel zooms. Equipment and figures animate procedurally. Research demonstrations are illustrative and not measured/published algorithm outputs.
@@ -27,3 +27,7 @@ No third-party robot meshes or logos are included in this initial 3D version. Al
 Serve the repo directory using a static HTTP server (e.g. `python3 -m http.server 8000`) and open http://localhost:8000. GitHub Pages publishes from main/root.
 
 Patrol model slots: go2, spot, optimus, atlas. These are stylized procedural stand-ins, not official manufacturer meshes.
+
+
+### Campus plan and future expansion
+The six districts have dedicated, separated footprints. The road graph uses deliberately shared junctions and connected sector loops; automatic spur generation was removed. Recreation contains two separate terrain meshes: a taller summit hiking trail and downhill ski mountain. All human exhibits use one shared stylized Yichen portrait (activity-specific clothing/equipment), with a single animated figure per sport; the gym figure walks between five stations. A future custom portrait/rig can replace the shared head and character factory.
