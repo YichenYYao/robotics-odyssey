@@ -1,20 +1,17 @@
-# Robotics Odyssey — 3D campus, v0.4
+# Robotics Odyssey — 3D campus, Open world campus
 
 Live website: https://yichenyyao.github.io/robotics-odyssey/
 
 The root landing page presents two distinct navigation modes. `resume.html` is deliberately reserved for a future conventional portfolio. Explore opens the true full-viewport Three.js orthographic 3D world.
 
 ## Campus layout
-The world is now approximately 174 × 180 metres (over five times the previous bounding area), with a non-rectangular park boundary, five districts, curved roads, a lake, woodland and independent facility placement/orientation. The map reflects the actual terrain, routes, stations, district boundaries and current navigation path.
-
-## Progressive exploration
-Education is visible at the entrance. Continuing inward reveals Research and Industry; traveling beyond the central district reveals Arena and Skills. No exhibit completion is required. Fast travel unlocks as districts are discovered.
+The expanded roughly 250 × 290 m world has six interconnected districts: Education, Research, Industry, Arena, Skills and Recreation & Adventure Park. All districts load together. The map has ground-printed district names, irregular roads and a lake, plus original stylized robot patrols, fitness studio, swimming pool, mountain trail and ski slope. The canonical website address remains https://yichenyyao.github.io/robotics-odyssey/. No version query is needed.
 
 ## Controls
-WASD / arrows (camera-relative), on-screen directional pad (desktop); phone: tap the ground or minimap to navigate, virtual analog joystick, single-finger camera drag, two-finger pinch/twist, collapsible map and touchscreen exhibit button, E interaction, point-to-ground A* navigation on a 1m grid, minimap navigation, fast travel, zoom / rotate / reset. Right mouse drag also rotates the camera; mouse wheel zooms. Equipment and figures animate procedurally. Research demonstrations are illustrative and not measured/published algorithm outputs.
+WASD / arrows; left mouse drag pans the map, right mouse drag rotates (camera-relative), on-screen directional pad (desktop); phone: tap the ground or minimap to navigate, virtual analog joystick, single-finger map pan, two-finger pinch/twist, collapsible map and touchscreen exhibit button, E interaction, point-to-ground A* navigation on a 1m grid, minimap navigation, fast travel, zoom / rotate / reset. Right mouse drag also rotates the camera; mouse wheel zooms. Equipment and figures animate procedurally. Research demonstrations are illustrative and not measured/published algorithm outputs.
 
 ## Custom assets
-Export Blender models to GLB with embedded textures, Y-up (glTF), meters. Place in `assets/`, then edit `assets.js` with the filename and scale/offset/rotation. A null URL keeps a procedural fallback. The slots are for player, companion, Yichen, DMU and GMU landmarks/crests, quadrupeds, humanoids, drone, manipulation arm, generic AGV and WellWit AGV. Preserve model pivot at ground level; avoid extremely high-poly geometry. Moving characters have placeholder procedural animation; imported character skeletal animation is not wired yet. Imported volumes may require updating the obstacle rectangles in world-v4.js, and third-party meshes should have appropriate redistributable licenses.
+Export Blender models to GLB with embedded textures, Y-up (glTF), meters. Place in `assets/`, then edit `assets.js` with the filename and scale/offset/rotation. A null URL keeps a procedural fallback. The slots are for player, companion, Yichen, DMU and GMU landmarks/crests, quadrupeds, humanoids, drone, manipulation arm, generic AGV and WellWit AGV. Preserve model pivot at ground level; avoid extremely high-poly geometry. Moving characters have placeholder procedural animation; imported character skeletal animation is not wired yet. Imported volumes may require updating the obstacle rectangles in world-campus.js, and third-party meshes should have appropriate redistributable licenses.
 
 ## Robot asset research
 - Unitree ROS: https://github.com/unitreerobotics/unitree_ros — Go2 and G1 description meshes; convert from URDF/DAE/STL; check package-specific licenses and credit prior to redistributing.
@@ -24,7 +21,9 @@ Export Blender models to GLB with embedded textures, Y-up (glTF), meters. Place 
 - WellWit: no authenticated redistributable production CAD confirmed. Use the existing generic fleet placeholder until a company-authorized model or original Blender asset is supplied.
 - School buildings, crests, and Yichen's own likeness: supplied later by the owner. Bachelor major is not verified and intentionally marked for confirmation.
 
-No third-party robot meshes or logos are included in this initial 3D version. All geometry is original procedural placeholder art. Three.js is loaded from a pinned CDN. WebGL is the primary renderer; if WebGL creation fails, software-v4.js projects the same 3D scene onto a CPU-rendered canvas as a simplified fallback.
+No third-party robot meshes or logos are included in this initial 3D version. All geometry is original procedural placeholder art. Three.js is loaded from a pinned CDN. WebGL is the primary renderer; if WebGL creation fails, software-campus.js projects the same 3D scene onto a CPU-rendered canvas as a simplified fallback.
 
 ## Local run
 Serve the repo directory using a static HTTP server (e.g. `python3 -m http.server 8000`) and open http://localhost:8000. GitHub Pages publishes from main/root.
+
+Patrol model slots: go2, spot, optimus, atlas. These are stylized procedural stand-ins, not official manufacturer meshes.

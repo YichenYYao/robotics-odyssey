@@ -5,5 +5,5 @@ export const ASSETS={
  player:slot(),companion:slot(),yichen:slot(),
  dmuBuilding:slot(),gmuBuilding:slot(),dmuLogo:slot(),gmuLogo:slot(),
  quadruped:slot(),humanoid:slot(),agv:slot(),wellwitAgv:slot(),
- drone:slot(),arm:slot()
+ drone:slot(),arm:slot(),go2:slot(),spot:slot(),optimus:slot(),atlas:slot()
 };
