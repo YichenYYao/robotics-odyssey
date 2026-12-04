@@ -86,14 +86,14 @@ export function buildResearch(ctx) {
  plate(sg,'FLOOD / FIRE SCENARIOS',11,14.1,16);
 
  // 02: an original, stylized humanoid reach–avoid arena.
- const pe=shell('research-pursuit','Pursuit–Evasion',127,-2,40,32,'#bd6856','PURSUIT–EVASION / REACH–AVOID','02  ·  INCOMPLETE INFORMATION','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The defender intercepts the attackers outside the guarded enclosure. This is a stylized explanatory animation, not a computed policy.',[
+ const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',127,-2,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The entire arena outside the guarded enclosure is open to attackers, while the defender intercepts them outside the protected core. This is a stylized explanatory animation, not a computed policy.',[
  ['Hidden types and beliefs','One attacker has the hidden key; the defender reasons about its identity while protecting the objective.'],
  ['Research methods','Bayesian belief updates, Monte Carlo counterfactual regret minimization (MCCFR), neural policy approximation, and information-set tree search (PUCT/UCB).'],
  ['Research data','Training samples are used in the policy approximation workflow.']]);
  const pg=pe.g;plot(pg,-9,2,-14.9,15,2.8,'DEFENDER / BELIEF',['ATTACKER A','ATTACKER B'],(i,p)=>i?1-(.25+p*.075):.25+p*.075,['#d97958','#639bbc']);
  plot(pg,8,2,-14.9,15,2.8,'POLICY / TREE SEARCH',['ACTIONS','VALUE','EXPLORATION'],(i,p)=>.26+((i*3+p)%8)*.085,['#79c7b5','#e5b76a']);
  floor(pg,0,0,36,23,'#566b77');for(let x=-16;x<=16;x+=4)stripe(pg,x,0,.035,23,'#81939d');for(let z=-10;z<=10;z+=4)stripe(pg,0,z,36,.035,'#81939d');
- stripe(pg,-12,0,10,21,'#815c59');stripe(pg,12,0,10,21,'#3b718b');
+ // The entire combat floor is neutral and open; only the core enclosure is marked.
  // A protected physical objective, not an empty circle. Guard posts leave the approach open;
  // the blue defender's entire patrol stays on the exterior side (x < 8).
  const goalX=13;floor(pg,goalX,0,8,9,'#739aa9',.26);
@@ -141,9 +141,9 @@ export function buildResearch(ctx) {
    D.legs.forEach(([l,k],j)=>{l.rotation.x=Math.sin(t*4)*(j?1:-1)*.14;k.rotation.x=.13});
    D.arms[0][0].rotation.x=-.77-.16*Math.sin(t*2.2);D.arms[0][1].rotation.x=-.7;D.arms[1][0].rotation.x=-.32;D.arms[1][1].rotation.x=-.55;
  });
- plate(pg,'ATTACKERS',-12,10,9);plate(pg,'DEFENDER',3,10,8);
+ plate(pg,'OPEN ARENA',-6,10,12);
  // 03: one combined human–multi-agent exhibit, with both publications independently accessible.
- const ht=shell('coupled','Human–Multi-Agent Systems',161,26,40,32,'#776b9c','HUMAN–MULTI-AGENT SYSTEMS','03  ·  HUMAN–AUTONOMY TEAMING','A combined research lab showing how human preferences, uncertain decisions, and shared resource constraints interact in distributed human–autonomy teaming. The two published projects remain separate research contributions.',[
+ const ht=shell('coupled','Human–Autonomy Teaming',161,26,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A combined research lab showing how human preferences, uncertain decisions, and shared resource constraints interact in distributed human–autonomy teaming. The two published projects remain separate research contributions.',[
  ['Coupled constraints · IEEE CDC 2025','Local neighbor communication and human response functions; globally coupled chance constraints are reformulated into local constraints for distributed resource allocation.'],
  ['Human preference uncertainty · IEEE L-CSS 2025','Decision field theory and maximum likelihood estimation; preference uncertainty is incorporated using a polyhedral inner approximation and decentralized saddle-point approach.'],
  ['Human-subject study','Eight participants performed 40 trials each (320 total). The five evaluated attributes were energy, safety, intelligence, reliability and pace. Peak individual prediction accuracy was 79.3%.'],
