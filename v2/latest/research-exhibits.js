@@ -144,19 +144,85 @@ export function buildResearch(ctx) {
  });
  plate(pg,'OPEN ARENA',-6,10,12);
  // 03: one combined human–multi-agent exhibit, with both publications independently accessible.
- const ht=shell('coupled','Human–Autonomy Teaming',161,26,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A combined research lab showing how human preferences, uncertain decisions, and shared resource constraints interact in distributed human–autonomy teaming. The two published projects remain separate research contributions.',[
+ const ht=shell('coupled','Human–Autonomy Teaming',161,26,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
  ['Coupled constraints · IEEE CDC 2025','Local neighbor communication and human response functions; globally coupled chance constraints are reformulated into local constraints for distributed resource allocation.'],
  ['Human preference uncertainty · IEEE L-CSS 2025','Decision field theory and maximum likelihood estimation; preference uncertainty is incorporated using a polyhedral inner approximation and decentralized saddle-point approach.'],
  ['Human-subject study','Eight participants performed 40 trials each (320 total). The five evaluated attributes were energy, safety, intelligence, reliability and pace. Peak individual prediction accuracy was 79.3%.'],
- ['Interactive demonstration','Two human operators, five autonomous agents, three task modes and local communication links. The running charts are illustrative, not experimental participant data.']]);
+ ['Manufacturing case study','Two human-operated benches and two autonomous robotic-arm cells manufacture components from one central raw-material pool. Material, energy, and time constraints couple their decisions; the system balances task allocation, safety, pace, and reliability. The workshop and charts are illustrative, not experimental participant data.']]);
  ht.st.papers=[{text:'Read CDC 2025 paper (arXiv)',url:'https://arxiv.org/abs/2504.02088'},{text:'Read IEEE L-CSS 2025 paper (PDF)',url:'https://mason.gmu.edu/~xwang64/papers/DRA_HAT.pdf'}];
  const hg=ht.g;
  plot(hg,-9.3,2,-14.9,16.6,2.8,'PREFERENCE / FIVE ATTRIBUTES',['ENERGY','SAFETY','INTELLIGENCE','RELIABILITY','PACE'],(i,p)=>.24+((i*2+p)%8)*.085,['#b898d6','#79b6cc','#e2b46c']);
- plot(hg,9.3,2,-14.9,16.6,2.8,'SHARED RESOURCE / CAPACITY',['ENERGY','TIME','TEAM CAPACITY'],(i,p)=>.47+((p+i*2)%5)*.08,['#68b3bf','#e2b768','#75b58c']);
- floor(hg,0,0,36,24,'#d9d8d2');for(let i=0;i<3;i++){let x=-11+i*11;stripe(hg,x,-6.5,9,6,['#c4d5cc','#c3c6da','#dfc8a7'][i]);plate(hg,'MODE '+(i+1),x,-9.6,7);let d=desk(hg,x,-7);d.scale.setScalar(1.3);let c=chair(hg,x,-5.3);c.scale.setScalar(1.3)}
- const team=[];for(let i=0;i<5;i++){let x=-14+i*7;let r=robot(hg,x,2,'#687da4',1.45);team.push(r);animated.push(t=>{r.position.z=2+3.7*Math.sin(t*.36+i);r.rotation.y=Math.cos(t*.36+i)>0?0:Math.PI})}
- const links=team.slice(1).map(()=>line(hg,0,0,1,0,'#5794ac',.48));animated.push(t=>links.forEach((m,i)=>{let p=team[i].position,q=team[i+1].position,dx=q.x-p.x,dz=q.z-p.z;m.position.set((p.x+q.x)/2,.48,(p.z+q.z)/2);m.scale.x=Math.hypot(dx,dz);m.rotation.y=-Math.atan2(dz,dx)}));
- kiosk(hg,-10,9.3,1.85);let human=npc(hg,9,9.3,[[9,9.3],[10,8.3],[8,8.3],[9,9.3]],true);human.scale.setScalar(1.85);human.traverse(o=>{if(o.isMesh&&o.material?.color?.getHexString()==='307d82')o.material=o.material.clone(),o.material.color.set('#9b734b')});
+ plot(hg,9.3,2,-14.9,16.6,2.8,'SHARED RESOURCE / CAPACITY',['MATERIAL STOCK','ENERGY','TIME CAPACITY'],(i,p)=>.47+((p+i*2)%5)*.08,['#68b3bf','#e2b768','#75b58c']);
+ // Original collaborative production floor: humans on the left, arms on the right,
+ // with one visibly shared material pool feeding four independent workstations.
+ floor(hg,0,0,36,24,'#d5d8d6');
+ for(const z of [-5.6,5.6]){
+   stripe(hg,-12.3,z,11,9,'#c4d4c9');stripe(hg,12.3,z,11,9,'#c2d0dc');
+   for(let x of [-17.5,-7.1,7.1,17.5])floor(hg,x,z,.12,9,'#d4b76d',.27);
+ }
+ floor(hg,0,0,6.8,21,'#9aaeb0',.23);
+ // Pooled inventory shelving and three replenishable bins. Yellow guards and open aisle.
+ const blanks=[];
+ for(let i=0;i<3;i++){
+   let z=-7.6+i*7.6;
+   b(hg,0,.48,z,5.4,.55,4.4,'#546e79');b(hg,0,.83,z,5.15,.16,4.12,'#8fa4ad');
+   for(let q of [-1,1]){b(hg,q*2.5,1.13,z,.22,.85,4.18,'#65818c');b(hg,0,1.13,z+q*1.99,4.8,.85,.22,'#65818c')}
+   for(let j=0;j<6;j++){let x=-1.55+(j%3)*1.55,zz=z-.83+Math.floor(j/3)*1.65;let part=cyl(hg,x,1.05,zz,.49,.42,'#d3b47a');blanks.push(part)}
+ }
+ for(let x of [-3.35,3.35])for(let z of [-10,10]){cyl(hg,x,.45,z,.14,.8,'#e5b84a');b(hg,x,.86,z,.32,.14,.32,'#334956')}
+ plate(hg,'SHARED RESOURCE POOL',0,11.25,10);
+ // Four conveyor branches deliver the same blank stock to the two types of workcells.
+ const feeds=[];
+ for(let z of [-5.6,5.6])for(let q of [-1,1]){
+   let xx=q*5.3;b(hg,xx,.54,z,4.5,.38,1.45,'#3b515e');for(let j=0;j<9;j++){let x=q*(3.4+j*.46);let r=cyl(hg,x,.8,z,.16,1.18,'#b4c6ca');r.rotation.x=Math.PI/2}
+   for(let k of [-1,1])b(hg,xx,.91,z+k*.68,4.5,.18,.11,'#687f89');
+   let part=cyl(hg,q*3.6,1.03,z,.41,.30,'#d7bc83');feeds.push({part,q,z});
+ }
+ animated.push(t=>{let p=Math.floor(t/2.5);blanks.forEach((m,i)=>{m.visible=(i+p)%7!==0&&(i+p)%11!==0});feeds.forEach(({part,q,z},i)=>{let u=(t*.18+i*.27)%1;part.position.x=q*(3.3+u*4.1)})});
+ // Metal blanks and finished machined parts have recognizably different geometry.
+ function gear(parent,x,y,z,r=.55){
+   let g=group(parent,x,y,z);cyl(g,0,0,0,r,.22,'#b9c8ce');
+   for(let i=0;i<10;i++){let a=i*Math.PI/5,m=b(g,(r+.04)*Math.cos(a),0,(r+.04)*Math.sin(a),.25,.24,.20,'#b9c8ce');m.rotation.y=-a}
+   cyl(g,0,.12,0,r*.28,.035,'#526876');return g
+ }
+ function workbench(x,z,color){
+   const g=group(hg,x,0,z);b(g,0,1.46,0,5.7,.22,2.5,'#d6d9d8');
+   b(g,0,1.21,0,5.5,.17,2.35,color);for(let u of [-2.5,2.5])for(let v of [-.96,.96])b(g,u,.71,v,.18,1.3,.18,'#536b76');
+   b(g,0,.48,0,5.35,.15,2.1,'#77909a');
+   b(g,-1.75,1.68,0,1.3,.23,1.34,'#7c949c');b(g,1.72,1.67,.04,1.35,.18,1.4,'#638b80');
+   return g
+ }
+ for(const [i,z] of [-5.6,5.6].entries()){
+   let x=-12.25,table=workbench(x,z,'#77988f');
+   // manual vise, steel blank, hand tool and finished gear in separate tray
+   b(table,0,1.65,0,1.22,.20,1.12,'#536d78');for(let q of [-1,1])b(table,q*.52,1.83,0,.18,.34,.88,'#738994');
+   let raw=cyl(table,0,1.87,0,.40,.30,'#d6bc86'),finished=gear(table,0,1.87,0,.43);finished.visible=false;
+   cyl(table,-1.75,1.96,0,.38,.28,'#d6bc86');gear(table,1.72,1.90,.12,.44);gear(table,1.72,1.90,-.59,.35);
+   let tool=b(table,.86,1.77,.68,.82,.13,.17,'#334c58');tool.rotation.y=.23;
+   let human=npc(hg,x,z+2.2,null,true);human.scale.setScalar(1.85);human.rotation.y=Math.PI;
+   if(i===1)human.traverse(o=>{if(o.isMesh&&o.material?.color?.getHexString()==='307d82'){o.material=o.material.clone();o.material.color.set('#b58a52')}});
+   const arms=human.children.filter(o=>o.isGroup&&Math.abs(o.position.y-1.24)<.01);
+   animated.push(t=>{let p=(t*.19+i*.4)%1;arms.forEach((arm,j)=>{arm.rotation.x=-.91-.20*Math.sin(t*4+i+j*.7);arm.rotation.z=.08*Math.sin(t*3+j)});raw.visible=p<.65;finished.visible=p>=.65});
+   plate(hg,'HUMAN WORKCELL '+(i+1),x,z+4.1,9);
+ }
+ // Robotic-arm cells with moving elbow and forearm, tool head, raw blank and finished gear.
+ function segment(parent,width,depth,color){return b(parent,0,0,0,width,1,depth,color)}
+ function stretch(m,x1,y1,x2,y2,z){m.position.set((x1+x2)/2,(y1+y2)/2,z);m.scale.y=Math.hypot(x2-x1,y2-y1);m.rotation.z=Math.atan2(-(x2-x1),y2-y1)}
+ for(const [i,z] of [-5.6,5.6].entries()){
+   let table=workbench(11.4,z,'#758fa3');b(table,0,1.72,0,1.48,.24,1.34,'#566e7b');cyl(table,-1.75,1.96,0,.38,.28,'#d6bc86');gear(table,1.72,1.90,.12,.44);gear(table,1.72,1.90,-.55,.32);
+   let fixture=cyl(table,0,1.89,0,.52,.22,'#879eaa'),raw=cyl(table,0,2.12,0,.39,.24,'#d6bc86'),finished=gear(table,0,2.06,0,.42);finished.visible=false;
+   let g=group(hg,0,0,z);
+   // Bolted base, two articulated links and wrist/tool. High-contrast robot paint.
+   b(g,15.8,.4,0,2.7,.38,2.5,'#4b6373');cyl(g,15.8,.77,0,.96,.42,'#adbfc7');cyl(g,15.8,1.19,0,.72,.65,'#c38d42');let shoulder=ball(g,15.8,1.75,0,.57,.57,.57,'#dda14b');
+   const upper=segment(g,.78,.78,'#dfa34d'),lower=segment(g,.63,.61,'#e6b368'),elbow=ball(g,0,0,0,.52,.52,.52,'#536b77'),wrist=ball(g,0,0,0,.37,.37,.37,'#516c79');
+   const head=group(g,0,0,0);cyl(head,0,-.18,0,.24,.34,'#ced9db');cyl(head,0,-.52,0,.11,.40,'#465e6d');
+   for(let q of [-1,1])b(head,q*.25,-.40,0,.12,.38,.22,'#758b94');
+   // The tool sweeps over raw stock, processing fixture and finished parts.
+   animated.push(t=>{let phase=(t*.16+i*.5)%1,xx=11.4+1.65*Math.cos(phase*2*Math.PI),yy=2.95+.7*Math.sin(phase*2*Math.PI)**2,ex=14.0+.35*Math.sin(t*.8+i),ey=4.45+.25*Math.cos(t*.8+i);
+     stretch(upper,15.8,1.75,ex,ey,0);stretch(lower,ex,ey,xx,yy,0);elbow.position.set(ex,ey,0);wrist.position.set(xx,yy,0);head.position.set(xx,yy,0);raw.visible=phase<.62;finished.visible=phase>=.62
+   });
+   plate(hg,'ROBOTIC WORKCELL '+(i+1),12.1,z+4.1,9);
+ }
  // 04: wide underwater cutaway with six distinct autonomous underwater vehicles.
  const fl=shell('flocking','Multi-Robot Systems',209,71,40,44,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
  ['Acoustic sensing','Doppler-based relative motion cues for decentralized collective motion, alignment and separation.'],
