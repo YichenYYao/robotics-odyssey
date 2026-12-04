@@ -150,7 +150,7 @@ function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1){
 // Entry gate and welcome plaza
 let chunk=beginDistrict();
 // Landmark-scale, open gateway with clear road passage, stone piers and a readable front sign.
-const entry=group(scene,0,0,30);const gateScale=1.55;entry.scale.setScalar(gateScale);
+const entry=group(scene,0,0,30);const gateScale=1.55;entry.scale.set(gateScale,1.22,gateScale);
 for(const q of [-1,1]){
  const x=q*8.35;solid(x*gateScale,30,2.5*gateScale,2.9*gateScale);box(entry,x,.30,0,3.25,.55,3.45,'#b1b9b2');box(entry,x,3.5,0,2.25,6.6,2.55,'#e5e3d9');
  box(entry,x,6.75,0,2.65,.35,2.9,'#536e71');box(entry,x,2.8,1.30,.52,3.8,.10,'#397d83');box(entry,x,1.05,1.38,1.72,.27,.12,'#d4b66b');
@@ -307,8 +307,55 @@ const sr=squatRack(gym,3.1,1.3),sb=barbell(sr,1.7,0);squatRack(gym,6.25,1.3);
 for(let z of [4.1,5.55]){box(gym,.8,.59,z,5.1,.14,.72,metal);for(let x=-1.3;x<3;x+=.8)dumbbell(gym,x,.83,z,.21,.54);for(let q of [-1,1])box(gym,.8+q*2.35,.31,z,.12,.55,.68,C.dark)}
 for(let x of [-6,-4])box(gym,x,.35,5.2,1.35,.055,2.4,'#39918e');
 // Articulated athletes: limb segments follow exercise-specific joint poses.
-function athlete(p,x,y,z,shirt=sport){let g=group(p,x,y,z),torso=group(g,0,1.04,0),head=yichenHead(g,0,1.53,0),parts=[];avatarPart(torso,'torso',{shirt});for(let i=0;i<8;i++)parts.push(cyl(g,0,0,0,i%2?.067:.082,1,i<4?C.skin:'#243f58'));let feet=[box(g,0,0,0,.18,.13,.34,C.white),box(g,0,0,0,.18,.13,.34,C.white)];let hands=[ball(g,0,0,0,.09,.095,.09,C.skin),ball(g,0,0,0,.09,.095,.09,C.skin)];function seg(m,a,b){let va=new T.Vector3(...a),vb=new T.Vector3(...b),v=vb.clone().sub(va);m.position.copy(va.add(vb).multiplyScalar(.5));m.scale.y=v.length();m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}function pose(hip,shoulder,knees,ankles,elbows,wrists){const H=new T.Vector3(...hip),Q=new T.Vector3(...shoulder),d=Q.clone().sub(H).normalize();torso.position.copy(H.clone().lerp(Q,.54));torso.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);head.position.copy(Q.clone().addScaledVector(d,.24));head.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);for(let i=0;i<2;i++){let q=i?1:-1,h=[hip[0]+q*.13,hip[1],hip[2]],sh=[shoulder[0]+q*.25,shoulder[1],shoulder[2]];seg(parts[i*2],sh,elbows[i]);seg(parts[i*2+1],elbows[i],wrists[i]);seg(parts[4+i*2],h,knees[i]);seg(parts[5+i*2],knees[i],ankles[i]);feet[i].position.set(ankles[i][0],ankles[i][1]-.025,ankles[i][2]+.064);hands[i].position.set(...wrists[i])}}return {g,pose,head}}
-const gymYichen=athlete(gym,-5.8,.70,-3.37,'#307d82'),handheld=[group(gymYichen.g),group(gymYichen.g)];handheld.forEach(g=>dumbbell(g,0,0,0,.14,.38));
+// Outfit-specific geometry remains attached to articulated limb segments during every sport pose.
+function athlete(p,x,y,z,shirt=sport,style='hiking'){
+ const gymFit=style==='gym',skiFit=style==='ski',g=group(p,x,y,z),torso=group(g,0,1.04,0),head=yichenHead(g,0,1.53,0),parts=[];
+ const top=gymFit?'#202125':skiFit?'#1e2025':shirt,pants=gymFit?'#8e9da5':skiFit?'#476cbd':'#243f58';
+ avatarPart(torso,'torso',{shirt:top,pants});
+ if(gymFit){
+  // White/cream cap, red bill, red stitched crown details, compression-shirt seams.
+  ball(head,0,.16,-.015,.248,.168,.236,'#eee9e2');
+  ball(head,0,.079,.212,.227,.035,.162,'#bc283e');ball(head,0,.327,-.01,.026,.020,.026,'#c53248');
+  for(let q of [-1,1]){rod(head,[q*.15,.075,.151],[q*.12,.245,.168],.005,'#d7d1cf');rod(torso,[q*.19,.204,.106],[q*.17,-.23,.12],.010,'#a5a8aa')}
+  box(head,0,.146,.216,.135,.032,.012,'#ba3046');
+  rod(torso,[-.07,.125,.165],[.044,.15,.165],.015,'#efefed');
+ }else if(skiFit){
+  // Black padded outer layer and high collar, with a cat-ear silhouette and ski goggles.
+  for(let i=0;i<3;i++)ball(torso,0,-.175+i*.165,.008,.295,.105,.198,i%2?'#282b31':'#222428');
+  cyl(torso,0,.286,.015,.13,.11,'#17191e');box(torso,0,-.017,.205,.023,.45,.019,'#4b4d54');
+  ball(head,0,.17,-.015,.255,.195,.238,'#1d2024');
+  for(let q of [-1,1]){let ear=mesh(head,'cone','#1d2024',q*.167,.307,-.015,.098,.17,.085);ear.rotation.z=-q*.30}
+  box(head,0,.043,.205,.35,.108,.071,'#313440');box(head,0,.044,.246,.305,.075,.019,'#477ca7');ball(head,0,-.111,.061,.208,.097,.194,'#1a1d22');
+ }
+ // Segment groups are centered between two animated joints. Local Y is normalized
+ // to the current joint-to-joint length so decorative panels never detach.
+ function limb(i){
+  let a=group(g),upper=i%2===0,arm=i<4;let radius=arm?(skiFit?.105:gymFit?.084:upper?.082:.067):(gymFit?.128:skiFit?.135:.082);
+  let color=arm?(gymFit||skiFit?top:YICHEN.skin):pants;
+  cyl(a,0,0,0,radius,1.07,color);
+  if(arm&&gymFit){for(let q of [-1,1])rod(a,[q*radius*.71,-.46,radius*.70],[q*radius*.71,.46,radius*.70],.007,'#a7a9ac')}
+  if(!arm&&gymFit){
+   const accents=['#bba1b2','#d9b6a4','#72949a','#dfd6c6','#748e75'];
+   for(let j=0;j<5;j++){let aa=(j*2.18+i*.51),yy=-.34+(j%3)*.32;let m=ball(a,Math.cos(aa)*radius*.85,yy,Math.sin(aa)*radius*.85,.073,.175,.040,accents[(i+j)%accents.length]);m.rotation.y=Math.PI/2-aa;m.rotation.z=(j%2?.42:-.34)}
+   for(let q of [-1,1])rod(a,[q*.089,-.45,.089],[q*.089,.45,.089],.007,'#d7d3c7');
+  }
+  if(!arm&&skiFit&&upper){box(a,0,.015,.13,.215,.56,.045,'#edece7');box(a,0,.30,.15,.225,.13,.047,'#436ab8');box(a,0,.27,.182,.105,.055,.017,'#6e7881')}
+  if(!arm&&skiFit&&!upper)for(let j of [-.28,.06,.28]){let c=ball(a,0,j,0,.143,.072,.14,'#4367b4');c.rotation.z=.10}
+  return a
+ }
+ for(let i=0;i<8;i++)parts.push(limb(i));
+ const feet=[],hands=[];for(let q of [-1,1]){
+  let f=group(g),shoe= gymFit?'#e9a1ae':skiFit?'#22252c':'#f1f4ef';
+  ball(f,0,.005,.03,.118,.068,.184,shoe);box(f,0,-.060,.034,.225,.035,.342,skiFit?'#17181c':'#f5f0e5');
+  if(gymFit)for(let j=0;j<3;j++)box(f,0,.052,-.035+j*.046,.075,.014,.013,'#f6e8df');
+  if(skiFit){box(f,0,.105,-.028,.204,.21,.19,'#25262c');for(let j=0;j<3;j++){box(f,0,.045+j*.058,.087-j*.029,.22,.026,.028,'#b8c2c5');box(f,q*.085,.045+j*.058,.105-j*.029,.039,.045,.035,'#d5d8d9')}}
+  feet.push(f);hands.push(ball(g,0,0,0,.09,.095,.09,skiFit?'#202328':YICHEN.skin))
+ }
+ function seg(m,a,b){let va=new T.Vector3(...a),vb=new T.Vector3(...b),v=vb.clone().sub(va);m.position.copy(va.add(vb).multiplyScalar(.5));m.scale.y=v.length();m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}
+ function pose(hip,shoulder,knees,ankles,elbows,wrists){const H=new T.Vector3(...hip),Q=new T.Vector3(...shoulder),d=Q.clone().sub(H).normalize();torso.position.copy(H.clone().lerp(Q,.54));torso.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);head.position.copy(Q.clone().addScaledVector(d,.24));head.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);for(let i=0;i<2;i++){let q=i?1:-1,h=[hip[0]+q*.13,hip[1],hip[2]],sh=[shoulder[0]+q*.25,shoulder[1],shoulder[2]];seg(parts[i*2],sh,elbows[i]);seg(parts[i*2+1],elbows[i],wrists[i]);seg(parts[4+i*2],h,knees[i]);seg(parts[5+i*2],knees[i],ankles[i]);feet[i].position.set(ankles[i][0],ankles[i][1]-.025,ankles[i][2]+.064);hands[i].position.set(...wrists[i])}}
+ return {g,pose,head}
+}
+const gymYichen=athlete(gym,-5.8,.70,-3.37,'#202125','gym'),handheld=[group(gymYichen.g),group(gymYichen.g)];handheld.forEach(g=>dumbbell(g,0,0,0,.14,.38));
 // One athlete walks down the aisles and uses each piece of equipment in sequence.
 function walkingPose(person,t,k=.30){let w=Math.sin(t*6)*k,bob=.025*Math.abs(w);person.pose([0,.84+bob,0],[0,1.37+bob,.03],[[-.14,.44,w],[.14,.44,-w]],[[-.14,.10,w*1.45],[.14,.10,-w*1.45]],[[-.31,1.04,-w],[.31,1.04,w]],[[-.31,.84,-w*1.35],[.31,.84,w*1.35]])}
 const workouts=[
@@ -347,7 +394,13 @@ const skiHeight=(x,z)=>{let r=Math.max(0,1-(x/25)**2-(z/28)**2),natural=r*(12.8+
 mountainSurface(ski,{w:52,d:56,nx:36,nz:39},skiHeight,(x,z,h)=>Math.abs(x-piste(z))<5.4&&z<24?'#f4f8fa':h>7?'#dbe7ed':h>3?'#9aadb4':h>1.2?'#789478':'#abc3a8');
 for(let [x,z,h] of [[-19,-8,3.7],[-16,-18,3.1],[17,-19,3.5],[19,-4,3.6],[17,9,3],[19,18,3],[-17,16,3.2],[-14,22,2.8],[-9,-22,2.9]])pineOn(ski,skiHeight,x,z,h,true);
 // One skier, with skis, poles, helmet and goggles, carving down the groomed slope.
-const skier=athlete(ski,0,0,-16,'#307d82');skier.g.scale.setScalar(2.8);ball(skier.head,0,.17,-.015,.235,.15,.223,'#273b4c');box(skier.head,0,.045,.202,.34,.105,.07,'#4d99bb');for(let q of [-1,1]){box(skier.g,q*.16,.055,0,.14,.065,1.63,'#c8533e');rod(skier.g,[q*.32,.08,-.43],[q*.36,.86,.22],.024,C.dark)}
+const skier=athlete(ski,0,0,-16,'#202125','ski');skier.g.scale.setScalar(2.8);
+for(let q of [-1,1]){
+ box(skier.g,q*.16,.055,0,.145,.065,1.63,'#433052');ball(skier.g,q*.16,.065,.77,.075,.037,.14,'#433052');
+ for(let j=0;j<5;j++){let m=box(skier.g,q*.16,.091,-.64+j*.12,.11,.014,.042,['#bea664','#9677a6','#cb7aa7','#6d9b9f','#ebd5b8'][j]);m.rotation.y=q*.45}
+ box(skier.g,q*.16,.097,.04,.145,.055,.30,'#bc77a5');
+ rod(skier.g,[q*.32,.08,-.43],[q*.36,.86,.22],.024,C.dark)
+}
 animated.push(t=>{let u=(t*.062)%1,z=-20+u*43,x=piste(z)+Math.sin(u*16)*3.0;skier.g.position.set(x,skiHeight(x,z)+.09,z);skier.g.rotation.y=Math.sin(u*16)*.44;skier.g.rotation.z=-Math.sin(u*16)*.14;skier.pose([0,.65,-.10],[0,1.15,.07],[[-.14,.36,.16],[.14,.36,.16]],[[-.14,.1,0],[.14,.1,0]],[[-.32,.92,.08],[.32,.92,.08]],[[-.32,.80,.16],[.32,.80,.16]])});
 for(let z=-16;z<=19;z+=5){let x=piste(z)+(Math.round(z/5)%2?3.8:-3.8),y=skiHeight(x,z);rod(ski,[x,y,z],[x,y+1.4,z],.038,C.dark);box(ski,x+.26,y+1.15,z,.48,.35,.035,Math.round(z/5)%2?C.red:C.blue)}
 let liftLine=[];for(let z=-19;z<=22;z+=8.2){let x=10.8,y=skiHeight(x,z);rod(ski,[x,y,z],[x,y+3.7,z],.14,metal);box(ski,x,y+3.7,z,1.7,.16,.26,C.dark);liftLine.push([x-.6,y+3.64,z])}for(let i=1;i<liftLine.length;i++)rod(ski,liftLine[i-1],liftLine[i],.047,C.dark);
