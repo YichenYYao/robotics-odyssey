@@ -6753,7 +6753,7 @@ moveDistrict(chunk,16,-39,-86,-92,.10,2,1.52);
 const skillsCenter=workshop.getWorldPosition(new T.Vector3());
 const skillsRight=workshop.localToWorld(new T.Vector3(1,0,0)).sub(skillsCenter);
 const skillsAzimuth=Math.atan2(-skillsRight.z,skillsRight.x)+.10;
-const skillsOverview={x:skillsCenter.x,z:skillsCenter.z,w:161,d:76};
+const skillsOverview={x:skillsCenter.x,z:skillsCenter.z,w:173,d:76};
 let framedSkill=null;
 // Hobbies: four balanced, separately modeled miniature venues.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
@@ -7105,13 +7105,16 @@ function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();p
 function frameSkills(s){
  framedSkill=s;
  overheadView();
- angle=skillsAzimuth;cameraHeight=145;cameraDistance=130;
- const single=Boolean(s.skillLab), v=single?{x:s.anchorX,z:s.anchorZ,w:48,d:35}:skillsOverview;
+ const single=Boolean(s.skillLab);
+ if(single){angle=skillsAzimuth;cameraHeight=145;cameraDistance=130}
+ else{angle=defaultAngle;cameraHeight=112;cameraDistance=165}
+ const v=single?{x:s.anchorX,z:s.anchorZ,w:48,d:35}:skillsOverview;
  const aspect=innerWidth/innerHeight, compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
  const panel=$('dialog').classList.contains('skills-detail')&&$('dialog').classList.contains('open');
  const width=panel&&!compact?1-Math.min(420,innerWidth-36)/innerWidth:single||compact?.91:.80;
  const height=panel&&compact?.48:.76;
- const fitted=Math.max(v.w/(2*aspect*width*.93),v.d/(2*height));
+ const mapWidth=!single&&!panel&&!compact?.60:width;
+ const fitted=Math.max(v.w/(2*aspect*mapWidth*.97),v.d/(2*height));
  const correction=aspect<.85?Math.min(1.85,.85/aspect):1;
  const slide=panel&&!compact?fitted*aspect*(1-width):0;
  const lift=panel&&compact?fitted*.47/Math.sin(Math.atan2(cameraHeight,cameraDistance)):0;
@@ -7127,7 +7130,13 @@ $('close').onclick=close;for(let s of stations){const b=document.createElement('
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
 $('nextLeg').onclick=()=>{close();closeMap();$('travelList').classList.remove('open');if(stage===0)go(-17,28);else if(stage===1)go(-4,-39)};
-$('start').onclick=()=>{overheadView();setZoom(35);playing=true;document.body.classList.add('playing');close();pan.set(0,0,0);focus.set(player.x,0,player.z-10);updateCamera();setTimeout(scheduleAssets,250)};
+$('start').onclick=()=>{
+ playing=true;
+ document.body.classList.add('playing');
+ close();
+ fastTravel(workshopStation);
+ setTimeout(scheduleAssets,250);
+};
 $('home').onclick=()=>{playing=false;document.body.classList.remove('playing','map-open');close();keys.clear();resetStick();clearRoute();$('travelList').classList.remove('open')};$('interact').onclick=()=>open(nearest);
 refreshStage();
 const dirs={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'};
