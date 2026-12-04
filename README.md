@@ -40,4 +40,8 @@ The education district's DMU building is now an original photograph-based Blende
 
 ### Expanded education district
 
-The two campuses occupy distinct enlarged parcels within the education district. The DMU Main Gate and library are now merged into one editable Blender campus model and exported as DMU_Campus.glb.gz. The stone gate is centered directly on the original front apron, with pedestrian passages to both sides. The library is scaled to 0.56, and the temporary GMU building to 2.05 times its former size; both parcels retain open space for future custom models. Campus approach paths connect to the existing perimeter road and fast travel frames the expanded campuses. Model configuration is in assets-dmu-unified.js.
+The two campuses occupy distinct enlarged parcels within the education district. The DMU Main Gate and library are now merged into one editable Blender campus model and exported as DMU_Campus.glb.gz. The stone gate is centered directly on the original front apron, with pedestrian passages to both sides. The library is scaled to 0.56, and Mason is now a full custom architecture model; both parcels retain open space for future custom models. Campus approach paths connect to the existing perimeter road and fast travel frames the expanded campuses. Model configuration is in assets-education.js.
+
+### Mason Square campus
+
+The Mason placeholder is replaced with an original photo-referenced Blender campus model, including the sloped silver-panel tower, green Mason Square glazed podium, connected academic wing, rounded eastern building, landscaped courtyard and angled brick-and-stone entrance monument at the right front. One material-embedded GLB is loaded at 0.57 scale. Fast travel uses a deliberately front-left oblique view based on the fourth reference photo. The main footprints, planted tree beds and monument are registered as navigation obstacles. The campus is a visual approximation, not a survey-grade reconstruction.
