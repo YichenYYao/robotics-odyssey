@@ -70,3 +70,6 @@ Additional original 3D interpretations of the DMU new library and Maritime Educa
 
 ## Campus composition refinement
 Lower 34° overview camera, aligned principal academic front elevations, varied auxiliary orientations, adjusted auxiliary proportions, enlarged school monuments at the two road crossings, and forward-mounted industrial signs. DMU New Library remodelled from three supplied reference photographs: twin brick drums, arched entry, stone portico, vertical window bays and glazed roof atrium.
+
+## Photo-guided architecture refinement
+Reference photographs supplied by Yichen informed the folded concrete Maritime Exhibition Hall with lawn terraces, the irregular polygon of the Nguyen Engineering Building traced from the floor plan, and the Johnson Center faceted entry tower and George Mason sculpture. The DMU new library is rotated further for a three-quarter view. Both university monuments now occupy the user-marked interior forecourts; Mason’s is diagonal.
