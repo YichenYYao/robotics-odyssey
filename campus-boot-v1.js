@@ -6108,7 +6108,7 @@ const ASSETS=(()=>{
 const slot=(url=null,scale=1,offset=[0,0,0],rotation=0)=>({url,scale,offset,rotation});
 const ASSETS={
  player:slot(),companion:slot(),yichen:slot(),
- dmuBuilding:slot('./assets/DMU_Campus_Signage.glb.gz',.56,[0,.23,0],0),dmuGate:slot('./assets/DMU_Main_Gate.glb.gz',1.0,[0,.03,0],0),gmuBuilding:slot('./assets/GMU_Campus_Signage.glb.gz',.57,[0,.22,0],0),dmuLogo:slot(),gmuLogo:slot(),
+ dmuBuilding:slot('./assets/DMU_Campus_Signage.glb.gz',.56,[0,.23,0],0),gmuBuilding:slot('./assets/GMU_Campus_Signage.glb.gz',.57,[0,.22,0],0),dmuLogo:slot(),gmuLogo:slot(),
  quadruped:slot(),humanoid:slot(),agv:slot(),wellwitAgv:slot(),wellwitWarehouse:slot('./assets/WellWit_Deployment_Refit.glb.gz',1,[-6,0,0],0),askmaeCenter:slot('./assets/AskMAE_Studio_Refit.glb.gz',1,[0,0,0],0),
  drone:slot(),arm:slot(),go2:slot(),spot:slot(),optimus:slot(),atlas:slot()
 };
@@ -6530,12 +6530,7 @@ function modelSlot(id,placeholder){const conf=ASSETS[id];if(!conf?.url)return;co
  }
  // A darker brushed gold finish gives the original raised Chinese inscription
  // much better contrast against the pale granite without changing the monument.
- if(id==='dmuGate'){model.traverse(o=>{if(o.isMesh&&o.material?.name==='Raised brushed gold letters'){o.material.color.set('#b07812');o.material.metalness=.12;o.material.roughness=.48}})}
- model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.authoredMesh=true;o.userData.authoredAsset=id;const n=o.name.replace(/_/g,' ');if(/Circular campus foundation/.test(n))o.userData.cpuGround=6.15;else if(/Entrance apron/.test(n))o.userData.cpuGround=6.2;else if(/Curved radial paving/.test(n))o.userData.cpuGround=6.25;else if(/Courtyard lawn/.test(n))o.userData.cpuGround=6.3;else if(/Lawn.*kerbs|Courtyard center roundel/.test(n))o.userData.cpuGround=6.4;else if(/paving joints|paving seams/.test(n))o.userData.cpuGround=6.5;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*paving$/.test(n))o.userData.cpuGround=6.15;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*joint$/.test(n))o.userData.cpuGround=6.2;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*lawn/.test(n))o.userData.cpuGround=6.25;else if(id==='askmaeCenter'&&/AskMAE floor/.test(n))o.userData.cpuGround=6.15;else if(id==='askmaeCenter'&&/AskMAE marking/.test(n))o.userData.cpuGround=6.23;else if(id==='askmaeCenter'){let root=o.parent;while(root&&root.name!=='AI_Core')root=root.parent;o.userData.authoredAsset=root?'askmae_core':'askmaeCenter'}else if(id==='wellwitWarehouse'&&/Warehouse floor/.test(n))o.userData.cpuGround=6.16;else if(id==='wellwitWarehouse'&&/Warehouse marking/.test(n))o.userData.cpuGround=6.22;else if(id==='wellwitWarehouse'){let root=o.parent;while(root&&(!/^Robot_\d+_/.test(root.name)||root.isMesh))root=root.parent;o.userData.authoredAsset=root?root.name:'wellwitWarehouse';}}});if(id==='dmuBuilding'){
- const monument=model.children.find(o=>/DMU.Main.Gate.*asset.root/i.test(o.name))||model.getObjectByName('DMU_Main_Gate__asset_root');
- if(monument)monument.visible=false;
-}
-if(id==='gmuBuilding'){
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.authoredMesh=true;o.userData.authoredAsset=id;const n=o.name.replace(/_/g,' ');if(/Circular campus foundation/.test(n))o.userData.cpuGround=6.15;else if(/Entrance apron/.test(n))o.userData.cpuGround=6.2;else if(/Curved radial paving/.test(n))o.userData.cpuGround=6.25;else if(/Courtyard lawn/.test(n))o.userData.cpuGround=6.3;else if(/Lawn.*kerbs|Courtyard center roundel/.test(n))o.userData.cpuGround=6.4;else if(/paving joints|paving seams/.test(n))o.userData.cpuGround=6.5;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*paving$/.test(n))o.userData.cpuGround=6.15;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*joint$/.test(n))o.userData.cpuGround=6.2;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*lawn/.test(n))o.userData.cpuGround=6.25;else if(id==='askmaeCenter'&&/AskMAE floor/.test(n))o.userData.cpuGround=6.15;else if(id==='askmaeCenter'&&/AskMAE marking/.test(n))o.userData.cpuGround=6.23;else if(id==='askmaeCenter'){let root=o.parent;while(root&&root.name!=='AI_Core')root=root.parent;o.userData.authoredAsset=root?'askmae_core':'askmaeCenter'}else if(id==='wellwitWarehouse'&&/Warehouse floor/.test(n))o.userData.cpuGround=6.16;else if(id==='wellwitWarehouse'&&/Warehouse marking/.test(n))o.userData.cpuGround=6.22;else if(id==='wellwitWarehouse'){let root=o.parent;while(root&&(!/^Robot_\d+_/.test(root.name)||root.isMesh))root=root.parent;o.userData.authoredAsset=root?root.name:'wellwitWarehouse';}}});if(id==='gmuBuilding'){
  const gateParts=[];model.traverse(o=>{const n=gltf.parser.associations.get(o)?.nodes;if(n!==undefined&&n>=60&&n<=80)gateParts.push(o)});
  if(gateParts.length){
   for(const child of gmuGateSite.children)child.visible=false;
@@ -6557,7 +6552,7 @@ const hobbyPlot=([x,z])=>[parkX+x*1.04,parkZ+(z+158)*1.16];
 const campus=[[-191,-115],[-171,-146],[-118,-155],[-65,-148],[-28,-139],[17,-153],[77,-175],[126,-168],[158,-135],[177,-91],[199,-43],[201,17],[190,81],[155,114],[146,153],[112,186],[59,194],[17,218],[-25,211],[-70,193],[-111,178],[-148,150],[-166,116],[-173,70],[-177,26],[-177,-34],[-189,-72]];
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
- {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:[[-134,119],[-99,91],[-54,97],[-28,109],[12,127],[48,110],[100,105],[132,123],[134,149],[97,175],[39,182],[11,195],[-38,186],[-91,172],[-128,151]],label:[-40,170]},
+ {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:[[-134,119],[-99,91],[-59,92],[-28,89],[-24,119],[12,127],[48,110],[100,105],[132,123],[134,149],[97,175],[39,182],[11,195],[-38,186],[-91,172],[-128,151]],label:[-40,170]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:[[86,-47],[124,-61],[178,-57],[192,-29],[191,31],[182,68],[145,78],[103,65],[82,44],[80,-3]],label:[154,70]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-157,-58],[-123,-64],[-87,-52],[-76,-31],[-73,13],[-79,60],[-111,80],[-149,73],[-168,45],[-170,-5]],label:[-145,58]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[[-179,-114],[-157,-138],[-114,-149],[-65,-143],[-24,-137],[-18,-111],[-23,-72],[-64,-67],[-115,-73],[-167,-73]],label:[-122,-145]},
@@ -6621,7 +6616,7 @@ moveDistrict(chunk,0,30,-3,192,.08);
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
 chunk=beginDistrict();
 const dmu=group(scene,-15,0,13),dmuAsset=group(dmu),dmuScale=.56;
-const dmuFallback=group(dmuAsset);dmuFallback.scale.setScalar(1.55);plinth(dmuFallback,0,0,17,10,C.floor);building(dmuFallback,-2,-.8,10,6,4.3,'#bc8766','tower');modelSlot('dmuBuilding',dmuAsset);
+const dmuFallback=group(dmuAsset);dmuFallback.scale.setScalar(1.55);plinth(dmuFallback,0,0,17,10,C.floor);building(dmuFallback,-2,-.8,10,6,4.3,'#bc8766','tower');box(dmuFallback,0,.86,17.5,12.1,1.7,1.5,'#c1c0b4');signText(dmuFallback,'DALIAN MARITIME UNIVERSITY',0,1.04,18.27,11.6,.83);modelSlot('dmuBuilding',dmuAsset);
 for(let t=-113;t<=113;t+=12){const a=t*Math.PI/180;solid(-15+32.7*dmuScale*Math.sin(a),13-32.7*dmuScale*Math.cos(a),3.2*dmuScale/.36,4.4*dmuScale/.36);blockers.at(-1).angle=-a}
 for(const side of [-1,1])solid(-15+side*10.2*dmuScale,13-24.7*dmuScale,7.5*dmuScale,6.6*dmuScale);
 solid(-15,13-4.3*dmuScale,2.4*dmuScale,2.2*dmuScale);
@@ -6636,7 +6631,7 @@ for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4
 const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,'My undergraduate years in Dalian, China. Pass the gold-lettered stone monument and explore the landmark library, twin brick towers, colonnade and Confucius courtyard, recreated in Blender from campus photographs.',[['Bachelor’s degree · 2023','Dalian Maritime University. Undergraduate study completed in 2023.'],['Campus landmarks','The original ring-shaped library, the new library (2022), and the Maritime Education Museum / Exhibition Hall, recreated as compact 3D interpretations.']],-15+5,13+31.6);
 dmuStation.anchorHeight=3.2;
 const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
-moveDistrict(chunk,-15,13,-76,130,-.12,0,1.45);
+moveDistrict(chunk,-15,13,-81,132,-.12,0,1.45);
 chunk=beginDistrict();
 const gmu=group(scene,15,0,12),gmuAsset=group(gmu),gmuScale=.57;
 // Model is a single editable campus: the left wedge tower, lower connected wing,
@@ -6657,13 +6652,6 @@ for(const [x,y] of [[2,-11],[12,-10],[21,-12],[6,-19],[18,-20]])gmuSolid(x,-y,4.
 // Mason Square is now a smaller side landmark; the engineering building takes center stage.
 moveDistrict(chunk,15,12,67,150,.13,0,.75);
 // Campus monuments are positioned inside their respective front courts, matching the annotated reference.
-const gateD=[-42.7655048,109.08531623],dmuGateSite=group(scene,...[gateD[0],0,gateD[1]]);
-dmuGateSite.rotation.y=.24;
-campusPaving(dmuGateSite,0,0,30,3.5);
-box(dmuGateSite,0,1.2,0,19.5,2.4,1.4,'#c1c0b4');
-signText(dmuGateSite,'DALIAN MARITIME UNIVERSITY',0,1.3,.72,17,.9);
-modelSlot('dmuGate',dmuGateSite);
-solid(...gateD,29,2.5);blockers.at(-1).angle=.24;
 const gateG=[119.11662445,176.22919723],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
 // The authored sign has an intrinsic -0.314 rad yaw; compensate to face the default camera.
 gmuGateSite.rotation.y=.554;
@@ -7000,7 +6988,7 @@ for(const st of stations){if(st.id==='gate')continue;let plaza=new T.Mesh(new T.
 paintRoads();
 // Additional real campus landmarks intentionally use the four former empty lots.
 const eduLandmarks=[
- {name:'DMU_NewLibrary',at:[14,139],size:[37,31],block:[33,25,0,0],yaw:-.13,scale:.92},
+ {name:'DMU_NewLibrary',at:[-44,102],size:[37,31],block:[33,25,0,0],yaw:-.13,scale:.84},
  {name:'DMU_ExhibitionHall',at:[-110,105],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
  {name:'GMU_NguyenEngineering',at:[99,125],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:1.5},
  {name:'GMU_JohnsonCenter',at:[106,162],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
