@@ -59,7 +59,7 @@ if(id==='gmuBuilding'){
  if(gateParts.length){
   for(const child of gmuGateSite.children)child.visible=false;
   const holder=group(gmuGateSite);holder.scale.setScalar(.95);const origin=group(holder,-29,0,-26.5);
-  for(const part of gateParts)origin.add(part);
+  for(const part of gateParts){part.traverse(o=>{if(o.isMesh)o.userData.authoredAsset="gmuGate"});origin.add(part);}
  }
 }
 for(let child of placeholder.children)child.visible=false;placeholder.add(model);if(id==='wellwitWarehouse')animateWarehouseFleet(model);if(id==='askmaeCenter'){const core=model.getObjectByName('AI_Core');if(core)animated.push(t=>{core.rotation.y=t*.13;core.position.y=3.2+Math.sin(t*1.4)*.12})}console.info('Loaded custom model:',id)},fail=e=>console.warn('Using procedural fallback for',id,e);
@@ -385,6 +385,7 @@ fetch('./assets/Campus_Landmarks_Reference.glb.gz').then(r=>{if(!r.ok)throw Erro
   node.position.set(0,0,0);node.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.authoredMesh=true;o.userData.authoredAsset=lm.name;
    if(/_paving$/.test(o.name))o.userData.cpuGround=6.15;
    if(/_joint$/.test(o.name))o.userData.cpuGround=6.2;
+   if(lm.name==="GMU_NguyenEngineering"&&/_lawn$/.test(o.name))o.userData.cpuGround=6.25;
   }});lm.fallback.visible=false;lm.root.add(node);
  }console.info('Loaded reference-based campus landmarks');
 },e=>console.warn('Landmarks fallback:',e))).catch(e=>console.warn('Landmarks fallback:',e));
@@ -475,7 +476,7 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='recreation'){pan.z=-40;setZoom(65)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.id==='gmu'){campusView(.24,47,133,10);pan.x=4;pan.z=-34;setZoom(49)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='recreation'){pan.z=-40;setZoom(65)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
 function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');$('dialog').classList.add('open');$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
 function close(){$('dialog').classList.remove('open')}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
