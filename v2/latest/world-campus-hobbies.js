@@ -459,7 +459,7 @@ const hiker=athlete(hiking,lookoutX,lookoutY+1.27,lookoutZ,'#a7aaa9','hiking');h
 hiker.pose([0,.13,-.11],[0,.72,-.05],[[-.16,.03,.36],[.16,-.04,.47]],[[-.23,-.38,.66],[.23,-.47,.72]],[[-.56,.92,.01],[.56,.94,.03]],[[-.78,1.08,.12],[.74,1.17,.09]]);
 // Lift the chin so the front of the face and sunglasses remain visible from the raised viewpoint.
 hiker.head.rotation.set(-.58,0,0);
-signText(hiking,'SHENANDOAH | SKYLINE DRIVE',-9,2.3,25,21,2.2);
+signText(hiking,'HIKING',-9,2.3,25,21,2.2);
 // Whitetail: three distinct groomed routes from a shared ridge, chairlift and lodge.
 const runX=(i,z)=>[-13.6,0,13.6][i]+(i===0?2.4:i===1?2:1.2)*Math.sin((z+18)*.12+i*.8);
 const skiHeight=(x,z)=>{let edge=Math.max(0,1-(Math.abs(x)/31)**3),rise=T.MathUtils.clamp((24-z)/45,0,1),rear=T.MathUtils.clamp((z+29)/7,0,1);return 18.3*edge*rise*rear*(.97+.06*Math.cos(x*.14)+.027*Math.sin(z*.45+x*.1))};
@@ -467,7 +467,7 @@ const slopeColor=(x,z,h)=>{let distance=Math.min(...[0,1,2].map(i=>Math.abs(x-ru
 mountainSurface(ski,{w:62,d:59,nx:52,nz:43},skiHeight,slopeColor);
 for(let i=0;i<3;i++){const pts=Array.from({length:58},(_,j)=>{let z=-22+j*45/57;return [runX(i,z),z]});surfaceStrip(ski,pts,skiHeight,7.0,'#f4f8fb')}
 for(let i=0;i<100;i++){let x=-29+rng()*58,z=-24+rng()*46,h=skiHeight(x,z);if(h<.8||[0,1,2].some(i=>Math.abs(x-runX(i,z))<4.9)||Math.abs(x-7)<2.0)continue;pineOn(ski,skiHeight,x,z,1.55+rng()*1.35,true)}
-const difficulty=['#448b62','#366eae','#303a46'],runNames=['SIDEWINDER','LIMELIGHT','EXHIBITION'];
+const difficulty=['#448b62','#366eae','#303a46'],runNames=['GREEN RUN','BLUE RUN','BLACK RUN'];
 for(let i=0;i<3;i++){let x=runX(i,-20),z=-20,y=skiHeight(x,z);rod(ski,[x-2,y,z],[x-2,y+1.8,z],.045,C.dark);box(ski,x-1.1,y+1.47,z,1.7,.65,.075,difficulty[i]);for(let zz=-13;zz<=17;zz+=7){let xx=runX(i,zz)+3.4,y=skiHeight(xx,zz);rod(ski,[xx,y,zz],[xx,y+1.15,zz],.035,C.dark);box(ski,xx+.21,y+1.02,zz,.4,.30,.06,difficulty[i])}
 signText(ski,runNames[i],runX(i,23),1.14,24.8,10.0,1.3)}
 const skier=athlete(ski,0,0,-16,'#202125','ski');skier.g.scale.setScalar(3.55);
@@ -487,19 +487,19 @@ animated.push(t=>{let cycle=t%84,i=Math.floor(cycle/28),u=cycle%28,down=u<14,ret
  skier.pose([0,.65,-.10],[0,1.15,.07],[[-.14,.36,.16],[.14,.36,.16]],[[-.14,.1,0],[.14,.1,0]],[[-.32,.92,.08],[.32,.92,.08]],[[-.32,.80,.16],[.32,.80,.16]])});
 let liftLine=[];for(let z=-20;z<=24;z+=8.6){let y=skiHeight(liftX,z);rod(ski,[liftX,y,z],[liftX,y+3.9,z],.13,metal);box(ski,liftX,y+3.9,z,1.8,.17,.27,C.dark);liftLine.push([liftX,y+3.85,z])}for(let i=1;i<liftLine.length;i++)rod(ski,liftLine[i-1],liftLine[i],.045,C.dark);
 for(let i=0;i<4;i++){let ch=group(ski);rod(ch,[0,0,0],[0,-1.15,0],.05,metal);box(ch,0,-1.27,0,1.2,.14,.53,C.blue);box(ch,0,-1.02,-.25,1.2,.49,.10,C.blue);animated.push(t=>{let u=(t*.025+i/4)%1,z=22-u*41;ch.position.set(liftX,skiHeight(liftX,z)+3.65,z)})}
-const lodge=group(ski,21,.0,24);box(lodge,0,1.25,0,10,2.5,5.1,'#987f63');for(let x of [-3.8,-1.9,0,1.9,3.8])box(lodge,x,1.36,2.58,1.3,1.35,.06,'#65858f');for(let q of [-1,1]){let r=box(lodge,0,2.91,q*1.39,10.6,.32,3.1,'#59656a');r.rotation.x=q*.34}signText(lodge,'WHITETAIL RESORT',0,3.4,2.8,9.5,1.3);
+const lodge=group(ski,21,.0,24);box(lodge,0,1.25,0,10,2.5,5.1,'#987f63');for(let x of [-3.8,-1.9,0,1.9,3.8])box(lodge,x,1.36,2.58,1.3,1.35,.06,'#65858f');for(let q of [-1,1]){let r=box(lodge,0,2.91,q*1.39,10.6,.32,3.1,'#59656a');r.rotation.x=q*.34}signText(lodge,'SKI LODGE',0,3.4,2.8,9.5,1.3);
 solid(-34,-251,47.6,37.8);solid(24,-251,43.4,41.3);
 for(let [x,z] of [[-66,-225],[-68,-195],[-3,-253],[57,-244],[65,-210],[4,-196]])tree(x,z,1.7);
 const hobbyStation=station('hobbies','Hobbies',-1,-181,C.blue,'Beyond robotics, these are four of my favorite ways to stay active and explore. The miniature venues are inspired by the places I regularly visit.',[
- ['Hiking · Shenandoah National Park / Skyline Drive','Rocky Blue Ridge overlooks, wooded ridgelines and a scenic summit trail. My avatar rests on a rock, wearing my gray sleeveless hiking top and black cap.'],
- ['Skiing · Whitetail Resort','A multi-run snow mountain inspired by Whitetail, with Sidewinder, Limelight and Exhibition runs, chairlift and base lodge. My skier cycles through the routes.'],
+ ['Hiking','Rocky overlooks, wooded ridgelines and a scenic summit trail. My avatar rests on a rock, wearing my gray sleeveless hiking top and black cap.'],
+ ['Skiing','A multi-run snow mountain with groomed trails, chairlift and base lodge. My skier cycles through the routes.'],
  ['Fitness','A two-level gym with treadmills, bikes, bench press, squat racks, dumbbells and cable equipment.'],
  ['Swimming','A cutaway indoor natatorium with lane ropes, starting blocks and freestyle swim–rest–swim laps.']
 ] ,0,-177);hobbyStation.stage=2;
 // Independent world labels remain legible at campus scale and identify the real venues.
 const hobbySigns=[
- ['Hiking · Skyline Drive',-34,17,-252],
- ['Skiing · Whitetail Resort',24,14,-265],
+ ['Hiking',-34,17,-252],
+ ['Skiing',24,14,-265],
  ['Fitness',-34,4,-186],
  ['Swimming',24,3.4,-184]
 ].map(([name,x,y,z])=>{const el=document.createElement('button');el.className='sign hobby-sign';el.textContent=name;el.onclick=()=>open(hobbyStation);$('signs').append(el);return {el,x,y,z}});
