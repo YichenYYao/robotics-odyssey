@@ -21,20 +21,23 @@ window.skillsCampus = (() => {
       states:['Base example: natural-language response.','Adapted example: structured action, object and destination.'] },
   ];
   const states = new Map();
-  function build({root,group,box,cyl,agv,animated,signText}) {
+  function build({root,group,box,cyl,agv,animated,signText,loadModels}) {
+    const mounts=new Map();
     for (const lab of labs) {
       const g=group(root,lab.x,0,lab.z), color=lab.color;
       g.scale.setScalar(2.35);
+      const fallback=group(g);
+      mounts.set(lab.id,{host:g,fallback});
       const enabled=()=>states.get(lab.id)===true;
-      box(g,0,.14,0,12,.28,9,'#d4d8ce');
+      box(fallback,0,.14,0,12,.28,9,'#d4d8ce');
       box(g,0,.33,4.3,12,.13,.24,color);
       box(g,0,.36,-4.2,11.8,.20,.24,color);
       if(lab.id==='gazebo'){
         for(const x of [-4.55,4.55]) for(const z of [-2.75,0,2.75]){
-          for(const dx of [-.63,.63])for(const dz of [-.88,.88]) box(g,x+dx,1.23,z+dz,.12,1.9,.12,'#65716a');
-          for(const y of [.52,1.19,1.82])box(g,x,y,z,1.37,.10,1.9,'#748279');
-          for(const dz of [-.46,.42])box(g,x,.83,z+dz,.82,.54,.69,'#a18461');
-          box(g,x,1.49,z-.3,.82,.50,.65,'#bf9e75');
+          for(const dx of [-.63,.63])for(const dz of [-.88,.88]) box(fallback,x+dx,1.23,z+dz,.12,1.9,.12,'#65716a');
+          for(const y of [.52,1.19,1.82])box(fallback,x,y,z,1.37,.10,1.9,'#748279');
+          for(const dz of [-.46,.42])box(fallback,x,.83,z+dz,.82,.54,.69,'#a18461');
+          box(fallback,x,1.49,z-.3,.82,.50,.65,'#bf9e75');
         }
         const crate=box(g,0,.65,0,1.2,.75,1.2,'#a47b50');
         const rover=agv(g,0,3,color), second=agv(g,-2,-3,'#a09664');
@@ -55,13 +58,13 @@ window.skillsCampus = (() => {
         const pedestal=group(g,-1.7,.96,0);
         cyl(pedestal,0,.14,0,.67,.28,color);
         const shoulder=group(pedestal,0,.42,0);
-        box(shoulder,.74,0,0,1.55,.34,.40,color);
+        box(shoulder,.74,0,0,1.55,.34,.40,'#e8eded');
         const elbow=group(shoulder,1.45,0,0);
         cyl(elbow,0,0,0,.28,.35,'#495c56');
-        box(elbow,.71,0,0,1.45,.28,.32,color);
+        box(elbow,.71,0,0,1.45,.28,.32,'#e8eded');
         const tool=group(elbow,1.37,0,0);
         for(const z of [-.27,.27])box(tool,.05,-.25,z,.18,.52,.14,'#475951');
-        const block=box(g,1.15,1.20,0,.42,.42,.42,'#c38354');
+        const block=box(g,1.15,1.20,0,.42,.42,.42,'#54c83e');
         box(g,1.65,.953,1.15,1.25,.025,1.15,'#7da192');
         const point=block.position.clone();
         animated.push(t=>{
@@ -74,15 +77,17 @@ window.skillsCampus = (() => {
           block.position.set(point.x,enabled()?point.y-.45:Math.max(1.18,point.y-.45-2.2*lift),point.z);
         });
       } else if(lab.id==='isaac'){
-        box(g,0,.81,-3.45,10,1,.2,'#849888');
+        box(fallback,0,.81,-3.45,10,1,.2,'#849888');
         for(const x of [-3.6,3.6]){
-          cyl(g,x,1.2,-2,.12,2.2,color);
-          box(g,x,2.45,-2,1.4,.55,.65,'#eff0c5');
-          box(g,x,.45,-2,.8,.3,.8,'#586c62');
+          cyl(fallback,x,1.2,-2,.12,2.2,color);
+          box(fallback,x,2.45,-2,1.4,.55,.65,'#eff0c5');
+          box(fallback,x,.45,-2,.8,.3,.8,'#586c62');
         }
         box(g,0,.5,0,6.5,.42,4,'#a9b9b3');
         const cube=box(g,-1,.99,.3,1.2,.55,1.2,'#5884a3');
         const cylinder=cyl(g,1,.97,-.3,.55,.5,'#b68a50');
+        const mobileBase=agv(g,3.65,1.5,'#ecf0eb');
+        animated.push(t=>{mobileBase.position.z=1.38+.72*Math.sin(t*.85);mobileBase.rotation.y=.24*Math.cos(t*.85)});
         const cameraRig=group(g,0,1.2,2.85);
         cyl(cameraRig,0,-.48,0,.13,.95,color);
         box(cameraRig,0,.1,0,1,.57,.60,'#405952');
@@ -96,7 +101,19 @@ window.skillsCampus = (() => {
         for(let x=-4.9;x<5;x+=1.4) box(g,x,.38,0,.74,.02,.07,'#e6cf8b');
         for(let z=-2.5;z<3;z+=.69)box(g,1.45,.39,z,1.65,.02,.33,'#ece9dc');
         for(const z of [-3.31,3.31])box(g,0,.42,z,11.5,.19,.39,'#b6b9ae');
-        const cars=[agv(g,0,-1.52,color),agv(g,0,1.57,'#a86a52')];
+        function sedan(z,paint){
+          const car=group(g,0,.39,z);
+          box(car,0,.23,0,.85,.31,1.67,paint);
+          box(car,0,.43,-.07,.67,.24,.85,'#536575');
+          box(car,0,.56,-.13,.65,.06,.67,paint);
+          for(const x of [-.40,.40])for(const end of [-.50,.50]){
+            const wheel=cyl(car,x,.16,end,.16,.12,'#30353b');
+            wheel.rotation.z=Math.PI/2;
+          }
+          for(const x of [-.28,.28])box(car,x,.28,-.84,.19,.088,.045,'#ba423c');
+          return car;
+        }
+        const cars=[sedan(-1.52,'#234a87'),sedan(1.57,'#a7463d')];
         const signal=group(g,2.6,0,-3.55);
         cyl(signal,0,1.1,0,.09,2.2,'#65766f');
         box(signal,0,2.2,0,.45,.83,.25,'#334340');
@@ -109,10 +126,10 @@ window.skillsCampus = (() => {
         });
       } else {
         for(const x of [-2.4,2.4]){
-          box(g,x,.65,0,3.25,.75,2.2,color);
-          box(g,x,1.7,-.55,2.55,1.14,.22,'#344c47');
-          box(g,x,1.7,-.41,2.25,.92,.05,lab.id==='matlab'?'#b3c4a5':'#b8acd1');
-          box(g,x,1.07,.52,1.15,.08,.39,'#4c5e57');
+          box(fallback,x,.65,0,3.25,.75,2.2,color);
+          box(fallback,x,1.7,-.55,2.55,1.14,.22,'#344c47');
+          box(fallback,x,1.7,-.41,2.25,.92,.05,lab.id==='matlab'?'#b3c4a5':'#b8acd1');
+          box(fallback,x,1.07,.52,1.15,.08,.39,'#4c5e57');
         }
         if(lab.id==='matlab'){
           const rover=agv(g,0,2.65,color);
@@ -120,12 +137,13 @@ window.skillsCampus = (() => {
           box(g,2,.35,2.65,.08,.05,1.86,'#e8e8d7');
           animated.push(t=>{const p=(t*.28)%1;rover.position.x=2-6*Math.exp(-(enabled()?7:3)*p)*Math.cos((enabled()?9:15)*p);rover.rotation.y=Math.PI/2});
         }else{
-          const traces=Array.from({length:8},(_,i)=>box(g,2.4,1.42+i*.08,-.367,1.4-(i%3)*.3,.026,.028,'#695782'));
+          const traces=Array.from({length:8},(_,i)=>box(fallback,2.4,1.42+i*.08,-.367,1.4-(i%3)*.3,.026,.028,'#695782'));
           animated.push(t=>{traces.forEach((trace,i)=>{trace.visible=i<(Math.floor(t*5)%11)&&(enabled()||i<4)})});
         }
       }
       signText(g,lab.name,0,1.00,4.32,5.2,.8);
     }
+    loadModels(mounts);
   }
 
   function scene(id, active) {

@@ -6742,7 +6742,19 @@ if(skillsCampus){
   box(workshop,x,.22,z,8,.32,14,'#829b7e');
   box(workshop,x,.45,z,7.5,.16,13.5,'#a8bf92');
  }
- skillsCampus.build({root:workshop,group,box,cyl,agv,animated,signText});
+ skillsCampus.build({root:workshop,group,box,cyl,agv,animated,signText,loadModels(mounts){
+  assetQueue.unshift({id:'skillWorkshopModels',job:async()=>{
+   const url='./assets/skill-workshop-models.glb.gz?v=1';
+   const gltf=await new GLTFLoader().parseAsync(await compressedModel(url),'');
+   for(const [id,{host,fallback}] of mounts){
+    const exhibit=gltf.scene.getObjectByName('Skill_'+id);
+    if(!exhibit)continue;
+    exhibit.traverse(obj=>{if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true}});
+    host.add(exhibit);
+    fallback.visible=false;
+   }
+  }});
+ }});
  for(const lab of skillsCampus.labs){
   const exhibit=station('skill-'+lab.id,lab.name,16+lab.x,-39+lab.z+11.2,lab.color,lab.note,[],16+lab.x,-39+lab.z);
   exhibit.anchorHeight=10;
