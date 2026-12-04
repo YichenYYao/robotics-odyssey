@@ -6553,16 +6553,17 @@ function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,
 // while staggering eastern and western districts. The recreation park remains rigid.
 function geoWarp(x,z){const k=T.MathUtils.smoothstep(z,-125,-90),xx=x+19*(1-k)+k*(12*Math.sin((z+27)/38)+.14*z+8*Math.sin(x/36)*Math.cos(z/64)),zz=z-4*(1-k)+k*(.21*x+10*Math.sin((x+23)/47)+5*Math.sin(z/35)*Math.sin(x/58));return [xx,zz]}
 function sitePoint(x,z){return geoWarp(x,z).map(v=>v*S)}
-const hobbyPlot=([x,z])=>[x*.64,-158+(z+158)*.68];
+const [parkX,parkZ]=sitePoint(57,-109);
+const hobbyPlot=([x,z])=>[parkX+x*.64*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
-const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-87,-151],[-74,-137],[-61,-166],[-53,-181],[-29,-189],[5,-194],[36,-188],[60,-175],[60,-148],[69,-121],[88,-101],[111,-79],[129,-60],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
+const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-91,-151],[-68,-127],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:scaled([[-126,19],[-104,23],[-86,22],[-49,20],[-27,17],[-21,-12],[-20,-41],[-42,-53],[-59,-60],[-80,-57],[-119,-42],[-128,-3]]),label:[-105,17]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-162,-70],[-135,-70],[-102,-73],[-45,-73],[-43,-88],[-74,-144],[-124,-155],[-186,-165],[-192,-149],[-181,-107]]),label:[-104,-132]},
- {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:scaled([[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot)),label:hobbyPlot([23,-137])}
+ {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),worldLabel:hobbyPlot([23,-137])}
 ];
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
 function terrainPoly(poly,y,color,layer=0){let shape=new T.Shape();poly.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);let m=new T.Mesh(g,mat(color));m.position.y=y;m.receiveShadow=true;m.userData.groundLayer=layer;scene.add(m);return m}
@@ -6964,7 +6965,7 @@ const hobbySigns=[
  ['Swimming',24,3.4,-184]
 ].map(([name,x,y,z])=>{const el=document.createElement('button');el.className='sign hobby-sign';el.textContent=name;el.onclick=()=>open(hobbyStation);$('signs').append(el);return {el,x,y,z}});
 // Translate the entire recreation park (including obstacles and station) as one rigid site.
-const [parkX,parkZ]=sitePoint(0,-225/1.42), hobbyScale=.85;
+const hobbyScale=.85;
 const parkOffset=parkZ+225*hobbyScale;
 const recShift=group(scene,parkX,0,parkOffset);
 recShift.scale.setScalar(hobbyScale);
@@ -6979,9 +6980,9 @@ for(const st of stations.slice(recStart.stations)){
 for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobbyScale;st.y*=hobbyScale}
 // Intentional connected road graph. Every junction has a shared named node;
 // no automatic shortest-distance spurs, no parallel duplicates, no road behind a building.
-const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],south:[-7,-103],park:[0,-125.2],westFar:[-121.87,1.55],eastFar:[103,-12],parkRear:hobbyPlot([-15,-198]),westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
+const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
 const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
-path(['entry','eduTop','eduBottom','westJ',[-19,12],[-22,-8],[-24,-23],'center','lower',[-2,-74],[-1,-85],'south','park'],6);
+path(['entry','eduTop','eduBottom','westJ',[-19,12],[-22,-8],[-24,-23],'center','lower',[14,-70],[37,-78],[56,-82],'parkApproach'],6);
 path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic'],4.8);
 path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
 path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
@@ -6991,8 +6992,10 @@ path(['westFar',[-99.12,-2.59],[-66.48,-18.65],[-46.93,-30.45],[-35.56,-40.26],[
 path(['lower',[-28,-51],[-52,-63],[-71,-67],[-94,-67],[-109,-67],[-128,-65],[-126,-46],[-120.65,-25.61],'westFar'],4.8);
 // The southeast road follows the green edge of the central square.
 path(['lower',[16,-60],[42,-57],[65,-49],[85,-44],'eastJ'],5.3);
-path(['park',...[[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194]].map(hobbyPlot),'parkRear'],4.6);
-path(['parkRear',...[[25,-200],[55,-192],[72,-172],[71,-145],[49,-132],[23,-129]].map(hobbyPlot),'park'],4.6);
+const parkFront=hobbyPlot([0,-125.2]),parkRear=hobbyPlot([-15,-198]);
+curvedRoad([sitePoint(...roadNodes.parkApproach),parkFront],5.1);
+curvedRoad([parkFront,...[[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194]].map(hobbyPlot),parkRear],4.6);
+curvedRoad([parkRear,...[[25,-200],[55,-192],[72,-172],[71,-145],[49,-132],[23,-129]].map(hobbyPlot),parkFront],4.6);
 path(['eastFar','eastJ'],5);
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
 for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
@@ -7057,13 +7060,13 @@ for(const radius of [18,25,29]){
  const band=new T.Mesh(new T.RingGeometry(radius,radius+.19,64),mat('#b1ad9e'));
  band.rotation.x=-Math.PI/2;band.position.y=.082;band.receiveShadow=true;band.userData.groundLayer=6.15;square.add(band);
 }
-disk(square,0,0,6.6,'#a8aaa0',.095);
-disk(square,0,0,5.7,'#739bac',.11);
-disk(square,0,0,2.65,'#c2c8bd',.13);
-cyl(square,0,.52,0,2.15,.86,'#dad4c1');
+disk(square,0,0,11.3,'#a8aaa0',.095);
+disk(square,0,0,10.4,'#739bac',.11);
+disk(square,0,0,4.6,'#c2c8bd',.13);
+cyl(square,0,.73,0,4,1.35,'#dad4c1');
 const centerpiece=arm(square,0,0);
-centerpiece.position.y=1;centerpiece.scale.setScalar(2.1);
-solid(squareX,squareZ,9.5,9.5);
+centerpiece.position.y=1.42;centerpiece.scale.setScalar(7.3);
+solid(squareX,squareZ,21,21);
 for(const [x,z,r] of [[-24,-13,3.5],[17,-22,3.6],[26,6,3.65],[-14,23,3.25]]){
  disk(square,x,z,r,'#a4b386',.105);
  localTree(square,x,z,2.35);
@@ -7073,13 +7076,6 @@ for(const [x,z,r] of [[-24,-13,3.5],[17,-22,3.6],[26,6,3.65],[-14,23,3.25]]){
 for(const [x,z,yaw] of [[-7,-30,.20],[14,23,-.48],[-24,8,1.45],[27,-11,-.8]]){
  localBench(square,x,z,yaw);localBench(square,x+2.8*Math.cos(yaw),z-2.8*Math.sin(yaw),yaw);
 }
-// Flush pedestrian approaches meet the road edge and the lakeside green.
-for(const [x,z,x2,z2] of [[-32,3,-49,3],[14,29,20,46],[-9,-30,-12,-44]]){
- const dx=x2-x,dz=z2-z,m=box(square,(x+x2)/2,.078,(z+z2)/2,4.6,.04,Math.hypot(dx,dz),'#d6d1be');
- m.rotation.y=Math.atan2(dx,dz);m.castShadow=false;m.userData.groundLayer=6.07;
-}
-const plazaStation=station('plaza','Central Plaza',squareX-11,squareZ+13,C.sage,'An open square beside the lake, with walking routes to the surrounding districts.',[],squareX,squareZ);
-plazaStation.anchorHeight=8;
 // Nature in the inter-district spaces, not a uniform border. Keep all paths and facilities clear.
 let seed=815;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>pointIn(x,z,d.poly))&&!pointIn(x,z,squareOutline)}
@@ -7089,11 +7085,11 @@ for(const [cx,cz,n,sx,sz] of [[-63,73,13,15,9],[19,70,15,27,12],[65,46,12,13,17]
 for(const r of routes.slice(0,8)){for(let i=5;i<r.points.length;i+=12){let a=r.points[i],b=r.points[i-1],dx=a[0]-b[0],dz=a[1]-b[1],n=Math.hypot(dx,dz)||1,x=a[0]-dz/n*(r.width/2+1.1),z=a[1]+dx/n*(r.width/2+1.1);if(!stations.some(s=>Math.hypot(s.x-x,s.z-z)<9)&&!routes.some(other=>other!==r&&other.points.some(([u,v])=>Math.hypot(x-u,z-v)<other.width/2+1.5))){lamp(x,z);if(i%3===2)bench(x-dz/n,z+dx/n,Math.atan2(dx,dz))}}}
 for(const [x,z] of scaled([[-12,14],[-10,4],[5,-3],[16,8],[12,23],[-4,26]])){if(clearLandscape(x,z)){tree(x,z,1.1);solid(x,z,.55,.55);ball(scene,x+1,.25,z-1,.6,.3,.5,'#a39b83')}}
 // District wayfinding signs on free-standing posts; separate from exhibit stations.
-for(const [label,x,z,color,level] of [['ACADEMIC DISTRICT',-8,74,C.sage,0],['RESEARCH DISTRICT',34,30,C.teal,1],['INDUSTRIAL DISTRICT',-40,32,C.yellow,1],['SKILLS WORKSHOP',-32,-58,C.blue,2],['HOBBIES · ACTIVE LIFE',-10,-132,C.blue,2]]){
+for(const [label,x,z,color,level] of [['ACADEMIC DISTRICT',-8,74,C.sage,0],['RESEARCH DISTRICT',34,30,C.teal,1],['INDUSTRIAL DISTRICT',-40,32,C.yellow,1],['SKILLS WORKSHOP',-32,-58,C.blue,2]]){
  const [sx,sz]=sitePoint(x,z);const g=group(scene,sx,0,sz);g.userData.stage=level;for(let dx of [-2.6,2.6])cyl(g,dx,1.2,0,.11,2.4,C.dark);box(g,0,2.3,0,5.9,1.12,.2,color);signText(g,label,0,2.3,.12,5.7,.85)
 }
 // Ground labels use a transparent texture: readable as printed landscape markings.
-function districtMark(d){const [x,z]=sitePoint(...d.label);const c=document.createElement('canvas');c.width=1024;c.height=240;const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 106px sans-serif';ctx.fillStyle='#f8fcf2d9';ctx.strokeStyle='#334c43a8';ctx.lineWidth=4;ctx.strokeText(d.name,512,87,955);ctx.fillText(d.name,512,87,955);ctx.font='bold 38px sans-serif';ctx.fillStyle='#36564bba';ctx.fillText(d.subtitle,512,177,950);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(23,5.4),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x,.195,z);m.userData.groundLayer=7;m.renderOrder=800;scene.add(m)}
+function districtMark(d){const [x,z]=d.worldLabel??sitePoint(...d.label);const c=document.createElement('canvas');c.width=1024;c.height=240;const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 106px sans-serif';ctx.fillStyle='#f8fcf2d9';ctx.strokeStyle='#334c43a8';ctx.lineWidth=4;ctx.strokeText(d.name,512,87,955);ctx.fillText(d.name,512,87,955);ctx.font='bold 38px sans-serif';ctx.fillStyle='#36564bba';ctx.fillText(d.subtitle,512,177,950);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(23,5.4),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x,.195,z);m.userData.groundLayer=7;m.renderOrder=800;scene.add(m)}
 for(const d of districts)districtMark(d);
 // Original stylized road-going robots, with replaceable GLB model slots.
 function patrolDog(color,style){const g=group(scene);box(g,0,.99,0,.77,.45,1.85,color);box(g,0,1.24,0,.65,.12,1.52,C.dark);box(g,0,.93,.98,.55,.42,.43,C.dark);ball(g,0,.99,1.2,.17,.14,.09,C.glass);const legs=[];for(const x of [-.38,.38])for(const z of [-.67,.67]){let l=group(g,x,.91,z);ball(l,0,0,0,.16,.16,.16,C.dark);rod(l,[0,0,0],[0,-.35,.16],.11,color);rod(l,[0,-.35,.16],[0,-.78,-.03],.075,C.dark);ball(l,0,-.78,-.03,.14,.08,.13,C.black);legs.push(l)}return {g,animate:t=>legs.forEach((l,i)=>l.rotation.x=Math.sin(t*8+(i%2===Math.floor(i/2)?0:Math.PI))*.36)}}
@@ -7140,7 +7136,7 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='plaza'){angle=defaultAngle;pan.set(squareX-player.x,0,squareZ-player.z+9);setZoom(45)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
 function narrowViewportScale(aspect){return aspect<.85?Math.min(1.85,.85/aspect):1}
 function overviewHalfHeight(aspect,compact){
  return Math.max(skillsOverview.w/(2*aspect*(compact?.91:.68)*.97),skillsOverview.d/(2*.76));
@@ -7168,7 +7164,7 @@ function close(){const dialog=$('dialog');const skillPanel=dialog.classList.cont
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
 function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}$('stage').textContent='OPEN WORLD · CAMPUS MAP';$('nextLeg').hidden=true;}
 function advanceStage(){}
-$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);if(s.id!=='skills'&&s.id!=='plaza')open(s)};$('travelList').append(b)}
+$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);if(s.id!=='skills')open(s)};$('travelList').append(b)}
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
 $('nextLeg').onclick=()=>{close();closeMap();$('travelList').classList.remove('open');if(stage===0)go(-17,28);else if(stage===1)go(-4,-39)};
@@ -7225,7 +7221,7 @@ function drawMap(){
  poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)poly(d.poly,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');poly(squareOutline,'#d7cbb2','#a29b7e');
  for(const r of routes){mc.beginPath();r.points.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.lineWidth=r.kind==='road'?5:2;mc.lineCap='round';mc.lineJoin='round';mc.strokeStyle='#f4efe3';mc.stroke()}
  if(route.length){mc.beginPath();mc.moveTo(mx(player.x),mz(player.z));for(const [x,z] of route)mc.lineTo(mx(x),mz(z));mc.strokeStyle='#197b96';mc.lineWidth=2.3;mc.stroke()}
- for(const d of districts){let [x,z]=sitePoint(...d.label);mc.font='bold 13px sans-serif';mc.textAlign='center';mc.strokeStyle='#f7f9ef';mc.lineWidth=3;mc.strokeText(d.name,mx(x),mz(z));mc.fillStyle='#345344';mc.fillText(d.name,mx(x),mz(z))}
+ for(const d of districts){let [x,z]=d.worldLabel??sitePoint(...d.label);mc.font='bold 13px sans-serif';mc.textAlign='center';mc.strokeStyle='#f7f9ef';mc.lineWidth=3;mc.strokeText(d.name,mx(x),mz(z));mc.fillStyle='#345344';mc.fillText(d.name,mx(x),mz(z))}
  for(const s of stations){if(s.stage>stage)continue;mc.fillStyle=s.color;mc.beginPath();mc.arc(mx(s.x),mz(s.z),visited.has(s.id)?7:4.5,0,Math.PI*2);mc.fill();mc.strokeStyle='#fff';mc.lineWidth=1.5;mc.stroke()}
  if(Math.hypot(pan.x,pan.z)>2){mc.strokeStyle='#567b8a';mc.lineWidth=2;mc.strokeRect(mx(focus.x+pan.x)-9,mz(focus.z+pan.z)-7,18,14)}
  mc.fillStyle='#126078';mc.beginPath();mc.arc(mx(player.x),mz(player.z),6,0,6.3);mc.fill();mc.strokeStyle='white';mc.lineWidth=2.5;mc.stroke()
