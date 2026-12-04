@@ -6555,14 +6555,14 @@ function geoWarp(x,z){const k=T.MathUtils.smoothstep(z,-125,-90),xx=x+19*(1-k)+k
 function sitePoint(x,z){return geoWarp(x,z).map(v=>v*S)}
 const hobbyPlot=([x,z])=>[x*.64,-158+(z+158)*.68];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
-const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-183,-112],[-158,-137],[-110,-145],[-74,-137],[-61,-166],[-53,-181],[-29,-189],[5,-194],[36,-188],[60,-175],[77,-158],[91,-143],[114,-128],[136,-98],[133,-67],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
+const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-87,-151],[-74,-137],[-61,-166],[-53,-181],[-29,-189],[5,-194],[36,-188],[60,-175],[77,-158],[91,-143],[114,-128],[136,-98],[133,-67],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:scaled([[-126,19],[-104,23],[-86,22],[-49,20],[-27,17],[-21,-12],[-20,-41],[-42,-53],[-59,-60],[-80,-57],[-119,-42],[-128,-3]]),label:[-105,17]},
  {name:'PROJECT ARENA',subtitle:'ALGORITHM TEST FIELD',stage:2,color:'#b0ba95',map:'#a75c46',poly:scaled([[30,-55],[54,-48],[102,-52],[115,-76],[105,-103],[81,-116],[43,-110],[29,-88]]),label:[80,-92]},
- {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-163,-76],[-135,-70],[-102,-74],[-54,-74],[-42,-89],[-48,-125],[-91,-139],[-142,-139],[-173,-118],[-173,-96]]),label:[-104,-132]},
+ {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-162,-70],[-135,-70],[-102,-73],[-45,-73],[-43,-88],[-74,-144],[-124,-155],[-186,-165],[-192,-149],[-181,-107]]),label:[-104,-132]},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:scaled([[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot)),label:hobbyPlot([23,-137])}
 ];
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
@@ -6592,8 +6592,8 @@ function paintRoads(){
  }});
 }
 function beginDistrict(){return {objects:scene.children.length,blockers:blockers.length,stations:stations.length}}
-function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1){
- const [wx,wz]=sitePoint(x,z),[tx,tz]=sitePoint(x+Math.sin(angle),z+Math.cos(angle));angle=Math.atan2(tx-wx,tz-wz);x=wx;z=wz;const items=scene.children.slice(begin.objects),root=group(scene,x,0,z),inner=group(root,-ox,0,-oz);root.rotation.y=angle;root.scale.setScalar(scale);root.userData.stage=level;for(let item of items)inner.add(item);
+function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1,worldAngle){
+ const [wx,wz]=sitePoint(x,z),[tx,tz]=sitePoint(x+Math.sin(angle),z+Math.cos(angle));angle=worldAngle??Math.atan2(tx-wx,tz-wz);x=wx;z=wz;const items=scene.children.slice(begin.objects),root=group(scene,x,0,z),inner=group(root,-ox,0,-oz);root.rotation.y=angle;root.scale.setScalar(scale);root.userData.stage=level;for(let item of items)inner.add(item);
  const convert=(px,pz)=>[x+scale*(Math.cos(angle)*(px-ox)+Math.sin(angle)*(pz-oz)),z+scale*(-Math.sin(angle)*(px-ox)+Math.cos(angle)*(pz-oz))];
  for(let b of blockers.slice(begin.blockers)){[b.x,b.z]=convert(b.x,b.z);b.angle=(b.angle||0)+angle;b.w*=scale;b.d*=scale}
  for(let s of stations.slice(begin.stations)){[s.x,s.z]=convert(s.x,s.z);[s.anchorX,s.anchorZ]=convert(s.anchorX,s.anchorZ);s.stage=level}
@@ -6752,7 +6752,7 @@ if(skillsCampus){
 }
 const workshopStation=station('skills','Skills Workshop',16,-6,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-6);
 workshopStation.anchorHeight=4.5;
-moveDistrict(chunk,16,-39,-103,-102,.10,2,1.52);
+moveDistrict(chunk,16,-39,-103,-102,.10,2,1.52,-.197);
 const skillsCenter=workshop.getWorldPosition(new T.Vector3());
 const skillsRight=workshop.localToWorld(new T.Vector3(1,0,0)).sub(skillsCenter);
 const skillsAzimuth=Math.atan2(-skillsRight.z,skillsRight.x)+.10;
