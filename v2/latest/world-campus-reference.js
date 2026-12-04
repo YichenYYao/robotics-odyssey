@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {ASSETS} from './assets-campus-refit.js';
+import {buildResearch} from './research-exhibits.js?v=research-campus-1';
 import {SoftwareRenderer} from './software-campus-perspective.js';
 const $=id=>document.getElementById(id), scene=new T.Scene();
 scene.background=new T.Color('#b8d8e9');scene.fog=new T.Fog('#b8d8e9',520,900);
@@ -175,30 +176,8 @@ solid(...gateG,22,6.2);blockers.at(-1).angle=.24;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
 const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
 gmuStation.stage=0;gmuStation.anchorHeight=2.2;
-// Research district: open-front, cutaway labs, each genuinely modeled in 3D.
-chunk=beginDistrict();
-const lab=facility('lab',-16,-2,23,16,C.teal,'RESEARCH LAB','Autonomy · Intelligence · Robotics');
-const comp=desk(lab,-7,-4);chair(lab,-7,-2.7);solid(-23,-6,2.5,1);
-const comp2=desk(lab,-3.8,-4);chair(lab,-3.8,-2.7);solid(-19.8,-6,2.5,1);
-const dog1=dog(lab,-7,2);modelSlot('quadruped',dog1);const man=humanoid(lab,-2,2.4);modelSlot('humanoid',man);modelSlot('arm',arm(lab,6,-4));modelSlot('drone',drone(lab,7,1));const agv1=agv(lab,3,3);modelSlot('agv',agv1);
-box(lab,3,.27,-2,5,.12,3.5,C.violet);for(let i=0;i<4;i++)box(lab,1.4+i*.95,.35,-2,0.55,.12,.6,C.white);const researcher=npc(lab,-7,-2.2,[[-7,-2.2],[-7,1],[-2,2], [5,-3],[3,3]]);modelSlot('yichen',researcher);
-for(let i=0;i<3;i++){box(lab,-1+i*2.2,.43,-5.7,1.3,.5,.7,C.sage);ball(lab,-1+i*2.2,.83,-5.7,.18,.2,.18,C.yellow)}
-// A separate pursuit-evasion tabletop in the research lab; 3 animated agents and goal zone.
-box(lab,1,.26,5.65,6,.12,3,C.blue);for(let i=0;i<=6;i++)box(lab,-2+i,.34,5.65,.035,.02,3,C.white);for(let j=0;j<=3;j++)box(lab,1,.34,4.15+j,6,.02,.035,C.white);
-const labPursuers=[agv(lab,-.8,5.1,C.red),agv(lab,1,6,C.red)],labDefender=agv(lab,2.8,5.4,C.sage);[...labPursuers,labDefender].forEach(r=>r.scale.setScalar(.53));ring(lab,3,.36,6,.47,C.sage,.06);animated.push(t=>{labPursuers[0].position.x=-.8+Math.sin(t*.72)*.6;labPursuers[1].position.z=5.7+Math.cos(t*.82)*.65;labDefender.position.x=2.15+Math.cos(t*.73)*.75});
-station('research-pursuit','Pursuit–Evasion Research',-10,7,C.red,'An independent three-robot tabletop shows a two-attacker, one-defender reach–avoid scenario. This is an illustrative animation, not a computed policy.',[['Multi-agent pursuit–evasion','Incomplete-information strategic planning using Bayesian beliefs, Monte Carlo CFR and information-set tree search.']],-15,3.7);
-station('lab','Robotics & AI Lab',-16,7,C.teal,'An open robotics laboratory with workstations, a quadruped, humanoid, manipulator, drone and AGV. The animated researcher and equipment are original prototype meshes.',[['AI and intelligent systems','A workstation area for AI modeling and future large-model experiments.'],['Physical robotics','Robot testing, sensor integration and control research. The character moves between debugging equipment and computer work.']],-16,-1);
-moveDistrict(chunk,-16,-2,58,12,-.14,1);
-// Resource allocation and human autonomy teaming, visible scenes not generic boxes.
-chunk=beginDistrict();
-const team=facility('team',16,-2,23,16,C.violet,'HUMAN–AUTONOMY LAB','Coupled resources · Preference uncertainty');
-const op=npc(team,-5,-2,[[-5,-2],[-5,1],[-1,0],[3,0]]);modelSlot('yichen',op);desk(team,-5,-4);chair(team,-5,-2.8);solid(11,-6,2.5,1);
-box(team,2,.26,1,12,.13,7.3,'#bbcbc5');for(let i=0;i<=6;i++)box(team,-4+i*2,.345,1,.045,.025,7,'#6e9395');for(let i=0;i<=4;i++)box(team,2,.345,-2.5+i*1.75,12,.025,.045,'#6e9395');
-const ma=[];for(let i=0;i<5;i++){const r=agv(team,-2+i*2,1,i%2?C.violet:C.teal);ma.push(r);animated.push(t=>{r.position.x=-2+i*2+Math.sin(t*.67+i)*.58;r.position.z=1+Math.cos(t*.6+i)*2;r.rotation.y=t*.19+i})}
-for(let i=0;i<3;i++){cyl(team,7,.63,-3+i*1.4,.42,.75,C.yellow);ring(team,7,.27,-3+i*1.4,.65,C.dark,.045)}
-station('coupled','Coupled Resource Allocation',10,7,C.violet,'A shared-resource floor: several mobile robots coordinate tasks under coupled limits. The moving agents are a stylized illustration rather than a live solver result.',[['Distributed Resource Allocation for Human-Autonomy Teaming under Coupled Constraints','IEEE CDC 2025. Distributed coordination for shared constraints and feasible resource allocation.']],12,0);
-station('preference','Human Preference Uncertainty',22,7,C.red,'A human operator works alongside autonomous robots. The terminal represents estimation and preference-aware decisions.',[['Distributed Resource Allocation for Human–Autonomy Teaming with Human Preference Uncertainty','IEEE L-CSS 2025. Preference modeling, parameter estimation, and human-in-the-loop experiments for uncertainty-aware allocation.']],19,-1);
-moveDistrict(chunk,16,-2,86,-12,.16,1);
+// Research campus: six independently placed, interactive 3D exhibits.
+buildResearch({T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated});
 // Industrial district.
 chunk=beginDistrict();
 // Dedicated warehouse site; 44 x 30 m, open front and structural roof cutaway.
@@ -249,7 +228,7 @@ const arena=facility('arena',-16,-39,23,15,C.red,'PROJECT ARENA','Multi-agent pu
 box(arena,-2,.27,0,12,.1,11,'#9fae9a');for(let i=0;i<=11;i++)box(arena,-8+i*1.09,.335,0,.035,.015,11,'#ebeee5');for(let i=0;i<=10;i++)box(arena,-2,.335,-5.5+i*1.1,12,.015,.035,'#ebeee5');
 for(let q of [[-5,-1],[1,2],[-1,-3]])box(arena,q[0],.64,q[1],.95,.63,.95,C.edge);
 const attackers=[agv(arena,-6,3,C.red),agv(arena,1,4,C.red)],defender=agv(arena,-1,-3,C.blue);animated.push(t=>{let u=t*.38;attackers[0].position.set(-5+Math.cos(u)*2,.24,1+Math.sin(u)*3);attackers[1].position.set(1+Math.cos(u+1)*2,.24,3+Math.sin(u+1)*2);defender.position.set(-1+Math.cos(u+2)*2,.24,-2+Math.sin(u+2)*2);attackers.forEach((r,i)=>r.rotation.y=-u+i);defender.rotation.y=u});desk(arena,7,2);chair(arena,7,3);modelSlot('yichen',npc(arena,7,3));
-station('pursuit','Multi-Agent Pursuit–Evasion',-16,-30,C.red,'A three-robot arena with two attackers and one defender. The animation is an illustrative reach–avoid scenario, not actual MCCFR output.',[['Multi-agent pursuit–evasion · Ongoing research','Bayesian belief updates, MCCFR, neural policy approximation and information-set tree search for a two-attacker, one-defender game with hidden opponent types.'],['Future interactive experiments','The arena provides a physical setting for algorithm comparisons and later live solver visualizations.']],-16,-38);
+station('pursuit','Pursuit–Evasion Test Arena',-16,-30,C.red,'A three-robot arena with two attackers and one defender. The animation is an illustrative reach–avoid scenario, not actual MCCFR output.',[['Multi-agent pursuit–evasion · Ongoing research','Bayesian belief updates, MCCFR, neural policy approximation and information-set tree search for a two-attacker, one-defender game with hidden opponent types.'],['Future interactive experiments','The arena provides a physical setting for algorithm comparisons and later live solver visualizations.']],-16,-38);
 moveDistrict(chunk,-16,-39,65,-77,-.14,2);
 chunk=beginDistrict();
 const workshop=facility('skills',16,-39,23,15,C.sage,'SKILLS WORKSHOP','Control · Optimization · Software');
@@ -476,8 +455,8 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='recreation'){pan.z=-40;setZoom(65)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
-function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');$('dialog').classList.add('open');$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
+function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='recreation'){pan.z=-40;setZoom(65)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');if(s.paper){const p=document.createElement('p'),l=document.createElement('a');l.href=s.paper.url;l.textContent=s.paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.add('open');$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
 function close(){$('dialog').classList.remove('open')}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
 function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}$('stage').textContent='OPEN WORLD · CAMPUS MAP';$('nextLeg').hidden=true;}
