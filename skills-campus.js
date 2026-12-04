@@ -1,22 +1,22 @@
 /* Robotics Odyssey · Skills Workshop exhibits */
 window.skillsCampus = (() => {
   const labs = [
-    { id:'gazebo', name:'Gazebo', subtitle:'ROS 2 navigation', color:'#567d72', x:-34, z:-13,
+    { id:'gazebo', name:'Gazebo', subtitle:'ROS 2 navigation', color:'#567d72', x:-44, z:-17,
       action:'Place obstacle', reset:'Clear obstacle', note:'Move a crate into the aisle and watch the rover take a different route.',
       states:['The direct aisle is clear.','The rover follows a detour around the crate.'] },
-    { id:'mujoco', name:'MuJoCo', subtitle:'Contact dynamics', color:'#927250', x:0, z:-13,
+    { id:'mujoco', name:'MuJoCo', subtitle:'Contact dynamics', color:'#927250', x:0, z:-17,
       action:'Increase grip', reset:'Reduce grip', note:'Change the contact grip and watch what happens to the block.',
       states:['Low grip: the block slips.','High grip: the gripper holds the block.'] },
-    { id:'isaac', name:'Isaac Sim', subtitle:'Synthetic vision', color:'#617e54', x:34, z:-13,
+    { id:'isaac', name:'Isaac Sim', subtitle:'Synthetic vision', color:'#617e54', x:44, z:-17,
       action:'Show segmentation', reset:'Show camera view', note:'Switch between a camera-style view and semantic masks of the same objects.',
       states:['Camera view of the workcell.','Semantic masks label the objects with distinct colors.'] },
-    { id:'carla', name:'CARLA', subtitle:'Driving simulation', color:'#556e8b', x:-34, z:12,
+    { id:'carla', name:'CARLA', subtitle:'Driving simulation', color:'#556e8b', x:-44, z:17,
       action:'Add fog', reset:'Clear fog', note:'Change the weather and compare visibility at the crosswalk.',
       states:['Clear weather.','Fog reduces contrast and obscures the far side of the crossing.'] },
-    { id:'matlab', name:'MATLAB', subtitle:'Control tuning', color:'#a26746', x:0, z:12,
+    { id:'matlab', name:'MATLAB', subtitle:'Control tuning', color:'#a26746', x:0, z:17,
       action:'Increase damping', reset:'Reduce damping', note:'Compare two normalized step responses to the same setpoint.',
       states:['Lower damping: larger overshoot and more oscillation.','Higher damping: smaller overshoot and faster settling.'] },
-    { id:'learning', name:'PyTorch + LoRA', subtitle:'Model adaptation', color:'#78668d', x:34, z:12,
+    { id:'learning', name:'PyTorch + LoRA', subtitle:'Model adaptation', color:'#78668d', x:44, z:17,
       action:'Show adapted output', reset:'Show base output', note:'Compare illustrative outputs for “Move the blue box to Zone B.”',
       states:['Base example: natural-language response.','Adapted example: structured action, object and destination.'] },
   ];
