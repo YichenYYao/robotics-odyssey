@@ -52,3 +52,9 @@ Fast travel to either university now uses a close, low, perspective camera inste
 
 ## WellWit warehouse expansion
 A 44 × 30 m authored Blender cutaway warehouse features steel roof trusses, industrial racking, pallets, safety markings, conveyor transfers, commissioning desks and ten separately animated blue AMRs/AGVs from six product silhouettes. The technician uses the same Yichen avatar and walks between commissioning points. The entire campus layout was widened by 34%, retaining linked roads and the canonical URL. Fast Travel to WellWit offers a closer 3D view. The geometry is an illustrative reconstruction, not official manufacturing CAD.
+
+## AskMAE AI Innovation Center
+A 42 × 30 m original Blender scene inspired by AskMAE.ai public branding (purple, gold, blue-violet). Personality modeling, software studio, validation and interaction exhibits flank a rotating symbolic intelligence core. The current Yichen avatar moves between stations. Screens use fictional visualization data; no proprietary systems, source code or confirmed hardware product is depicted. The site is farther south within the industrial district for road clearance and space.
+
+## Industry district re-layout
+WellWit is now centrally placed with a roughly 56 × 30 m warehouse and deployment annex. Original warehouse models are retained. The annex includes charging stations, simulated QR localization targets, LiDAR fixtures, a towing train, a heavy-load AMR and a humanoid composite platform inspired by published product categories on wellwit.com and cn.wellwit.com.cn. AskMAE is farther into the central industrial plot rather than on the perimeter. The products are illustrative, not precise CAD or a claim of work on every platform.
