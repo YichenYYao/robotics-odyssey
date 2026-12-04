@@ -455,8 +455,10 @@ for(let i=0;i<170;i++){let x=-31+rng()*62,z=-25+rng()*50,h=hikeHeight(x,z);if(h<
 function rock(p,x,z,h,rx,ry,rz,c){let m=mesh(p,new T.DodecahedronGeometry(1,0),c,x,h,z,rx,ry,rz);m.rotation.set(.22+rng()*.45,rng()*Math.PI,.17-rng()*.33);return m}
 let lookoutX=-7,lookoutZ=-1,lookoutY=hikeHeight(lookoutX,lookoutZ);
 for(let [x,z,rx,ry,rz] of [[-9,0,2.6,1.2,2.1],[-6.8,-1,3,1.0,2.4],[-4.6,-1.3,2.2,.7,1.9],[-8.6,2.4,1.6,.65,1.6],[-5.9,2,1.8,.7,1.45]])rock(hiking,x,z,hikeHeight(x,z)+.44,rx,ry,rz,'#a6a19a');
-const hiker=athlete(hiking,lookoutX,lookoutY+1.27,lookoutZ,'#a7aaa9','hiking');hiker.g.scale.setScalar(3.6);hiker.g.rotation.y=.18;
+const hiker=athlete(hiking,lookoutX,lookoutY+1.27,lookoutZ,'#a7aaa9','hiking');hiker.g.scale.setScalar(3.6);hiker.g.rotation.y=defaultAngle; // Face outward toward the default campus camera.
 hiker.pose([0,.13,-.11],[0,.72,-.05],[[-.16,.03,.36],[.16,-.04,.47]],[[-.23,-.38,.66],[.23,-.47,.72]],[[-.56,.92,.01],[.56,.94,.03]],[[-.78,1.08,.12],[.74,1.17,.09]]);
+// Lift the chin so the front of the face and sunglasses remain visible from the raised viewpoint.
+hiker.head.rotation.set(-.58,0,0);
 signText(hiking,'SHENANDOAH | SKYLINE DRIVE',-9,2.3,25,21,2.2);
 // Whitetail: three distinct groomed routes from a shared ridge, chairlift and lodge.
 const runX=(i,z)=>[-13.6,0,13.6][i]+(i===0?2.4:i===1?2:1.2)*Math.sin((z+18)*.12+i*.8);
