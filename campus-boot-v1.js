@@ -6108,7 +6108,7 @@ const ASSETS=(()=>{
 const slot=(url=null,scale=1,offset=[0,0,0],rotation=0)=>({url,scale,offset,rotation});
 const ASSETS={
  player:slot(),companion:slot(),yichen:slot(),
- dmuBuilding:slot('./assets/DMU_Campus_Signage.glb.gz',.56,[0,.23,0],0),gmuBuilding:slot('./assets/GMU_Campus_Signage.glb.gz',.57,[0,.22,0],0),dmuLogo:slot(),gmuLogo:slot(),
+ dmuBuilding:slot('./assets/DMU_Campus_Signage.glb.gz',.56,[0,.23,0],0),dmuGate:slot('./assets/DMU_Main_Gate.glb.gz',1.0,[0,.03,0],0),gmuBuilding:slot('./assets/GMU_Campus_Signage.glb.gz',.57,[0,.22,0],0),dmuLogo:slot(),gmuLogo:slot(),
  quadruped:slot(),humanoid:slot(),agv:slot(),wellwitAgv:slot(),wellwitWarehouse:slot('./assets/WellWit_Deployment_Refit.glb.gz',1,[-6,0,0],0),askmaeCenter:slot('./assets/AskMAE_Studio_Refit.glb.gz',1,[0,0,0],0),
  drone:slot(),arm:slot(),go2:slot(),spot:slot(),optimus:slot(),atlas:slot()
 };
@@ -6164,7 +6164,7 @@ function buildResearch(ctx) {
  function line(g,x,z,x2,z2,c,y=.32){let m=b(g,(x+x2)/2,y,(z+z2)/2,Math.hypot(x2-x,z2-z),.045,.11,c);m.rotation.y=-Math.atan2(z2-z,x2-x);return m}
  function bed(g,x,z){b(g,x,.48,z,1.95,.46,3.2,'#b8c3c9');b(g,x,.78,z,1.72,.24,2.9,'#416992');b(g,x,.95,z-1,1.48,.22,.6,'#e7e9e3');for(let s of [-1,1])b(g,x+s*.95,.93,z,.07,.35,2.25,'#a4b2bb')}
  // 01: largest exhibit, real references from the user's experiments.
- const sim=shell('lab','Multi-Robot Systems & Large Models',111,-29,43,34,'#428d78','MULTI-ROBOT SYSTEMS & LARGE MODELS','01  ·  ISAAC SIM / VISION-LANGUAGE REASONING','A multi-robot and large-model simulation research center inspired by my NVIDIA Isaac Sim / Infinigen environments. The 3D campus scenes and monitor visuals are explanatory recreations, not actual simulator footage.',[
+ const sim=shell('lab','Multi-Robot Systems & Large Models',115,50,43,34,'#428d78','MULTI-ROBOT SYSTEMS & LARGE MODELS','01  ·  ISAAC SIM / VISION-LANGUAGE REASONING','A multi-robot and large-model simulation research center inspired by my NVIDIA Isaac Sim / Infinigen environments. The 3D campus scenes and monitor visuals are explanatory recreations, not actual simulator footage.',[
  ['Simulation pipeline','Residential interiors, hospital and outdoor disaster environments; heterogeneous Go2, Spot, H1 and Nova Carter robots, with RGB and depth sensor observations.'],
  ['Distributed causal memory','Compare each robot’s local belief against world truth after changes such as a blocked area or moved object. A robot that has not observed an event can retain stale information.'],
  ['Large-model research','Scenario generation, multimodal episode collection, GPU-aware scheduling, and ongoing vision-language model / event-memory experiments. A single researcher operates the simulation control station.'],
@@ -6205,7 +6205,7 @@ function buildResearch(ctx) {
  plate(sg,'FLOOD / FIRE SCENARIOS',11,14.1,16);
 
  // 02: an original, stylized humanoid reach–avoid arena.
- const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',162,-37,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
+ const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',127,-2,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
  ['Hidden types and beliefs','One attacker has the hidden key; the defender reasons about its identity while protecting the objective.'],
  ['Research methods','Bayesian belief updates, Monte Carlo counterfactual regret minimization (MCCFR), neural policy approximation, and information-set tree search (PUCT/UCB).'],
  ['Research data','Training samples are used in the policy approximation workflow.']]);
@@ -6263,7 +6263,7 @@ function buildResearch(ctx) {
  });
  plate(pg,'OPEN ARENA',-6,10,12);
  // 03: one combined human–multi-agent exhibit, with both publications independently accessible.
- const ht=shell('coupled','Human–Autonomy Teaming',110,27,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
+ const ht=shell('coupled','Human–Autonomy Teaming',161,26,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
  ['Coupled constraints · IEEE CDC 2025','Local neighbor communication and human response functions; globally coupled chance constraints are reformulated into local constraints for distributed resource allocation.'],
  ['Human preference uncertainty · IEEE L-CSS 2025','Decision field theory and maximum likelihood estimation; preference uncertainty is incorporated using a polyhedral inner approximation and decentralized saddle-point approach.'],
  ['Human-subject study','Eight participants performed 40 trials each (320 total). The five evaluated attributes were energy, safety, intelligence, reliability and pace. Peak individual prediction accuracy was 79.3%.'],
@@ -6341,7 +6341,7 @@ function buildResearch(ctx) {
    plate(hg,'ROBOTIC WORKCELL '+(i+1),12.1,z+3.1,9);
  }
  // 04: wide underwater cutaway with six distinct autonomous underwater vehicles.
- const fl=shell('flocking','Multi-Robot Systems',161,32,40,44,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
+ const fl=shell('flocking','Multi-Robot Systems',209,71,40,44,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
  ['Acoustic sensing','Doppler-based relative motion cues for decentralized collective motion, alignment and separation.'],
  ['Underwater demonstration','Six AUVs swim in formation over a cutaway seabed. Expanding sonar wave rings illustrate acoustic signals and distinct sensing ranges, not a numerical simulation of underwater propagation.']]);
  const fg=fl.g;plot(fg,0,2,-20.9,30,2.8,'ACOUSTIC / RELATIVE MOTION',['ALIGNMENT','SEPARATION','COHESION'],(i,p)=>.4+((i+p)%6)*.08,['#77c5b7','#d9bc7c','#90b4db']);
@@ -6530,7 +6530,12 @@ function modelSlot(id,placeholder){const conf=ASSETS[id];if(!conf?.url)return;co
  }
  // A darker brushed gold finish gives the original raised Chinese inscription
  // much better contrast against the pale granite without changing the monument.
- model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.authoredMesh=true;o.userData.authoredAsset=id;const n=o.name.replace(/_/g,' ');if(/Circular campus foundation/.test(n))o.userData.cpuGround=6.15;else if(/Entrance apron/.test(n))o.userData.cpuGround=6.2;else if(/Curved radial paving/.test(n))o.userData.cpuGround=6.25;else if(/Courtyard lawn/.test(n))o.userData.cpuGround=6.3;else if(/Lawn.*kerbs|Courtyard center roundel/.test(n))o.userData.cpuGround=6.4;else if(/paving joints|paving seams/.test(n))o.userData.cpuGround=6.5;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*paving$/.test(n))o.userData.cpuGround=6.15;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*joint$/.test(n))o.userData.cpuGround=6.2;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*lawn/.test(n))o.userData.cpuGround=6.25;else if(id==='askmaeCenter'&&/AskMAE floor/.test(n))o.userData.cpuGround=6.15;else if(id==='askmaeCenter'&&/AskMAE marking/.test(n))o.userData.cpuGround=6.23;else if(id==='askmaeCenter'){let root=o.parent;while(root&&root.name!=='AI_Core')root=root.parent;o.userData.authoredAsset=root?'askmae_core':'askmaeCenter'}else if(id==='wellwitWarehouse'&&/Warehouse floor/.test(n))o.userData.cpuGround=6.16;else if(id==='wellwitWarehouse'&&/Warehouse marking/.test(n))o.userData.cpuGround=6.22;else if(id==='wellwitWarehouse'){let root=o.parent;while(root&&(!/^Robot_\d+_/.test(root.name)||root.isMesh))root=root.parent;o.userData.authoredAsset=root?root.name:'wellwitWarehouse';}}});if(id==='gmuBuilding'){
+ if(id==='dmuGate'){model.traverse(o=>{if(o.isMesh&&o.material?.name==='Raised brushed gold letters'){o.material.color.set('#b07812');o.material.metalness=.12;o.material.roughness=.48}})}
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.authoredMesh=true;o.userData.authoredAsset=id;const n=o.name.replace(/_/g,' ');if(/Circular campus foundation/.test(n))o.userData.cpuGround=6.15;else if(/Entrance apron/.test(n))o.userData.cpuGround=6.2;else if(/Curved radial paving/.test(n))o.userData.cpuGround=6.25;else if(/Courtyard lawn/.test(n))o.userData.cpuGround=6.3;else if(/Lawn.*kerbs|Courtyard center roundel/.test(n))o.userData.cpuGround=6.4;else if(/paving joints|paving seams/.test(n))o.userData.cpuGround=6.5;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*paving$/.test(n))o.userData.cpuGround=6.15;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*joint$/.test(n))o.userData.cpuGround=6.2;else if(id==='gmuBuilding'&&/Courtyard paving and landscape.*lawn/.test(n))o.userData.cpuGround=6.25;else if(id==='askmaeCenter'&&/AskMAE floor/.test(n))o.userData.cpuGround=6.15;else if(id==='askmaeCenter'&&/AskMAE marking/.test(n))o.userData.cpuGround=6.23;else if(id==='askmaeCenter'){let root=o.parent;while(root&&root.name!=='AI_Core')root=root.parent;o.userData.authoredAsset=root?'askmae_core':'askmaeCenter'}else if(id==='wellwitWarehouse'&&/Warehouse floor/.test(n))o.userData.cpuGround=6.16;else if(id==='wellwitWarehouse'&&/Warehouse marking/.test(n))o.userData.cpuGround=6.22;else if(id==='wellwitWarehouse'){let root=o.parent;while(root&&(!/^Robot_\d+_/.test(root.name)||root.isMesh))root=root.parent;o.userData.authoredAsset=root?root.name:'wellwitWarehouse';}}});if(id==='dmuBuilding'){
+ const monument=model.children.find(o=>/DMU.Main.Gate.*asset.root/i.test(o.name))||model.getObjectByName('DMU_Main_Gate__asset_root');
+ if(monument)monument.visible=false;
+}
+if(id==='gmuBuilding'){
  const gateParts=[];model.traverse(o=>{const n=gltf.parser.associations.get(o)?.nodes;if(n!==undefined&&n>=60&&n<=80)gateParts.push(o)});
  if(gateParts.length){
   for(const child of gmuGateSite.children)child.visible=false;
@@ -6546,28 +6551,28 @@ function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,
 // An expansive, irregular campus. Coordinates use metres on an X/Z plane.
 // An asymmetric terrain coordinate system keeps roads and facility entrances coherent
 // while staggering eastern and western districts. The recreation park remains rigid.
-// World-space campus plan centered on the ceremonial roundabout.
-const parkX=81,parkZ=-121;
-const hobbyPlot=([x,z])=>[parkX+x*1.04,parkZ+(z+158)*1.16];
-const campus=[[-191,-115],[-171,-146],[-118,-155],[-65,-148],[-28,-139],[17,-153],[77,-175],[126,-168],[158,-135],[177,-91],[199,-43],[201,17],[190,81],[187,125],[218,186],[247,245],[250,312],[225,386],[176,413],[90,420],[2,402],[-72,385],[-145,361],[-208,324],[-230,267],[-224,215],[-219,161],[-196,120],[-173,70],[-177,26],[-177,-34],[-189,-72]];
+function geoWarp(x,z){const k=T.MathUtils.smoothstep(z,-125,-90),xx=x+19*(1-k)+k*(12*Math.sin((z+27)/38)+.14*z+8*Math.sin(x/36)*Math.cos(z/64)),zz=z-4*(1-k)+k*(.21*x+10*Math.sin((x+23)/47)+5*Math.sin(z/35)*Math.sin(x/58));return [xx,zz]}
+function sitePoint(x,z){return geoWarp(x,z).map(v=>v*S)}
+const [parkX,parkZ]=sitePoint(57,-109);
+const hobbyPlot=([x,z])=>[parkX+x*.64*S,parkZ+(z+158)*.68*S];
+const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
+const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-91,-151],[-68,-127],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
- {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:[[-195.1088,130.7813],[-197.2784,192.9236],[-144.2544,266.2431],[-90.5287,308.8793],[-19.9357,351.5749],[70.5197,385.2675],[191.7092,387.6888],[237.2728,322.2667],[225.3699,284.8461],[160.4692,243.3682],[29.2985,209.6167],[-89.4167,165.3119]],label:[-9.3694,319.3944]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:[[86,-47],[124,-61],[178,-57],[192,-29],[191,31],[182,68],[145,78],[103,65],[82,44],[80,-3]],label:[154,70]},
- {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-157,-58],[-123,-64],[-87,-52],[-76,-31],[-73,13],[-79,60],[-111,80],[-149,73],[-168,45],[-170,-5]],label:[-145,58]},
- {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[[-179,-114],[-157,-138],[-114,-149],[-65,-143],[-24,-137],[-18,-111],[-23,-72],[-64,-67],[-115,-73],[-167,-73]],label:[-122,-145]},
- {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),label:hobbyPlot([23,-137])}
+ {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
+ {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:scaled([[-126,19],[-104,23],[-86,22],[-49,20],[-27,17],[-21,-12],[-20,-41],[-42,-53],[-59,-60],[-80,-57],[-119,-42],[-128,-3]]),label:[-105,17]},
+ {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-162,-70],[-135,-70],[-102,-73],[-45,-73],[-43,-88],[-74,-144],[-124,-155],[-186,-165],[-192,-149],[-181,-107]]),label:[-104,-132]},
+ {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),worldLabel:hobbyPlot([23,-137])}
 ];
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
 function terrainPoly(poly,y,color,layer=0){let shape=new T.Shape();poly.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);let m=new T.Mesh(g,mat(color));m.position.y=y;m.receiveShadow=true;m.userData.groundLayer=layer;scene.add(m);return m}
 terrainPoly([[-650,-650],[650,-650],[650,650],[-650,650]],-.06,'#8ba679',-1);
 terrainPoly(campus,-.025,C.grass,0);
 for(const d of districts){const m=terrainPoly(d.poly,.002,d.color,1);m.userData.stage=d.stage;}
-const lakeX=40,lakeZ=93;
-const lakePoint=([x,z])=>[lakeX+(x-5)*1.45,lakeZ+(z-7)*1.37];
-const pond=[[-5,23],[3,26],[11,23],[19,20],[23,11],[19,4],[23,-4],[14,-11],[5,-12],[-2,-8],[-10,-4],[-12,5],[-10,15]].map(lakePoint);
+const pond=scaled([[-5,23],[3,26],[11,23],[19,20],[23,11],[19,4],[23,-4],[14,-11],[5,-12],[-2,-8],[-10,-4],[-12,5],[-10,15]]);
 terrainPoly(pond,.016,'#527f95',2);
-const water=pond.map(([x,z])=>[lakeX+(x-lakeX)*.91,lakeZ+(z-lakeZ)*.91]);terrainPoly(water,.029,'#4089a6',3);
+const [lakeX,lakeZ]=sitePoint(5,7);const water=pond.map(([x,z])=>[lakeX+(x-lakeX)*.91,lakeZ+(z-lakeZ)*.91]);terrainPoly(water,.029,'#4089a6',3);
 const routes=[];
 function curvedRoad(points,width=4,kind='road'){
  let curve=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)));let count=Math.max(12,Math.ceil(curve.getLength()/1.55)),sample=curve.getPoints(count).map(v=>[v.x,v.z]);routes.push({points:sample,width:Math.max(width,3.3),kind});
@@ -6587,8 +6592,8 @@ function paintRoads(){
  }});
 }
 function beginDistrict(){return {objects:scene.children.length,blockers:blockers.length,stations:stations.length}}
-function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1){
- const items=scene.children.slice(begin.objects),root=group(scene,x,0,z),inner=group(root,-ox,0,-oz);root.rotation.y=angle;root.scale.setScalar(scale);root.userData.stage=level;for(let item of items)inner.add(item);
+function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1,worldAngle){
+ const [wx,wz]=sitePoint(x,z),[tx,tz]=sitePoint(x+Math.sin(angle),z+Math.cos(angle));angle=worldAngle??Math.atan2(tx-wx,tz-wz);x=wx;z=wz;const items=scene.children.slice(begin.objects),root=group(scene,x,0,z),inner=group(root,-ox,0,-oz);root.rotation.y=angle;root.scale.setScalar(scale);root.userData.stage=level;for(let item of items)inner.add(item);
  const convert=(px,pz)=>[x+scale*(Math.cos(angle)*(px-ox)+Math.sin(angle)*(pz-oz)),z+scale*(-Math.sin(angle)*(px-ox)+Math.cos(angle)*(pz-oz))];
  for(let b of blockers.slice(begin.blockers)){[b.x,b.z]=convert(b.x,b.z);b.angle=(b.angle||0)+angle;b.w*=scale;b.d*=scale}
  for(let s of stations.slice(begin.stations)){[s.x,s.z]=convert(s.x,s.z);[s.anchorX,s.anchorZ]=convert(s.anchorX,s.anchorZ);s.stage=level}
@@ -6612,11 +6617,11 @@ ring(scene,0,.10,27,2.2,C.teal,.10);bench(-15.8,27);bench(15.8,26,Math.PI);tree(
 const companion=roverModel(scene,-7.7,37.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
 const gateStation=station('gate','Meet Yichen',4.9,39.4,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']],greeter.position.x,greeter.position.z);
 gateStation.anchorHeight=greeter.position.y+greeter.scale.y*1.89+.6;gateStation.marker.classList.add('welcome-speech');gateStation.marker.textContent='Hi, I’m Yichen! Welcome to my robotics base.';gateStation.marker.setAttribute('aria-label','Yichen: Hi, I’m Yichen! Welcome to my robotics base.');
-moveDistrict(chunk,0,30,11.3881,303.473,0.09215066);
+moveDistrict(chunk,0,30,.4,79,.24);
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
 chunk=beginDistrict();
 const dmu=group(scene,-15,0,13),dmuAsset=group(dmu),dmuScale=.56;
-const dmuFallback=group(dmuAsset);dmuFallback.scale.setScalar(1.55);plinth(dmuFallback,0,0,17,10,C.floor);building(dmuFallback,-2,-.8,10,6,4.3,'#bc8766','tower');box(dmuFallback,0,.86,17.5,12.1,1.7,1.5,'#c1c0b4');signText(dmuFallback,'DALIAN MARITIME UNIVERSITY',0,1.04,18.27,11.6,.83);modelSlot('dmuBuilding',dmuAsset);
+const dmuFallback=group(dmuAsset);dmuFallback.scale.setScalar(1.55);plinth(dmuFallback,0,0,17,10,C.floor);building(dmuFallback,-2,-.8,10,6,4.3,'#bc8766','tower');modelSlot('dmuBuilding',dmuAsset);
 for(let t=-113;t<=113;t+=12){const a=t*Math.PI/180;solid(-15+32.7*dmuScale*Math.sin(a),13-32.7*dmuScale*Math.cos(a),3.2*dmuScale/.36,4.4*dmuScale/.36);blockers.at(-1).angle=-a}
 for(const side of [-1,1])solid(-15+side*10.2*dmuScale,13-24.7*dmuScale,7.5*dmuScale,6.6*dmuScale);
 solid(-15,13-4.3*dmuScale,2.4*dmuScale,2.2*dmuScale);
@@ -6631,7 +6636,7 @@ for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4
 const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,'My undergraduate years in Dalian, China. Pass the gold-lettered stone monument and explore the landmark library, twin brick towers, colonnade and Confucius courtyard, recreated in Blender from campus photographs.',[['Bachelor’s degree · 2023','Dalian Maritime University. Undergraduate study completed in 2023.'],['Campus landmarks','The original ring-shaped library, the new library (2022), and the Maritime Education Museum / Exhibition Hall, recreated as compact 3D interpretations.']],-15+5,13+31.6);
 dmuStation.anchorHeight=3.2;
 const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
-moveDistrict(chunk,-15,13,-94.3044,213.8259,0.21241772,0,1.45);
+moveDistrict(chunk,-15,13,-40,59,.199280059,0,1.45);
 chunk=beginDistrict();
 const gmu=group(scene,15,0,12),gmuAsset=group(gmu),gmuScale=.57;
 // Model is a single editable campus: the left wedge tower, lower connected wing,
@@ -6650,16 +6655,23 @@ gmuSolid(32.8,-9.6,14.5,21.2);
 
 for(const [x,y] of [[2,-11],[12,-10],[21,-12],[6,-19],[18,-20]])gmuSolid(x,-y,4.15,4.15);
 // Mason Square is now a smaller side landmark; the engineering building takes center stage.
-moveDistrict(chunk,15,12,54.1524,249.3761,0.00036435,0,.75);
+moveDistrict(chunk,15,12,13,49,.023,0,.75);
 // Campus monuments are positioned inside their respective front courts, matching the annotated reference.
-const gateG=[128.5328,323.3505],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
+const gateD=[-42.7655048,109.08531623],dmuGateSite=group(scene,...[gateD[0],0,gateD[1]]);
+dmuGateSite.rotation.y=.24;
+campusPaving(dmuGateSite,0,0,30,3.5);
+box(dmuGateSite,0,1.2,0,19.5,2.4,1.4,'#c1c0b4');
+signText(dmuGateSite,'DALIAN MARITIME UNIVERSITY',0,1.3,.72,17,.9);
+modelSlot('dmuGate',dmuGateSite);
+solid(...gateD,29,2.5);blockers.at(-1).angle=.24;
+const gateG=[119.11662445,176.22919723],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
 // The authored sign has an intrinsic -0.314 rad yaw; compensate to face the default camera.
 gmuGateSite.rotation.y=.554;
 campusPaving(gmuGateSite,0,0,22,6.2);
 box(gmuGateSite,0,1.52,0,11.6,3.04,1.25,'#a76548');signText(gmuGateSite,'GEORGE MASON UNIVERSITY',0,1.6,.66,10.5,1);
 solid(...gateG,22,6.2);blockers.at(-1).angle=.24;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
-const gmuStation=station('gmu','George Mason University',111.964,331.862,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],108.075,333.7);
+const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
 gmuStation.stage=0;gmuStation.anchorHeight=2.2;
 const masonYichen=npc(scene,101.4,180.2,null,true,'mason');masonYichen.scale.setScalar(3.35);masonYichen.rotation.y=.24;
 // Research campus: six independently placed, interactive 3D exhibits.
@@ -6692,7 +6704,7 @@ solid(6.1,-34,12.1,.75);solid(6.1,-27.8,9,1.6);
 const techRoot=group(scene,-22,0,-20);const tech=npc(techRoot,17,7.3,[[17,7.3],[14.2,8.7],[8,7.3],[14.2,10.7],[22,10.2],[26,11.7],[22,10.2]],true,'factory');
 tech.scale.setScalar(2.45);
 const wellwitStation=station('wellwit','WellWit Robotics',-16,-3.5,C.yellow,'A full-scale cutaway automation warehouse inspired by WellWit products, with high-bay racks, pallet storage, roller conveyors, commissioning consoles, a separate AMR navigation and charging test yard, and mobile robots.',[['Field Robotics Engineer Intern · 2026','Supported AMR/AGV deployment, SLAM mapping, localization, fleet testing, troubleshooting and real-world system integration.'],['WellWit robot fleet','Low-profile and lifting AMRs, two-tier picking robots, laser SLAM stacker, mobile manipulator and roller-transfer AMR.'],['Deployment test yard','Product-inspired towing AMR, heavy-load platform and humanoid composite AMR demonstrations, generalized QR and LiDAR localization fixtures, and automatic charging booths.']],-16,-20);
-moveDistrict(chunk,-16,-20,-120,25,-.17,1,1.45);
+moveDistrict(chunk,-16,-20,-53,-13,-.191283,1,1.50);
 chunk=beginDistrict();
 // Original branded concept, inspired by AskMAE's publicly available website.
 const ai=group(scene,16,0,-20);
@@ -6707,7 +6719,7 @@ solid(16,-20-12.8,42,.7);solid(16-20,-20-6.5,.6,12.5);solid(16+19.7,-20-7,.6,12.
 solid(16,-20+.5,4.9,4.9);solid(16-13.1,-20+13.65,12.2,.65);
 for(const [x,z] of [[-16.3,-9.1],[-9.5,-9.1],[-15,-3.2],[8.5,-9.5],[15.2,-9.5],[8.5,-4.1],[15.2,-4.1],[-16.2,8],[-10.7,8]])solid(16+x,-20+z,3.7,1.6);
 const askmaeStation=station('askmae','AskMAE.ai™',16,-4,C.violet,'An original human-centered AI innovation center inspired by AskMAE.ai’s public brand and demos. Visual exhibits use illustrative, synthetic data rather than proprietary company systems.',[['Intelligence Systems Engineer Intern · 2026','Contributed to human personality modeling and intelligent systems research, translating human-centered AI ideas into practical development.'],['Personality modeling lab','An illustrative profile display visualizes feature relationships and individual differences using synthetic data.'],['AI development & validation','Software workstations, a central symbolic intelligence core, model-testing desks and interaction exhibits.']],16,-20);
-moveDistrict(chunk,16,-20,-117,-35,.14,1,1.42);
+moveDistrict(chunk,16,-20,-84.477,-31.193,-.234432,1,1.60);
 // Skills workshop.
 chunk=beginDistrict();
 const workshop=group(scene,16,0,-39);
@@ -6745,11 +6757,11 @@ if(skillsCampus){
 }
 const workshopStation=station('skills','Skills Workshop',16,-6,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-6);
 workshopStation.anchorHeight=4.5;
-moveDistrict(chunk,16,-39,-101,-109,-.06,2,1.30);
+moveDistrict(chunk,16,-39,-103,-102,.10,2,1.52,-.197);
 const skillsCenter=workshop.getWorldPosition(new T.Vector3());
 const skillsRight=workshop.localToWorld(new T.Vector3(1,0,0)).sub(skillsCenter);
 const skillsAzimuth=Math.atan2(-skillsRight.z,skillsRight.x)+.10;
-const skillsOverview={x:skillsCenter.x,z:skillsCenter.z,w:182,d:87};
+const skillsOverview={x:skillsCenter.x,z:skillsCenter.z,w:210,d:98};
 let framedSkill=null;
 // Hobbies: four balanced, separately modeled miniature venues.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
@@ -6953,7 +6965,7 @@ const hobbySigns=[
  ['Swimming',24,3.4,-184]
 ].map(([name,x,y,z])=>{const el=document.createElement('button');el.className='sign hobby-sign';el.textContent=name;el.onclick=()=>open(hobbyStation);$('signs').append(el);return {el,x,y,z}});
 // Translate the entire recreation park (including obstacles and station) as one rigid site.
-const hobbyScale=.76;
+const hobbyScale=.85;
 const parkOffset=parkZ+225*hobbyScale;
 const recShift=group(scene,parkX,0,parkOffset);
 recShift.scale.setScalar(hobbyScale);
@@ -6968,37 +6980,41 @@ for(const st of stations.slice(recStart.stations)){
 for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobbyScale;st.y*=hobbyScale}
 // Intentional connected road graph. Every junction has a shared named node;
 // no automatic shortest-distance spurs, no parallel duplicates, no road behind a building.
-const ringPoint=a=>[60*Math.cos(a),53*Math.sin(a)];
-routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10.4,kind:'road'});
-const routeRoad=(points,width=5.5)=>curvedRoad(points,width,'road');
-const avenue=[-17,92],industryJunction=[-73,29],researchJunction=[77,12];
-routeRoad([ringPoint(Math.PI/2),[-11,65],avenue,[-20,120],[-32,151],[-37.6563,175.062]],7);
-routeRoad([avenue,[-52,81],[-82,70],industryJunction,[-77,-18],ringPoint(Math.PI)],6);
-routeRoad([[15.0629,322.8851],[23.1871,274.8781],[16.2492,222.3448],[-37.6563,175.062]],6);
-routeRoad([[23.1871,274.8781],[-10.4064,290.0558],[-60.2279,291.4687],[-116.5123,271.4498],[-169.2251,208.6285],[-176.5344,152.8478],[-150.7811,136.2698],[-104.4082,144.195]],4.8);
-routeRoad([[23.1871,274.8781],[48.2256,326.7598],[113.2581,362.9888],[196.7992,350.6924],[215.732,293.0027],[173.2272,248.393],[90.456,229.5637]],4.8);
-routeRoad([[16.2492,222.3448],[90.456,229.5637],[145.5909,223.6599],[168.4963,214.3481],[190.2495,218.0796],[208.1471,193.6308]],5);
-routeRoad([[-37.6563,175.062],[-104.4082,144.195],[-113.9442,119.8892],[-137.68,102.0365]],5);
-
-routeRoad([ringPoint(0),researchJunction,[75,41],[77,63],[98,77],[126,70],[153,66],[181,61],[191,22]],6.2);
-routeRoad([researchJunction,[77,-13],[84,-37],[99,-55],[135,-62],[184,-61],[195,-20],[191,22]],5.6);
-routeRoad([ringPoint(-Math.PI*.75),[-55,-54],[-80,-61],[-112,-62],[-155,-67],[-165,-57]],6);
+const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
+const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
+path(['entry','eduTop','eduBottom','westJ',[-19,12],[-22,-8],[-24,-23],'center','lower',[14,-70],[37,-78],[56,-82],'parkApproach'],6);
+path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic'],4.8);
+path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
+path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
+path(['westJ','westAcademic',[-40.70,15.62],[-47.99,10.25],[-84.43,32.39],[-101.63,33.89],[-114.87,21.50],'westFar'],5);
+path(['westFar',[-99.12,-2.59],[-66.48,-18.65],[-46.93,-30.45],[-35.56,-40.26],[-28,-51]],5);
+// Skills loop joins the industrial western perimeter instead of mirroring the arena.
+path(['lower',[-28,-51],[-52,-63],[-71,-67],[-94,-67],[-109,-67],[-128,-65],[-126,-46],[-120.65,-25.61],'westFar'],4.8);
+// The southeast road follows the green edge of the central square.
+path(['lower',[16,-60],[42,-57],[65,-49],[85,-44],'eastJ'],5.3);
 const parkFront=hobbyPlot([0,-125.2]),parkRear=hobbyPlot([-15,-198]);
-routeRoad([ringPoint(-Math.PI*.30),[52,-58],[66,-72],parkFront],6);
-routeRoad([parkFront,...[[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194]].map(hobbyPlot),parkRear],4.6);
-routeRoad([parkRear,...[[25,-200],[55,-192],[72,-172],[71,-145],[49,-132],[23,-129]].map(hobbyPlot),parkFront],4.6);
+curvedRoad([sitePoint(...roadNodes.parkApproach),parkFront],5.1);
+curvedRoad([parkFront,...[[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194]].map(hobbyPlot),parkRear],4.6);
+curvedRoad([parkRear,...[[25,-200],[55,-192],[72,-172],[71,-145],[49,-132],[23,-129]].map(hobbyPlot),parkFront],4.6);
+path(['eastFar','eastJ'],5);
+// Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
+for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
+ const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
+ const dx=nearX-st.x,dz=nearZ-st.z,len=Math.hypot(dx,dz),end=Math.max(0,len-r.width/2);
+ if(end>1){let p=box(scene,st.x+dx/len*end*.5,.08,st.z+dz/len*end*.5,5.1,.055,end+.4,'#d4d0c2');p.rotation.y=Math.atan2(dx,dz);p.castShadow=false;p.userData.groundLayer=3.75}
+}
 // Clear verge entrances are small paved plazas instead of additional road stubs.
 for(const st of stations){if(st.id==='gate')continue;let plaza=new T.Mesh(new T.CircleGeometry(2.0,20),mat('#aeb9ba'));plaza.rotation.x=-Math.PI/2;plaza.position.set(st.x,.04,st.z);plaza.userData.groundLayer=3.9;scene.add(plaza)}
 paintRoads();
 // Additional real campus landmarks intentionally use the four former empty lots.
 const eduLandmarks=[
- {name:'DMU_NewLibrary',at:[-12.4725,253.9337],size:[37,31],block:[33,25,0,0],yaw:-.24,scale:1.05},
- {name:'DMU_ExhibitionHall',at:[-151.559,172.0393],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
- {name:'GMU_NguyenEngineering',at:[119.1288,288.7359],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:2.10},
- {name:'GMU_JohnsonCenter',at:[178.6933,334.8139],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
+ {name:'DMU_NewLibrary',at:[-10,62],size:[37,31],block:[33,25,0,0],yaw:-.24,scale:1.05},
+ {name:'DMU_ExhibitionHall',at:[-62,50],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
+ {name:'GMU_NguyenEngineering',at:[37,57],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:2.10},
+ {name:'GMU_JohnsonCenter',at:[63,71],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
 ];
 for(const lm of eduLandmarks){
- const [x,z]=lm.at;lm.root=group(scene,x,0,z);lm.root.rotation.y=lm.yaw;lm.root.scale.setScalar(lm.scale);
+ const [x,z]=sitePoint(...lm.at);lm.root=group(scene,x,0,z);lm.root.rotation.y=lm.yaw;lm.root.scale.setScalar(lm.scale);
  const f=group(lm.root);lm.fallback=f;plinth(f,0,0,...lm.size,'#c9ccc7');
  const [w,d,bx,bz]=lm.block,co=Math.cos(lm.yaw),si=Math.sin(lm.yaw),sc=lm.scale;
  for(const [bw,bd,px,pz,a=0] of lm.blocks||[lm.block]){solid(x+sc*(co*px+si*pz),z+sc*(-si*px+co*pz),bw*sc,bd*sc);blockers.at(-1).angle=lm.yaw+a;}
@@ -7023,67 +7039,57 @@ function localBench(parent,x,z,a){let g=group(parent,x,0,z);g.rotation.y=a;box(g
 function localTree(parent,x,z,h=1.6){cyl(parent,x,.6*h,z,.13*h,h*1.2,'#715239');ball(parent,x,h*1.45,z,.83*h,1.02*h,.75*h,'#557d49');ball(parent,x+.45*h,h*1.38,z,.62*h,.7*h,.60*h,'#70984e')}
 function siteLabel(g,label,x,z,w=8){box(g,x,1.18,z,w,.83,.15,C.dark);signText(g,label,x,1.18,z+.09,w-.15,.72);for(let q of [-1,1])cyl(g,x+q*(w/2-.3),.56,z,.06,1.1,C.dark)}
 // Low-profile lakeside dock, lily pads, shoreline stones and a moving fountain.
-const [shoreX,shoreZ]=lakePoint([22,10]),[deckX,deckZ]=lakePoint([25,10]);
+const [shoreX,shoreZ]=sitePoint(22,10),[deckX,deckZ]=sitePoint(25,10);
 let shoreDeck=group(scene,deckX,.12,deckZ);shoreDeck.rotation.y=Math.atan2(shoreX-deckX,shoreZ-deckZ)-Math.PI/2;
 box(shoreDeck,0,.2,0,6.5,.34,3.8,'#ab9375');for(let i=0;i<10;i++)box(shoreDeck,-2.95+i*.65,.39,0,.60,.05,3.6,'#c6ab84');for(let x of [-3,3])for(let z of [-1.7,1.7])rod(shoreDeck,[x,.37,z],[x,1.36,z],.07,C.dark);for(let z of [-1.7,1.7])rod(shoreDeck,[-3,1.25,z],[3,1.25,z],.04,C.dark);localBench(shoreDeck,0,.5,0);siteLabel(shoreDeck,'LAKE VIEW',0,2.4,5.5);
 for(let i=0;i<pond.length;i++){let [x,z]=pond[i],dx=x-lakeX,dz=z-lakeZ,n=Math.hypot(dx,dz);for(let j=0;j<3;j++){let t=i*3+j,px=x+dx/n*(.40+j*.3)+Math.sin(t*3.1)*.8,pz=z+dz/n*(.40+j*.3)+Math.cos(t*2.6)*.8;ball(scene,px,.23,pz,.35+.17*(j%2),.26,.34,'#8a9084');for(let q=0;q<3;q++)rod(scene,[px+.13*q,.12,pz],[px+.2*q,.65+q*.13,pz+.03],.025,'#6d8652')}}
 const fount=group(scene,lakeX,0,lakeZ);disk(fount,0,0,2.3,'#7c9bac',.07);cyl(fount,0,.38,0,.48,.66,'#92a6ab');let jets=[];for(let i=0;i<10;i++){let a=i*Math.PI*.2,g=group(fount);for(let j=0;j<7;j++){let u=j/6;ball(g,Math.cos(a)*u*1.7,.72+2.2*Math.sin(Math.PI*u),Math.sin(a)*u*1.7,.08,.11,.08,'#c8edf1')}jets.push(g)}animated.push(t=>{jets.forEach((g,i)=>g.scale.y=.85+.15*Math.sin(t*1.5+i));});
 for(let i=0;i<9;i++){let a=i*2.4,r=4+i*.6,x=lakeX+Math.sin(a)*r,z=lakeZ+Math.cos(a)*r;if(pointIn(x,z,water)){disk(scene,x,z,.47,'#628e58',.061);if(i%3===0)ball(scene,x,.13,z,.13,.09,.13,'#f4c7c1')}}
-// Monument and open pedestrian square inside the roundabout.
-const squareOutline=Array.from({length:80},(_,i)=>[52*Math.cos(i*Math.PI/40),45*Math.sin(i*Math.PI/40)]);
-const insetSquare=k=>squareOutline.map(([x,z])=>[x*k,z*k]);
-terrainPoly(squareOutline,.055,'#b3b3a5',5.8);
-terrainPoly(insetSquare(.97),.068,'#dcd5c1',6);
-terrainPoly(insetSquare(.70),.078,'#e6dfce',6.08);
-const square=group(scene);
-for(const r of [22,29,36]){
- const band=new T.Mesh(new T.RingGeometry(r,r+.27,80),mat('#b5ab98'));
- band.rotation.x=-Math.PI/2;band.position.y=.091;band.receiveShadow=true;band.userData.groundLayer=6.15;square.add(band);
+// The commons sits just south of the lake, between the surrounding districts.
+const [squareX,squareZ]=sitePoint(9,-35);
+const squareOutline=Array.from({length:56},(_,i)=>{
+ const a=i*Math.PI/28,r=1+.045*Math.sin(a*3+.9)+.027*Math.cos(a*5);
+ return [squareX+37*r*Math.cos(a),squareZ+33*r*Math.sin(a)];
+});
+const insetSquare=k=>squareOutline.map(([x,z])=>[squareX+(x-squareX)*k,squareZ+(z-squareZ)*k]);
+terrainPoly(squareOutline,.055,'#b3b7a8',5.8);
+terrainPoly(insetSquare(.965),.065,'#d6d1be',6);
+terrainPoly(insetSquare(.60),.071,'#ded9c9',6.05);
+const square=group(scene,squareX,0,squareZ);
+for(const radius of [18,25,29]){
+ const band=new T.Mesh(new T.RingGeometry(radius,radius+.19,64),mat('#b1ad9e'));
+ band.rotation.x=-Math.PI/2;band.position.y=.082;band.receiveShadow=true;band.userData.groundLayer=6.15;square.add(band);
 }
-disk(square,0,0,16.3,'#a09d90',.11);
-disk(square,0,0,15.4,'#7c9ca6',.12);
-for(const [r,h,y,color] of [[10,1.2,.67,'#b1a899'],[8,1.2,1.87,'#d9d0ba'],[6.1,1.15,3.05,'#b5a991'],[4.7,2.0,4.62,'#303e43']]){
- cyl(square,0,y,0,r,h,color);
+disk(square,0,0,11.3,'#a8aaa0',.095);
+disk(square,0,0,10.4,'#739bac',.11);
+disk(square,0,0,4.6,'#c2c8bd',.13);
+cyl(square,0,.73,0,4,1.35,'#dad4c1');
+const centerpiece=arm(square,0,0);
+centerpiece.position.y=1.42;centerpiece.scale.setScalar(7.3);
+solid(squareX,squareZ,21,21);
+for(const [x,z,r] of [[-24,-13,3.5],[17,-22,3.6],[26,6,3.65],[-14,23,3.25]]){
+ disk(square,x,z,r,'#a4b386',.105);
+ localTree(square,x,z,2.35);
+ localBench(square,x-2.8,z+2.6,.42);
+ solid(squareX+x,squareZ+z,1.8,1.8);
 }
-const monument=group(square);
-const bronze='#b58839',highlight='#d0aa5d',steel='#334344';
-const shoulder=[0,23,0],elbow=[6.6,34,-2.1],wrist=[14.8,30,-3.4];
-rod(monument,[0,5.3,0],shoulder,2.95,bronze);
-for(let i=0;i<10;i++){
- const a=i*Math.PI/5,x=Math.cos(a)*2.95,z=Math.sin(a)*2.95;
- rod(monument,[x,7,z],[x,20.8,z],.19,highlight);
-}
-for(const y of [6.1,8.1,20.8,22.3])cyl(monument,0,y,0,3.38,.42,steel);
-rod(monument,shoulder,elbow,2.7,bronze);
-rod(monument,elbow,wrist,2.3,bronze);
-for(const [x,y,z] of [shoulder,elbow,wrist]){
- ball(monument,x,y,z,3.25,3.25,3.15,steel);
- const cap=cyl(monument,x,y,z+2.65,1.72,.82,highlight);
- cap.rotation.x=Math.PI/2;
-}
-rod(monument,wrist,[16.2,25,-3.4],1.35,highlight);
-for(const z of [-4.8,-2])rod(monument,[16.2,25,z],[16.65,22.7,z],.60,steel);
-solid(0,0,27,25);
-for(const a of [.69,1.15,2.03,2.53,3.87,4.34,5.15,5.78]){
- const x=42*Math.cos(a),z=35*Math.sin(a);
- disk(square,x,z,3.5,'#a1b083',.105);
- localTree(square,x,z,2.55);
- localBench(square,x*.87,z*.87,-a+Math.PI/2);
- solid(x,z,1.7,1.7);
+for(const [x,z,yaw] of [[-7,-30,.20],[14,23,-.48],[-24,8,1.45],[27,-11,-.8]]){
+ localBench(square,x,z,yaw);localBench(square,x+2.8*Math.cos(yaw),z-2.8*Math.sin(yaw),yaw);
 }
 // Nature in the inter-district spaces, not a uniform border. Keep all paths and facilities clear.
 let seed=815;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>pointIn(x,z,d.poly))&&!pointIn(x,z,squareOutline)}
-for(const [cx,cz,n,sx,sz] of [[-52,69,9,13,9],[-129,84,8,16,12],[-178,5,13,5,46],[-167,-67,10,11,9],[-12,-80,12,13,14],[157,-93,10,15,17],[75,98,11,10,13],[89,88,7,12,8],[5,128,8,10,14],[153,106,10,12,17],[-44,196,8,18,7]]){
- for(let i=0;i<n;i++){
-  const x=cx+(random()-.5)*sx*2,z=cz+(random()-.5)*sz*2;
-  if(clearLandscape(x,z)){tree(x,z,1.25+random()*1.2);solid(x,z,.55,.55)}
- }
+for(const [cx,cz,n,sx,sz] of [[-63,73,13,15,9],[19,70,15,27,12],[65,46,12,13,17],[-68,15,10,11,19],[-62,-72,13,17,10],[13,-24,12,12,12],[72,-48,10,10,17],[-9,-80,9,11,7],[-8,6,9,9,16],[-110,61,19,17,23],[107,66,14,18,16],[-126,-42,15,9,32],[114,-111,17,14,14],[-59,-128,12,10,13],[71,-123,14,16,9],[3,-95,16,19,13]]){
+ for(let i=0;i<n;i++){let [x,z]=sitePoint(cx+(random()-.5)*sx*2,cz+(random()-.5)*sz*2);if(clearLandscape(x,z)){tree(x,z,1.15+random()*1.1);solid(x,z,.55,.55);if(random()>.55)ball(scene,x+1.7,.32,z+.9,.65,.36,.6,'#638d42')}}
 }
 for(const r of routes.slice(0,8)){for(let i=5;i<r.points.length;i+=12){let a=r.points[i],b=r.points[i-1],dx=a[0]-b[0],dz=a[1]-b[1],n=Math.hypot(dx,dz)||1,x=a[0]-dz/n*(r.width/2+1.1),z=a[1]+dx/n*(r.width/2+1.1);if(!stations.some(s=>Math.hypot(s.x-x,s.z-z)<9)&&!routes.some(other=>other!==r&&other.points.some(([u,v])=>Math.hypot(x-u,z-v)<other.width/2+1.5))){lamp(x,z);if(i%3===2)bench(x-dz/n,z+dx/n,Math.atan2(dx,dz))}}}
+for(const [x,z] of scaled([[-12,14],[-10,4],[5,-3],[16,8],[12,23],[-4,26]])){if(clearLandscape(x,z)){tree(x,z,1.1);solid(x,z,.55,.55);ball(scene,x+1,.25,z-1,.6,.3,.5,'#a39b83')}}
 // District wayfinding signs on free-standing posts; separate from exhibit stations.
+for(const [label,x,z,color,level] of [['ACADEMIC DISTRICT',-8,74,C.sage,0],['RESEARCH DISTRICT',34,30,C.teal,1],['INDUSTRIAL DISTRICT',-40,32,C.yellow,1],['SKILLS WORKSHOP',-32,-58,C.blue,2]]){
+ const [sx,sz]=sitePoint(x,z);const g=group(scene,sx,0,sz);g.userData.stage=level;for(let dx of [-2.6,2.6])cyl(g,dx,1.2,0,.11,2.4,C.dark);box(g,0,2.3,0,5.9,1.12,.2,color);signText(g,label,0,2.3,.12,5.7,.85)
+}
 // Ground labels use a transparent texture: readable as printed landscape markings.
-function districtMark(d){const [x,z]=d.label;const c=document.createElement('canvas');c.width=1024;c.height=240;const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 106px sans-serif';ctx.fillStyle='#f8fcf2d9';ctx.strokeStyle='#334c43a8';ctx.lineWidth=4;ctx.strokeText(d.name,512,87,955);ctx.fillText(d.name,512,87,955);ctx.font='bold 38px sans-serif';ctx.fillStyle='#36564bba';ctx.fillText(d.subtitle,512,177,950);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(23,5.4),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x,.195,z);m.userData.groundLayer=7;m.renderOrder=800;scene.add(m)}
+function districtMark(d){const [x,z]=d.worldLabel??sitePoint(...d.label);const c=document.createElement('canvas');c.width=1024;c.height=240;const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 106px sans-serif';ctx.fillStyle='#f8fcf2d9';ctx.strokeStyle='#334c43a8';ctx.lineWidth=4;ctx.strokeText(d.name,512,87,955);ctx.fillText(d.name,512,87,955);ctx.font='bold 38px sans-serif';ctx.fillStyle='#36564bba';ctx.fillText(d.subtitle,512,177,950);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(23,5.4),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x,.195,z);m.userData.groundLayer=7;m.renderOrder=800;scene.add(m)}
 for(const d of districts)districtMark(d);
 // Original stylized road-going robots, with replaceable GLB model slots.
 function patrolDog(color,style){const g=group(scene);box(g,0,.99,0,.77,.45,1.85,color);box(g,0,1.24,0,.65,.12,1.52,C.dark);box(g,0,.93,.98,.55,.42,.43,C.dark);ball(g,0,.99,1.2,.17,.14,.09,C.glass);const legs=[];for(const x of [-.38,.38])for(const z of [-.67,.67]){let l=group(g,x,.91,z);ball(l,0,0,0,.16,.16,.16,C.dark);rod(l,[0,0,0],[0,-.35,.16],.11,color);rod(l,[0,-.35,.16],[0,-.78,-.03],.075,C.dark);ball(l,0,-.78,-.03,.14,.08,.13,C.black);legs.push(l)}return {g,animate:t=>legs.forEach((l,i)=>l.rotation.x=Math.sin(t*8+(i%2===Math.floor(i/2)?0:Math.PI))*.36)}}
@@ -7112,7 +7118,7 @@ roadFleet.push([patrolDog('#ccd5d8'),10,.22,2.8,.8],[cartRobot('#69a2ab'),10,.65
 for(let [obj,routeId,phase,speed,lane] of roadFleet){obj.g.scale.setScalar(1.25);patrol(obj,routes[routeId],phase,speed,lane*1.12,.22)}
 for(let [id,phase,speed,alt] of [[0,.09,6.4,5.4],[0,.57,5.6,7.0],[4,.35,5.8,4.8],[5,.77,5.2,6.2],[9,.53,4.8,5.8]]){let fly=drone(scene,0,0);fly.scale.setScalar(1.25);patrol({g:fly},routes[id],phase,speed,0,alt+.4)}
 // Avatar and pathfinding. All world coordinates use x/z; movement is camera-relative.
-const spawnPoint=[16.0381,320.8559];const rover=roverModel(scene,...spawnPoint);rover.scale.setScalar(1.55);rover.position.y=.24;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
+const spawnPoint=sitePoint(3.2,85.5);const rover=roverModel(scene,...spawnPoint);rover.scale.setScalar(1.55);rover.position.y=.24;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
 const keys=new Set(), visited=new Set();const touchMode=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=760;let joystick={x:0,z:0};let route=[],routeTarget=null,nearest=null,visible=false,pendingStation=null;
 const cell=1.5;const nx=Math.floor((bounds.xmax-bounds.xmin)/cell)+1,nz=Math.floor((bounds.zmax-bounds.zmin)/cell)+1;
 function walkable(x,z){return x>=bounds.xmin+.5&&x<=bounds.xmax-.5&&z>=bounds.zmin+.5&&z<=bounds.zmax-.5&&pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!blockers.some(b=>{let a=b.angle||0,dx=x-b.x,dz=z-b.z;return Math.abs(Math.cos(a)*dx-Math.sin(a)*dz)<b.w/2+.82&&Math.abs(Math.sin(a)*dx+Math.cos(a)*dz)<b.d/2+.82})}
@@ -7130,7 +7136,7 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=-16;pan.z=-36;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
 function narrowViewportScale(aspect){return aspect<.85?Math.min(1.85,.85/aspect):1}
 function overviewHalfHeight(aspect,compact){
  return Math.max(skillsOverview.w/(2*aspect*(compact?.91:.68)*.97),skillsOverview.d/(2*.76));
@@ -7173,12 +7179,11 @@ $('start').onclick=()=>{
  clearRoute();
  player.set(spawnPoint[0],.24,spawnPoint[1]);
  rover.rotation.y=0;
- focus.set(player.x,0,player.z-27);
- pan.z=-17;
+ focus.set(player.x,0,player.z-10);
  const aspect=innerWidth/innerHeight;
  const compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
  const referenceHalfHeight=Math.max(173/(2*aspect*(compact?.91:.60)*.97),76/(2*.76));
- setZoom(referenceHalfHeight*1.13/narrowViewportScale(aspect));
+ setZoom(referenceHalfHeight/narrowViewportScale(aspect));
  setTimeout(scheduleAssets,250);
 };
 $('home').onclick=()=>{playing=false;document.body.classList.remove('playing','map-open');close();keys.clear();resetStick();clearRoute();$('travelList').classList.remove('open')};$('interact').onclick=()=>open(nearest);
@@ -7216,7 +7221,7 @@ function drawMap(){
  poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)poly(d.poly,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');poly(squareOutline,'#d7cbb2','#a29b7e');
  for(const r of routes){mc.beginPath();r.points.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.lineWidth=r.kind==='road'?5:2;mc.lineCap='round';mc.lineJoin='round';mc.strokeStyle='#f4efe3';mc.stroke()}
  if(route.length){mc.beginPath();mc.moveTo(mx(player.x),mz(player.z));for(const [x,z] of route)mc.lineTo(mx(x),mz(z));mc.strokeStyle='#197b96';mc.lineWidth=2.3;mc.stroke()}
- for(const d of districts){let [x,z]=d.label;mc.font='bold 13px sans-serif';mc.textAlign='center';mc.strokeStyle='#f7f9ef';mc.lineWidth=3;mc.strokeText(d.name,mx(x),mz(z));mc.fillStyle='#345344';mc.fillText(d.name,mx(x),mz(z))}
+ for(const d of districts){let [x,z]=d.worldLabel??sitePoint(...d.label);mc.font='bold 13px sans-serif';mc.textAlign='center';mc.strokeStyle='#f7f9ef';mc.lineWidth=3;mc.strokeText(d.name,mx(x),mz(z));mc.fillStyle='#345344';mc.fillText(d.name,mx(x),mz(z))}
  for(const s of stations){if(s.stage>stage)continue;mc.fillStyle=s.color;mc.beginPath();mc.arc(mx(s.x),mz(s.z),visited.has(s.id)?7:4.5,0,Math.PI*2);mc.fill();mc.strokeStyle='#fff';mc.lineWidth=1.5;mc.stroke()}
  if(Math.hypot(pan.x,pan.z)>2){mc.strokeStyle='#567b8a';mc.lineWidth=2;mc.strokeRect(mx(focus.x+pan.x)-9,mz(focus.z+pan.z)-7,18,14)}
  mc.fillStyle='#126078';mc.beginPath();mc.arc(mx(player.x),mz(player.z),6,0,6.3);mc.fill();mc.strokeStyle='white';mc.lineWidth=2.5;mc.stroke()
