@@ -45,3 +45,7 @@ The two campuses occupy distinct enlarged parcels within the education district.
 ### Mason Square campus
 
 The Mason placeholder is replaced with an original photo-referenced Blender campus model, including the sloped silver-panel tower, green Mason Square glazed podium, connected academic wing, rounded eastern building, landscaped courtyard and angled brick-and-stone entrance monument at the right front. One material-embedded GLB is loaded at 0.57 scale. Fast travel uses a deliberately front-left oblique view based on the fourth reference photo. The main footprints, planted tree beds and monument are registered as navigation obstacles. The campus is a visual approximation, not a survey-grade reconstruction.
+
+### Campus photographic views and readable monuments
+
+Fast travel to either university now uses a close, low, perspective camera instead of the overhead orthographic exploration camera. Mason's front-left perspective is based on the supplied fourth campus photo. Reset camera returns to the overhead map. The GMU monument is enlarged uniformly by 65%, centered toward the right-front edge; DMU's gate is enlarged by about 18%. The physical three-dimensional gate inscriptions use larger, contrasting letters with modeled outlines. The navigation footprints and approach paths are updated.
