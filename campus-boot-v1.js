@@ -6655,7 +6655,7 @@ gmuSolid(32.8,-9.6,14.5,21.2);
 
 for(const [x,y] of [[2,-11],[12,-10],[21,-12],[6,-19],[18,-20]])gmuSolid(x,-y,4.15,4.15);
 // Mason Square is now a smaller side landmark; the engineering building takes center stage.
-moveDistrict(chunk,15,12,62,150,.13,0,.75);
+moveDistrict(chunk,15,12,67,150,.13,0,.75);
 // Campus monuments are positioned inside their respective front courts, matching the annotated reference.
 const gateD=[-42.7655048,109.08531623],dmuGateSite=group(scene,...[gateD[0],0,gateD[1]]);
 dmuGateSite.rotation.y=.24;
@@ -7000,7 +7000,7 @@ for(const st of stations){if(st.id==='gate')continue;let plaza=new T.Mesh(new T.
 paintRoads();
 // Additional real campus landmarks intentionally use the four former empty lots.
 const eduLandmarks=[
- {name:'DMU_NewLibrary',at:[-23,124],size:[37,31],block:[33,25,0,0],yaw:-.24,scale:1.05},
+ {name:'DMU_NewLibrary',at:[14,139],size:[37,31],block:[33,25,0,0],yaw:-.13,scale:.92},
  {name:'DMU_ExhibitionHall',at:[-110,105],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
  {name:'GMU_NguyenEngineering',at:[99,125],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:1.5},
  {name:'GMU_JohnsonCenter',at:[106,162],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
