@@ -6750,7 +6750,10 @@ if(skillsCampus){
 const workshopStation=station('skills','Skills Workshop',16,-12,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-10);
 workshopStation.anchorHeight=4.5;
 moveDistrict(chunk,16,-39,-86,-92,.10,2,1.52);
-const skillsOverview={x:workshopStation.anchorX-29*Math.sin(.10)*1.52,z:workshopStation.anchorZ-29*Math.cos(.10)*1.52,w:159,d:69};
+const skillsCenter=workshop.getWorldPosition(new T.Vector3());
+const skillsRight=workshop.localToWorld(new T.Vector3(1,0,0)).sub(skillsCenter);
+const skillsAzimuth=Math.atan2(-skillsRight.z,skillsRight.x)+.10;
+const skillsOverview={x:skillsCenter.x,z:skillsCenter.z,w:161,d:76};
 let framedSkill=null;
 // Hobbies: four balanced, separately modeled miniature venues.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
@@ -6970,7 +6973,7 @@ path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],
 path(['westJ','westAcademic',[-40.70,15.62],[-47.99,10.25],[-84.43,32.39],[-101.63,33.89],[-114.87,21.50],'westFar'],5);
 path(['westFar',[-99.12,-2.59],[-66.48,-18.65],[-46.93,-30.45],[-35.56,-40.26],[-28,-51]],5);
 // Skills loop joins the industrial western perimeter instead of mirroring the arena.
-path(['lower',[-28,-51],[-52,-64],[-71,-68],[-94,-68],[-110,-83],[-124,-70],[-122,-48],[-120.65,-25.61],'westFar'],4.8);
+path(['lower',[-28,-51],[-52,-63],[-71,-67],[-94,-67],[-109,-67],[-128,-65],[-126,-46],[-120.65,-25.61],'westFar'],4.8);
 // The project district bends around the east edge into the research avenue.
 path(['lower',[27,-53],[49,-65],[65,-68],[91,-68],[111,-76],[120,-60],[117,-42],'eastJ'],4.8);
 path(['park',[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194],'parkRear'],5);
@@ -7102,11 +7105,11 @@ function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();p
 function frameSkills(s){
  framedSkill=s;
  overheadView();
- angle=.10;cameraHeight=145;cameraDistance=130;
+ angle=skillsAzimuth;cameraHeight=145;cameraDistance=130;
  const single=Boolean(s.skillLab), v=single?{x:s.anchorX,z:s.anchorZ,w:48,d:35}:skillsOverview;
  const aspect=innerWidth/innerHeight, compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
  const panel=$('dialog').classList.contains('skills-detail')&&$('dialog').classList.contains('open');
- const width=panel&&!compact?1-Math.min(420,innerWidth-36)/innerWidth:.92;
+ const width=panel&&!compact?1-Math.min(420,innerWidth-36)/innerWidth:single||compact?.91:.80;
  const height=panel&&compact?.48:.76;
  const fitted=Math.max(v.w/(2*aspect*width*.93),v.d/(2*height));
  const correction=aspect<.85?Math.min(1.85,.85/aspect):1;
