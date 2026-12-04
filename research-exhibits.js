@@ -86,14 +86,15 @@ export function buildResearch(ctx) {
  plate(sg,'FLOOD / FIRE SCENARIOS',11,14.1,16);
 
  // 02: an original, stylized humanoid reach–avoid arena.
- const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',127,-2,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The entire arena outside the guarded enclosure is open to attackers, while the defender intercepts them outside the protected core. This is a stylized explanatory animation, not a computed policy.',[
+ const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',127,-2,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
  ['Hidden types and beliefs','One attacker has the hidden key; the defender reasons about its identity while protecting the objective.'],
  ['Research methods','Bayesian belief updates, Monte Carlo counterfactual regret minimization (MCCFR), neural policy approximation, and information-set tree search (PUCT/UCB).'],
  ['Research data','Training samples are used in the policy approximation workflow.']]);
  const pg=pe.g;plot(pg,-9,2,-14.9,15,2.8,'DEFENDER / BELIEF',['ATTACKER A','ATTACKER B'],(i,p)=>i?1-(.25+p*.075):.25+p*.075,['#d97958','#639bbc']);
  plot(pg,8,2,-14.9,15,2.8,'POLICY / TREE SEARCH',['ACTIONS','VALUE','EXPLORATION'],(i,p)=>.26+((i*3+p)%8)*.085,['#79c7b5','#e5b76a']);
  floor(pg,0,0,36,23,'#566b77');for(let x=-16;x<=16;x+=4)stripe(pg,x,0,.035,23,'#81939d');for(let z=-10;z<=10;z+=4)stripe(pg,0,z,36,.035,'#81939d');
- // The entire combat floor is neutral and open; only the core enclosure is marked.
+ // Neutral open attack floor; blue defensive zone remains clearly marked.
+ stripe(pg,12,0,10,21,'#3b718b');
  // A protected physical objective, not an empty circle. Guard posts leave the approach open;
  // the blue defender's entire patrol stays on the exterior side (x < 8).
  const goalX=13;floor(pg,goalX,0,8,9,'#739aa9',.26);
