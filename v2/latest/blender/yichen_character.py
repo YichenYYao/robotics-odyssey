@@ -21,7 +21,7 @@ def ell(key,name,p,s,material,n=16,m=10,tilt=0,jaw=False):
         t=pi*j/m
         for i in range(n):
             a=2*pi*i/n;x=s[0]*sin(t)*cos(a);y=s[1]*cos(t);z=s[2]*sin(t)*sin(a)
-            if jaw and y<0:x*=1+.50*y/s[1]
+            if jaw and y<0:x*=1+.30*y/s[1]
             verts.append((p[0]+x*cos(tilt)-y*sin(tilt),p[1]+x*sin(tilt)+y*cos(tilt),p[2]+z))
     for j in range(m):
         for i in range(n):
@@ -44,8 +44,8 @@ def tube(key,name,pts,r,material,n=7,closed=False):
 ell('head','Face / tapered jaw',(0,-.015,0),(.217,.252,.19),'skin',24,14,jaw=True)
 for q in (-1,1):
     ell('head','Ear',(q*.207,-.025,0),(.041,.069,.042),'skin',12,8)
-    ell('head','Eye white',(q*.079,.018,.176),(.053,.026,.024),'eye',14,8)
-    ell('head','Iris',(q*.079,.018,.195),(.023,.024,.010),'iris',12,8)
+    ell('head','Eye white',(q*.079,.018,.176),(.046,.021,.020),'eye',14,8)
+    ell('head','Iris',(q*.079,.018,.195),(.018,.019,.009),'iris',12,8)
     ell('head','Eye highlight',(q*.079-.006,.027,.204),(.007,.007,.004),'eye',8,6)
     tube('head','Eyebrow',[(q*.031,.065,.19),(q*.074,.078,.192),(q*.12,.065,.177)],.011,'brow')
 ell('head','Nose',(0,-.033,.188),(.033,.055,.046),'skin',14,8)
@@ -63,13 +63,24 @@ for q in (-1,1):
     tube('glasses','Temple',[(q*.16,.03,.21),(q*.223,.028,.04),(q*.215,.015,-.025)],.008,'glasses',6)
 tube('glasses','Bridge',[(-.025,.033,.218),(0,.044,.221),(.025,.033,.218)],.008,'glasses',6)
 # Rounded clothing silhouette / editable modular limbs, local pivots match the web animation.
-ell('torso','Tailored torso',(0,0,0),(.265,.31,.157),'shirt',16,10)
-ell('torso','Shoulder line',(0,.17,0),(.275,.13,.153),'shirt',16,8)
-ell('torso','Neck',(0,.30,0),(.083,.092,.08),'skin',12,8)
-ell('arm','Upper sleeve',(0,-.105,0),(.093,.15,.095),'shirt',12,8)
-ell('arm','Forearm',(0,-.30,0),(.069,.155,.071),'skin',12,8)
+def loft(key,name,rings,material,n=16):
+    vs=[];fs=[]
+    for y,x,z in rings:
+        for i in range(n):
+            a=i*2*pi/n
+            vs.append((x*cos(a),y,z*sin(a)))
+    for j in range(len(rings)-1):
+        for i in range(n):
+            a=j*n+i;b=j*n+(i+1)%n;fs.append((b,a,a+n,b+n))
+    fs += [tuple(range(n)),tuple(range((len(rings)-1)*n,len(rings)*n))[::-1]]
+    return add(key,name,vs,fs,material)
+loft('torso','Tailored shirt', [(-.31,.17,.12),(-.27,.215,.144),(-.12,.218,.153),(.10,.256,.162),(.215,.273,.145),(.26,.19,.118),(.29,.096,.082)],'shirt')
+ell('torso','Neck',(0,.29,0),(.083,.109,.08),'skin',12,8)
+loft('torso','Waist and hips',[(-.40,.175,.116),(-.33,.226,.137),(-.24,.209,.127)],'pants')
+loft('arm','Upper sleeve',[(-.24,.075,.08),(-.17,.097,.099),(-.03,.113,.104),(.045,.09,.087)],'shirt',12)
+ell('arm','Forearm',(0,-.30,0),(.073,.162,.075),'skin',12,8)
 ell('arm','Hand',(0,-.475,.013),(.074,.090,.055),'skin',12,8)
-ell('leg','Trouser leg',(0,-.22,0),(.110,.261,.112),'pants',12,8)
+loft('leg','Trouser leg',[(-.47,.085,.085),(-.40,.104,.105),(-.22,.107,.105),(-.04,.116,.115),(.045,.106,.103)],'pants',12)
 ell('leg','Shoe',(0,-.48,.064),(.115,.074,.17),'shoe',12,8)
 # Move modular components into an assembled character for editing in Blender.
 data={}
