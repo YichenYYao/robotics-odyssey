@@ -67,3 +67,6 @@ The existing DMU and GMU models and their approaches are now 1.52× and 1.60× t
 
 ## Reference-based education landmarks
 Additional original 3D interpretations of the DMU new library and Maritime Education Museum, and GMU Nguyen Engineering Building and Johnson Center / Wilkins Plaza clock occupy formerly vacant campus plots. Existing school name monuments are moved beside their entrance branch roads. The campus is an illustrative composite, not a geographically exact survey. References: https://bkzs.dlmu.edu.cn/xxfz/xxhj/tsg.htm ; https://alumni.dlmu.edu.cn/info/1028/4535.htm ; https://cec.gmu.edu/why-choose-cec ; https://studentcenters.gmu.edu/the-johnson-center/ ; https://www.gmu.edu/about/campuses/landmarks .
+
+## Campus composition refinement
+Lower 34° overview camera, aligned principal academic front elevations, varied auxiliary orientations, adjusted auxiliary proportions, enlarged school monuments at the two road crossings, and forward-mounted industrial signs. DMU New Library remodelled from three supplied reference photographs: twin brick drums, arched entry, stone portico, vertical window bays and glazed roof atrium.
