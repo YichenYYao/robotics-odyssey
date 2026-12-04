@@ -78,6 +78,7 @@ button:active{transform:scale(.97)}
 @media(max-width:700px){.sign.welcome-speech{font-size:11px;max-width:145px;padding:7px 9px;transform:translate(-40%,-100%)}.sign.welcome-speech:after{left:40%}}
 .hobby-sign{font-size:13px!important;background:#f7f4ea!important;border:1px solid #a8bcb2!important;color:#31574d!important;white-space:nowrap;pointer-events:auto;}
 .skill-sign{font-size:12px;padding:6px 9px;white-space:nowrap}
+@media(max-width:760px),(pointer:coarse){.dialog.skills-detail{max-height:47dvh}.skill-sign{font-size:11px;padding:5px 7px}}
 </style>
 
 </head><body>
@@ -96,6 +97,6 @@ window.addEventListener('error',function(e){if(!window.worldReady&&e.message)win
 setTimeout(()=>{if(!window.worldReady)document.getElementById('loader').textContent='Preparing the 3D campus…'},8000);
 setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startup is taking too long'})},30000);
 </script>
-<script defer src="./skills-campus.js?v=1"></script>
-<script defer src="./campus-boot-v1.js?v=skills-campus-1" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
+<script defer src="./skills-campus.js?v=2"></script>
+<script defer src="./campus-boot-v1.js?v=skills-campus-2" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
 </body></html>

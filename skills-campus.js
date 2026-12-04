@@ -1,68 +1,130 @@
 /* Robotics Odyssey · Skills Workshop exhibits */
 window.skillsCampus = (() => {
   const labs = [
-    { id:'gazebo', name:'Gazebo', subtitle:'ROS 2 navigation', color:'#567d72', x:-16, z:-8,
+    { id:'gazebo', name:'Gazebo', subtitle:'ROS 2 navigation', color:'#567d72', x:-34, z:-13,
       action:'Place obstacle', reset:'Clear obstacle', note:'Move a crate into the aisle and watch the rover take a different route.',
       states:['The direct aisle is clear.','The rover follows a detour around the crate.'] },
-    { id:'mujoco', name:'MuJoCo', subtitle:'Contact dynamics', color:'#927250', x:0, z:-8,
+    { id:'mujoco', name:'MuJoCo', subtitle:'Contact dynamics', color:'#927250', x:0, z:-13,
       action:'Increase grip', reset:'Reduce grip', note:'Change the contact grip and watch what happens to the block.',
       states:['Low grip: the block slips.','High grip: the gripper holds the block.'] },
-    { id:'isaac', name:'Isaac Sim', subtitle:'Synthetic vision', color:'#617e54', x:16, z:-8,
+    { id:'isaac', name:'Isaac Sim', subtitle:'Synthetic vision', color:'#617e54', x:34, z:-13,
       action:'Show segmentation', reset:'Show camera view', note:'Switch between a camera-style view and semantic masks of the same objects.',
       states:['Camera view of the workcell.','Semantic masks label the objects with distinct colors.'] },
-    { id:'carla', name:'CARLA', subtitle:'Driving simulation', color:'#556e8b', x:-16, z:5,
+    { id:'carla', name:'CARLA', subtitle:'Driving simulation', color:'#556e8b', x:-34, z:12,
       action:'Add fog', reset:'Clear fog', note:'Change the weather and compare visibility at the crosswalk.',
       states:['Clear weather.','Fog reduces contrast and obscures the far side of the crossing.'] },
-    { id:'matlab', name:'MATLAB', subtitle:'Control tuning', color:'#a26746', x:0, z:5,
+    { id:'matlab', name:'MATLAB', subtitle:'Control tuning', color:'#a26746', x:0, z:12,
       action:'Increase damping', reset:'Reduce damping', note:'Compare two normalized step responses to the same setpoint.',
       states:['Lower damping: larger overshoot and more oscillation.','Higher damping: smaller overshoot and faster settling.'] },
-    { id:'learning', name:'PyTorch + LoRA', subtitle:'Model adaptation', color:'#78668d', x:16, z:5,
+    { id:'learning', name:'PyTorch + LoRA', subtitle:'Model adaptation', color:'#78668d', x:34, z:12,
       action:'Show adapted output', reset:'Show base output', note:'Compare illustrative outputs for “Move the blue box to Zone B.”',
       states:['Base example: natural-language response.','Adapted example: structured action, object and destination.'] },
   ];
   const states = new Map();
-  function build({root,T,group,box,cyl,agv,animated}) {
+  function build({root,group,box,cyl,agv,animated,signText}) {
     for (const lab of labs) {
       const g=group(root,lab.x,0,lab.z), color=lab.color;
+      g.scale.setScalar(2.35);
       const enabled=()=>states.get(lab.id)===true;
       box(g,0,.14,0,12,.28,9,'#d4d8ce');
       box(g,0,.33,4.3,12,.13,.24,color);
+      box(g,0,.36,-4.2,11.8,.20,.24,color);
       if(lab.id==='gazebo'){
-        for(const x of [-4.5,4.5]) for(const z of [-2.6,0,2.6]) box(g,x,1,z,1.2,1.5,1.8,'#8d765b');
-        const crate=box(g,0,.65,0,1.2,.75,1.2,'#a47b50'), rover=agv(g,0,2.5,color);
-        animated.push(t=>{const p=(t*.42)%1;crate.position.x=enabled()?0:3.3;rover.position.set(enabled()?2.1*Math.sin(Math.PI*p):0,.28,3-6*p)});
+        for(const x of [-4.55,4.55]) for(const z of [-2.75,0,2.75]){
+          for(const dx of [-.63,.63])for(const dz of [-.88,.88]) box(g,x+dx,1.23,z+dz,.12,1.9,.12,'#65716a');
+          for(const y of [.52,1.19,1.82])box(g,x,y,z,1.37,.10,1.9,'#748279');
+          for(const dz of [-.46,.42])box(g,x,.83,z+dz,.82,.54,.69,'#a18461');
+          box(g,x,1.49,z-.3,.82,.50,.65,'#bf9e75');
+        }
+        const crate=box(g,0,.65,0,1.2,.75,1.2,'#a47b50');
+        const rover=agv(g,0,3,color), second=agv(g,-2,-3,'#a09664');
+        const markers=Array.from({length:13},()=>cyl(g,0,.31,0,.08,.025,'#4b897a'));
+        function route(p,detour){return [detour?2.15*Math.sin(Math.PI*p)**2:0,3.55-7.1*p]}
+        animated.push(t=>{
+          const detour=enabled(), raw=(t*.18)%2, p=raw<1?raw:2-raw, [x,z]=route(p,detour);
+          crate.position.x=detour?0:3.1;
+          rover.position.set(x,.28,z);
+          rover.rotation.y=Math.atan2(detour?2.15*Math.PI*Math.sin(2*Math.PI*p):0,-7.1)+(raw<1?0:Math.PI);
+          second.position.z=2.95*Math.sin(t*.55);
+          second.rotation.y=Math.cos(t*.55)>0?0:Math.PI;
+          markers.forEach((marker,i)=>{const [mx,mz]=route(i/12,detour);marker.position.x=mx;marker.position.z=mz});
+        });
       } else if(lab.id==='mujoco'){
-        box(g,0,.57,0,5,.6,4,'#9ca8a0');
-        cyl(g,-1.5,1.05,0,.66,.35,color);
-        const arm=box(g,-1,1.95,0,.45,2,.5,color);
-        arm.rotation.z=-.38;
-        box(g,.25,2.8,0,2,.42,.4,color);
-        for(const x of [.85,1.45]) box(g,x,2.28,0,.17,.58,.4,'#475951');
-        const block=box(g,1.15,1.28,0,.46,.46,.46,'#c38354');
-        animated.push(t=>{block.position.y=enabled()?2.05:1.13+.87*Math.max(0,1-((t*.7)%1)*3)});
+        box(g,0,.61,0,8,.66,5,'#9ca8a0');
+        for(const x of [-3,3]) box(g,x,.46,1.6,.26,.48,.26,'#53665c');
+        const pedestal=group(g,-1.7,.96,0);
+        cyl(pedestal,0,.14,0,.67,.28,color);
+        const shoulder=group(pedestal,0,.42,0);
+        box(shoulder,.74,0,0,1.55,.34,.40,color);
+        const elbow=group(shoulder,1.45,0,0);
+        cyl(elbow,0,0,0,.28,.35,'#495c56');
+        box(elbow,.71,0,0,1.45,.28,.32,color);
+        const tool=group(elbow,1.37,0,0);
+        for(const z of [-.27,.27])box(tool,.05,-.25,z,.18,.52,.14,'#475951');
+        const block=box(g,1.15,1.20,0,.42,.42,.42,'#c38354');
+        box(g,1.65,.953,1.15,1.25,.025,1.15,'#7da192');
+        const point=block.position.clone();
+        animated.push(t=>{
+          const p=(t*.18)%1, lift=Math.sin(p*Math.PI)**2;
+          pedestal.rotation.y=.85*(1-Math.cos(p*Math.PI*2))/2;
+          shoulder.rotation.z=.25+.65*lift;
+          elbow.rotation.z=-.38-.9*lift;
+          tool.rotation.z=-shoulder.rotation.z-elbow.rotation.z;
+          tool.getWorldPosition(point);g.worldToLocal(point);
+          block.position.set(point.x,enabled()?point.y-.45:Math.max(1.18,point.y-.45-2.2*lift),point.z);
+        });
       } else if(lab.id==='isaac'){
+        box(g,0,.81,-3.45,10,1,.2,'#849888');
         for(const x of [-3.6,3.6]){
           cyl(g,x,1.2,-2,.12,2.2,color);
           box(g,x,2.45,-2,1.4,.55,.65,'#eff0c5');
+          box(g,x,.45,-2,.8,.3,.8,'#586c62');
         }
-        box(g,0,.5,0,5,.42,4,'#a9b9b3');
-        box(g,-1,.95,.3,1.2,.55,1.2,'#5884a3');
-        cyl(g,1,.94,-.3,.55,.5,'#b68a50');
+        box(g,0,.5,0,6.5,.42,4,'#a9b9b3');
+        const cube=box(g,-1,.99,.3,1.2,.55,1.2,'#5884a3');
+        const cylinder=cyl(g,1,.97,-.3,.55,.5,'#b68a50');
+        const cameraRig=group(g,0,1.2,2.85);
+        cyl(cameraRig,0,-.48,0,.13,.95,color);
+        box(cameraRig,0,.1,0,1,.57,.60,'#405952');
+        const mask=group(g,3.6,1.55,-2.53);
+        box(mask,0,0,0,2.6,1.4,.18,'#354a44');
+        box(mask,-.53,0,.11,.56,.56,.07,'#16b8c5');
+        cyl(mask,.50,0,.11,.31,.30,'#ef7293');
+        animated.push(t=>{cube.rotation.y=t*.65;cylinder.position.z=-.3+.48*Math.sin(t);cameraRig.rotation.y=.32*Math.sin(t*.7);mask.visible=enabled()});
       } else if(lab.id==='carla'){
-        box(g,0,.31,0,10,.12,5,'#626e70');
-        for(let x=-3.5;x<=3.5;x+=1) box(g,x,.39,.9,.44,.02,1.5,'#ece9dc');
-        const car=agv(g,0,-1.15,color);
-        animated.push(t=>{car.position.x=((t*2)%8)-4});
-        box(g,4.4,1,-2.6,.13,1.6,.13,'#65766f');
-        box(g,4.4,1.9,-2.6,.4,.55,.28,'#b59e55');
+        box(g,0,.31,0,11.4,.12,6.2,'#626e70');
+        for(let x=-4.9;x<5;x+=1.4) box(g,x,.38,0,.74,.02,.07,'#e6cf8b');
+        for(let z=-2.5;z<3;z+=.69)box(g,1.45,.39,z,1.65,.02,.33,'#ece9dc');
+        for(const z of [-3.31,3.31])box(g,0,.42,z,11.5,.19,.39,'#b6b9ae');
+        const cars=[agv(g,0,-1.52,color),agv(g,0,1.57,'#a86a52')];
+        const signal=group(g,2.6,0,-3.55);
+        cyl(signal,0,1.1,0,.09,2.2,'#65766f');
+        box(signal,0,2.2,0,.45,.83,.25,'#334340');
+        const red=cyl(signal,0,2.43,.17,.13,.08,'#e47863'),green=cyl(signal,0,2.00,.17,.13,.08,'#70b681');
+        red.rotation.x=green.rotation.x=Math.PI/2;
+        animated.push(t=>{
+          const phase=(t*.15)%1, travel=phase<.45?phase/.45*.63:phase<.65?.63:.63+(phase-.65)/.35*.37;
+          red.visible=phase>=.45&&phase<.65;green.visible=!red.visible;
+          cars.forEach((car,i)=>{car.position.x=(11*travel-5.5)*(i?-1:1);car.rotation.y=i?-Math.PI/2:Math.PI/2});
+        });
       } else {
-        for(const x of [-2,2]){
-          box(g,x,.65,0,2.8,.75,2.2,color);
-          box(g,x,1.7,-.55,2.2,1.05,.22,'#344c47');
-          box(g,x,1.7,-.41,1.9,.8,.05,lab.id==='matlab'?'#b3c4a5':'#b8acd1');
+        for(const x of [-2.4,2.4]){
+          box(g,x,.65,0,3.25,.75,2.2,color);
+          box(g,x,1.7,-.55,2.55,1.14,.22,'#344c47');
+          box(g,x,1.7,-.41,2.25,.92,.05,lab.id==='matlab'?'#b3c4a5':'#b8acd1');
+          box(g,x,1.07,.52,1.15,.08,.39,'#4c5e57');
         }
-        if(lab.id==='matlab') agv(g,3,2.8,color);
+        if(lab.id==='matlab'){
+          const rover=agv(g,0,2.65,color);
+          box(g,0,.29,2.65,10,.08,1.9,'#a7b4a6');
+          box(g,2,.35,2.65,.08,.05,1.86,'#e8e8d7');
+          animated.push(t=>{const p=(t*.28)%1;rover.position.x=2-6*Math.exp(-(enabled()?7:3)*p)*Math.cos((enabled()?9:15)*p);rover.rotation.y=Math.PI/2});
+        }else{
+          const traces=Array.from({length:8},(_,i)=>box(g,2.4,1.42+i*.08,-.367,1.4-(i%3)*.3,.026,.028,'#695782'));
+          animated.push(t=>{traces.forEach((trace,i)=>{trace.visible=i<(Math.floor(t*5)%11)&&(enabled()||i<4)})});
+        }
       }
+      signText(g,lab.name,0,1.00,4.32,5.2,.8);
     }
   }
 

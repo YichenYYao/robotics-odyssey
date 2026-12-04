@@ -6554,14 +6554,14 @@ function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,
 function geoWarp(x,z){const k=T.MathUtils.smoothstep(z,-125,-90),xx=x+19*(1-k)+k*(12*Math.sin((z+27)/38)+.14*z+8*Math.sin(x/36)*Math.cos(z/64)),zz=z-4*(1-k)+k*(.21*x+10*Math.sin((x+23)/47)+5*Math.sin(z/35)*Math.sin(x/58));return [xx,zz]}
 function sitePoint(x,z){return geoWarp(x,z).map(v=>v*S)}
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
-const campus=scaled([[-118,77],[-131,47],[-124,13],[-132,-23],[-130,-58],[-137,-91],[-107,-120],[-79,-128],[-85,-167],[-74,-193],[-49,-207],[-5,-212],[39,-207],[73,-199],[82,-168],[91,-143],[114,-128],[136,-98],[133,-67],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
+const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-149,-57],[-158,-91],[-136,-119],[-107,-128],[-79,-128],[-85,-167],[-74,-193],[-49,-207],[-5,-212],[39,-207],[73,-199],[82,-168],[91,-143],[114,-128],[136,-98],[133,-67],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
- {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-76,31],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,34],[-36,28]]),label:[-6,89]},
+ {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
- {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:scaled([[-120,23],[-101,37],[-86,33],[-47,25],[-24,25],[-21,-12],[-20,-41],[-42,-53],[-59,-60],[-80,-57],[-114,-41],[-123,-3]]),label:[-102,27]},
+ {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:scaled([[-126,19],[-104,23],[-86,22],[-49,20],[-27,17],[-21,-12],[-20,-41],[-42,-53],[-59,-60],[-80,-57],[-119,-42],[-128,-3]]),label:[-105,17]},
  {name:'PROJECT ARENA',subtitle:'ALGORITHM TEST FIELD',stage:2,color:'#b0ba95',map:'#a75c46',poly:scaled([[30,-55],[54,-48],[102,-52],[115,-76],[105,-103],[81,-116],[43,-110],[29,-88]]),label:[80,-92]},
- {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-115,-57],[-89,-62],[-38,-64],[-29,-78],[-42,-106],[-80,-116],[-111,-101],[-122,-78]]),label:[-86,-96]},
+ {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-137,-74],[-112,-69],[-83,-72],[-47,-72],[-35,-83],[-42,-114],[-84,-122],[-123,-119],[-143,-99]]),label:[-85,-117]},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:scaled([[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]]),label:[23,-137]}
 ];
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
@@ -6635,7 +6635,7 @@ for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4
 const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,'My undergraduate years in Dalian, China. Pass the gold-lettered stone monument and explore the landmark library, twin brick towers, colonnade and Confucius courtyard, recreated in Blender from campus photographs.',[['Bachelor’s degree · 2023','Dalian Maritime University. Undergraduate study completed in 2023.'],['Campus landmarks','The original ring-shaped library, the new library (2022), and the Maritime Education Museum / Exhibition Hall, recreated as compact 3D interpretations.']],-15+5,13+31.6);
 dmuStation.anchorHeight=3.2;
 const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
-moveDistrict(chunk,-15,13,-40,54,.199280059,0,1.45);
+moveDistrict(chunk,-15,13,-40,59,.199280059,0,1.45);
 chunk=beginDistrict();
 const gmu=group(scene,15,0,12),gmuAsset=group(gmu),gmuScale=.57;
 // Model is a single editable campus: the left wedge tower, lower connected wing,
@@ -6703,7 +6703,7 @@ solid(6.1,-34,12.1,.75);solid(6.1,-27.8,9,1.6);
 const techRoot=group(scene,-22,0,-20);const tech=npc(techRoot,17,7.3,[[17,7.3],[14.2,8.7],[8,7.3],[14.2,10.7],[22,10.2],[26,11.7],[22,10.2]],true,'factory');
 tech.scale.setScalar(2.45);
 const wellwitStation=station('wellwit','WellWit Robotics',-16,-3.5,C.yellow,'A full-scale cutaway automation warehouse inspired by WellWit products, with high-bay racks, pallet storage, roller conveyors, commissioning consoles, a separate AMR navigation and charging test yard, and mobile robots.',[['Field Robotics Engineer Intern · 2026','Supported AMR/AGV deployment, SLAM mapping, localization, fleet testing, troubleshooting and real-world system integration.'],['WellWit robot fleet','Low-profile and lifting AMRs, two-tier picking robots, laser SLAM stacker, mobile manipulator and roller-transfer AMR.'],['Deployment test yard','Product-inspired towing AMR, heavy-load platform and humanoid composite AMR demonstrations, generalized QR and LiDAR localization fixtures, and automatic charging booths.']],-16,-20);
-moveDistrict(chunk,-16,-20,-50.018,-8.753,-.191283,1,1.50);
+moveDistrict(chunk,-16,-20,-53,-13,-.191283,1,1.50);
 chunk=beginDistrict();
 // Original branded concept, inspired by AskMAE's publicly available website.
 const ai=group(scene,16,0,-20);
@@ -6731,22 +6731,27 @@ chunk=beginDistrict();
 const workshop=group(scene,16,0,-39);
 const skillsCampus=window.skillsCampus;
 if(skillsCampus){
- skillsCampus.build({root:workshop,T,group,box,cyl,agv,animated});
- box(workshop,0,.04,-1.5,47,.065,24,'#c9ccbd');
- box(workshop,0,.085,-1.5,44,.03,2.3,'#aebbb1');
- box(workshop,0,.085,10.1,44,.03,1.8,'#aebbb1');
- for(const x of [-8,8])box(workshop,x,.085,4.6,1.7,.03,12,'#aebbb1');
+ box(workshop,0,.04,-.6,101,.065,52,'#c8cec0');
+ box(workshop,0,.08,-.6,99,.023,3.6,'#a6b7ab');
+ box(workshop,0,.08,24.9,99,.023,3.4,'#a6b7ab');
+ for(const x of [-17,17])box(workshop,x,.08,0,3.3,.023,48,'#a6b7ab');
+ for(const x of [-49.6,49.6])for(const z of [-23,0,23]){
+  box(workshop,x,.29,z,1.4,.42,4.8,'#879e81');
+  box(workshop,x,.54,z,1.1,.12,4.52,'#a7bd8e');
+ }
+ skillsCampus.build({root:workshop,group,box,cyl,agv,animated,signText});
  for(const lab of skillsCampus.labs){
-  const exhibit=station('skill-'+lab.id,lab.name,16+lab.x,-39+lab.z+5.2,lab.color,lab.note,[],16+lab.x,-39+lab.z);
-  exhibit.anchorHeight=4.8;
+  const exhibit=station('skill-'+lab.id,lab.name,16+lab.x,-39+lab.z+11.2,lab.color,lab.note,[],16+lab.x,-39+lab.z);
+  exhibit.anchorHeight=10;
   exhibit.skillLab=lab.id;
   exhibit.marker.classList.add('skill-sign');
  }
 }
-const workshopStation=station('skills','Skills Workshop',16,-27,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-26);
-workshopStation.anchorHeight=3.3;
-moveDistrict(chunk,16,-39,-71,-81,.10,2,1.15);
-// Consider the skills platforms a single precinct when centering its entrance.
+const workshopStation=station('skills','Skills Workshop',16,-12,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-10);
+workshopStation.anchorHeight=4.5;
+moveDistrict(chunk,16,-39,-86,-92,.10,2,1.52);
+const skillsOverview={x:workshopStation.anchorX-29*Math.sin(.10)*1.52,z:workshopStation.anchorZ-29*Math.cos(.10)*1.52,w:159,d:69};
+let framedSkill=null;
 // Hobbies: four balanced, separately modeled miniature venues.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
 const gym=group(rec,-34,0,23);gym.scale.setScalar(2.4);const metal='#899da8', rubber='#394650', pad='#203449', sport='#d9744e';
@@ -6983,7 +6988,7 @@ paintRoads();
 // Additional real campus landmarks intentionally use the four former empty lots.
 const eduLandmarks=[
  {name:'DMU_NewLibrary',at:[-10,62],size:[37,31],block:[33,25,0,0],yaw:-.24,scale:1.05},
- {name:'DMU_ExhibitionHall',at:[-60,46],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
+ {name:'DMU_ExhibitionHall',at:[-62,50],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
  {name:'GMU_NguyenEngineering',at:[37,57],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:2.10},
  {name:'GMU_JohnsonCenter',at:[63,71],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
 ];
@@ -7093,13 +7098,29 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'){pan.z=-12;setZoom(45)}else if(s.skillLab){setZoom(26)}else if(s.id==='hobbies'){pan.z=-43;pan.x=-5;setZoom(72)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
-function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');if(skillsCampus&&(s.skillLab||s.id==='skills')){const exhibit=document.createElement('div');$('details').prepend(exhibit);skillsCampus.render(exhibit,s.skillLab||'gazebo');if(s.skillLab)exhibit.nextElementSibling?.remove()}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.add('open');$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
-function close(){$('dialog').classList.remove('open')}
+function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-43;pan.x=-5;setZoom(72)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function frameSkills(s){
+ framedSkill=s;
+ overheadView();
+ angle=.10;cameraHeight=145;cameraDistance=130;
+ const single=Boolean(s.skillLab), v=single?{x:s.anchorX,z:s.anchorZ,w:48,d:35}:skillsOverview;
+ const aspect=innerWidth/innerHeight, compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
+ const panel=$('dialog').classList.contains('skills-detail')&&$('dialog').classList.contains('open');
+ const width=panel&&!compact?1-Math.min(420,innerWidth-36)/innerWidth:.92;
+ const height=panel&&compact?.48:.76;
+ const fitted=Math.max(v.w/(2*aspect*width*.93),v.d/(2*height));
+ const correction=aspect<.85?Math.min(1.85,.85/aspect):1;
+ const slide=panel&&!compact?fitted*aspect*(1-width):0;
+ const lift=panel&&compact?fitted*.47/Math.sin(Math.atan2(cameraHeight,cameraDistance)):0;
+ pan.set(v.x-focus.x+Math.cos(angle)*slide+Math.sin(angle)*lift,0,v.z-focus.z-Math.sin(angle)*slide+Math.cos(angle)*lift);
+ setZoom(fitted/correction);
+}
+function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');if(skillsCampus&&(s.skillLab||s.id==='skills')){const exhibit=document.createElement('div');$('details').prepend(exhibit);skillsCampus.render(exhibit,s.skillLab||'gazebo');if(s.skillLab)exhibit.nextElementSibling?.remove()}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.toggle('skills-detail',Boolean(s.skillLab||s.id==='skills'));$('dialog').classList.add('open');if(s.skillLab||s.id==='skills')frameSkills(s);$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
+function close(){const dialog=$('dialog');const skillPanel=dialog.classList.contains('open')&&dialog.classList.contains('skills-detail');dialog.classList.remove('open','skills-detail');if(skillPanel&&framedSkill)frameSkills(framedSkill)}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
 function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}$('stage').textContent='OPEN WORLD · CAMPUS MAP';$('nextLeg').hidden=true;}
 function advanceStage(){}
-$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{fastTravel(s);open(s)};$('travelList').append(b)}
+$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);if(s.id!=='skills')open(s)};$('travelList').append(b)}
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
 $('nextLeg').onclick=()=>{close();closeMap();$('travelList').classList.remove('open');if(stage===0)go(-17,28);else if(stage===1)go(-4,-39)};
@@ -7117,8 +7138,8 @@ stick.addEventListener('pointermove',e=>{if(stickId===e.pointerId)moveStick(e)})
 for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(event,e=>{if(stickId===e.pointerId)resetStick()});
 $('rotateL').onclick=()=>angle-=Math.PI/4;$('rotateR').onclick=()=>angle+=Math.PI/4;
 function setZoom(z){zoom=Math.max(10,Math.min(330,z));resize()}
-$('zoomIn').onclick=()=>setZoom(zoom-4);$('zoomOut').onclick=()=>setZoom(zoom+7);$('resetCam').onclick=()=>{overheadView();angle=defaultAngle;pan.set(0,0,0);setZoom(35)};
-function resize(){let w=innerWidth,h=innerHeight,aspect=w/h;let actual=zoom*(aspect<.85?Math.min(1.85,.85/aspect):1);viewHalfHeight=actual;if(camera.isPerspectiveCamera){camera.aspect=aspect;camera.fov=T.MathUtils.radToDeg(2*Math.atan(actual/Math.hypot(cameraDistance,cameraHeight-cameraTargetY)))}else{camera.left=-actual*aspect;camera.right=actual*aspect;camera.top=actual;camera.bottom=-actual}camera.updateProjectionMatrix();renderer.setSize(w,h);updateCamera()}window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
+$('zoomIn').onclick=()=>setZoom(zoom-4);$('zoomOut').onclick=()=>setZoom(zoom+7);$('resetCam').onclick=()=>{if(framedSkill){frameSkills(framedSkill);return}overheadView();angle=defaultAngle;pan.set(0,0,0);setZoom(35)};
+function resize(){let w=innerWidth,h=innerHeight,aspect=w/h;let actual=zoom*(aspect<.85?Math.min(1.85,.85/aspect):1);viewHalfHeight=actual;if(camera.isPerspectiveCamera){camera.aspect=aspect;camera.fov=T.MathUtils.radToDeg(2*Math.atan(actual/Math.hypot(cameraDistance,cameraHeight-cameraTargetY)))}else{camera.left=-actual*aspect;camera.right=actual*aspect;camera.top=actual;camera.bottom=-actual}camera.updateProjectionMatrix();renderer.setSize(w,h);updateCamera()}function resizeViewport(){if(framedSkill)frameSkills(framedSkill);else resize()}window.addEventListener('resize',resizeViewport);window.visualViewport?.addEventListener('resize',resizeViewport);
 function updateCamera(){let x=focus.x+pan.x,z=focus.z+pan.z;camera.position.set(x+Math.sin(angle)*cameraDistance,cameraHeight,z+Math.cos(angle)*cameraDistance);camera.lookAt(x,cameraTargetY,z);camera.updateMatrixWorld()}
 let ray=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3();
 const canvas=renderer.domElement,pointers=new Map();let gesture=null,pinch=null;
@@ -7145,7 +7166,7 @@ function drawMap(){
  if(Math.hypot(pan.x,pan.z)>2){mc.strokeStyle='#567b8a';mc.lineWidth=2;mc.strokeRect(mx(focus.x+pan.x)-9,mz(focus.z+pan.z)-7,18,14)}
  mc.fillStyle='#126078';mc.beginPath();mc.arc(mx(player.x),mz(player.z),6,0,6.3);mc.fill();mc.strokeStyle='white';mc.lineWidth=2.5;mc.stroke()
 }
-function move(dx,dz){let x=player.x+dx,z=player.z+dz;if(walkable(x,z)){player.x=x;player.z=z}else{if(walkable(x,player.z))player.x=x;if(walkable(player.x,z))player.z=z;}if(Math.abs(dx)+Math.abs(dz)>.001){let a=Math.atan2(dx,dz);rover.rotation.y=a}}
+function move(dx,dz){if(framedSkill&&Math.hypot(player.x-framedSkill.x,player.z-framedSkill.z)>23)framedSkill=null;let x=player.x+dx,z=player.z+dz;if(walkable(x,z)){player.x=x;player.z=z}else{if(walkable(x,player.z))player.x=x;if(walkable(player.x,z))player.z=z;}if(Math.abs(dx)+Math.abs(dz)>.001){let a=Math.atan2(dx,dz);rover.rotation.y=a}}
 let last=performance.now(),lastHUD=0;
 function updateHUD(){for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=zoom<100&&(!camera.isPerspectiveCamera||d<65)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;let seen=(!camera.isPerspectiveCamera||d<28)&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';$('mission').textContent=nearest?nearest.label:'Explore the research base';$('status').textContent=nearest?(touchMode()?'Tap Explore to open the exhibit.':'Press E to open the exhibit.'):route.length?'Navigating to destination…':'Explore any district. Drag to view the map.';drawMap()}
 function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
