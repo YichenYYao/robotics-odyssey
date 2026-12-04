@@ -6549,10 +6549,10 @@ function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,
 // World-space campus plan centered on the ceremonial roundabout.
 const parkX=81,parkZ=-121;
 const hobbyPlot=([x,z])=>[parkX+x*1.04,parkZ+(z+158)*1.16];
-const campus=[[-191,-115],[-171,-146],[-118,-155],[-65,-148],[-28,-139],[17,-153],[77,-175],[126,-168],[158,-135],[177,-91],[199,-43],[201,17],[190,81],[165,121],[166,181],[169,250],[164,306],[123,329],[56,335],[-10,331],[-74,322],[-127,301],[-166,267],[-178,221],[-176,166],[-166,116],[-173,70],[-177,26],[-177,-34],[-189,-72]];
+const campus=[[-191,-115],[-171,-146],[-118,-155],[-65,-148],[-28,-139],[17,-153],[77,-175],[126,-168],[158,-135],[177,-91],[199,-43],[201,17],[190,81],[187,125],[218,186],[247,245],[250,312],[225,386],[176,413],[90,420],[2,402],[-72,385],[-145,361],[-208,324],[-230,267],[-224,215],[-219,161],[-196,120],[-173,70],[-177,26],[-177,-34],[-189,-72]];
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
- {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:[[-148.938,123.035],[-150.5942,175.698],[-110.1179,237.8331],[-69.1059,273.9655],[-15.2181,310.1482],[53.8318,338.7013],[146.3429,340.7532],[181.1243,285.3108],[172.0381,253.5984],[122.4956,218.4476],[22.3653,189.8447],[-68.257,152.2982]],label:[-7.1522,282.8766]},
+ {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:[[-195.1088,130.7813],[-197.2784,192.9236],[-144.2544,266.2431],[-90.5287,308.8793],[-19.9357,351.5749],[70.5197,385.2675],[191.7092,387.6888],[237.2728,322.2667],[225.3699,284.8461],[160.4692,243.3682],[29.2985,209.6167],[-89.4167,165.3119]],label:[-9.3694,319.3944]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:[[86,-47],[124,-61],[178,-57],[192,-29],[191,31],[182,68],[145,78],[103,65],[82,44],[80,-3]],label:[154,70]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-157,-58],[-123,-64],[-87,-52],[-76,-31],[-73,13],[-79,60],[-111,80],[-149,73],[-168,45],[-170,-5]],label:[-145,58]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[[-179,-114],[-157,-138],[-114,-149],[-65,-143],[-24,-137],[-18,-111],[-23,-72],[-64,-67],[-115,-73],[-167,-73]],label:[-122,-145]},
@@ -6612,7 +6612,7 @@ ring(scene,0,.10,27,2.2,C.teal,.10);bench(-15.8,27);bench(15.8,26,Math.PI);tree(
 const companion=roverModel(scene,-7.7,37.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
 const gateStation=station('gate','Meet Yichen',4.9,39.4,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']],greeter.position.x,greeter.position.z);
 gateStation.anchorHeight=greeter.position.y+greeter.scale.y*1.89+.6;gateStation.marker.classList.add('welcome-speech');gateStation.marker.textContent='Hi, I’m Yichen! Welcome to my robotics base.';gateStation.marker.setAttribute('aria-label','Yichen: Hi, I’m Yichen! Welcome to my robotics base.');
-moveDistrict(chunk,0,30,8.6932,269.3839,0.09215066);
+moveDistrict(chunk,0,30,11.3881,303.473,0.09215066);
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
 chunk=beginDistrict();
 const dmu=group(scene,-15,0,13),dmuAsset=group(dmu),dmuScale=.56;
@@ -6631,7 +6631,7 @@ for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4
 const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,'My undergraduate years in Dalian, China. Pass the gold-lettered stone monument and explore the landmark library, twin brick towers, colonnade and Confucius courtyard, recreated in Blender from campus photographs.',[['Bachelor’s degree · 2023','Dalian Maritime University. Undergraduate study completed in 2023.'],['Campus landmarks','The original ring-shaped library, the new library (2022), and the Maritime Education Museum / Exhibition Hall, recreated as compact 3D interpretations.']],-15+5,13+31.6);
 dmuStation.anchorHeight=3.2;
 const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
-moveDistrict(chunk,-15,13,-71.9881,193.4118,0.21241772,0,1.45);
+moveDistrict(chunk,-15,13,-94.3044,213.8259,0.21241772,0,1.45);
 chunk=beginDistrict();
 const gmu=group(scene,15,0,12),gmuAsset=group(gmu),gmuScale=.57;
 // Model is a single editable campus: the left wedge tower, lower connected wing,
@@ -6650,16 +6650,16 @@ gmuSolid(32.8,-9.6,14.5,21.2);
 
 for(const [x,y] of [[2,-11],[12,-10],[21,-12],[6,-19],[18,-20]])gmuSolid(x,-y,4.15,4.15);
 // Mason Square is now a smaller side landmark; the engineering building takes center stage.
-moveDistrict(chunk,15,12,41.3377,223.5391,0.00036435,0,.75);
+moveDistrict(chunk,15,12,54.1524,249.3761,0.00036435,0,.75);
 // Campus monuments are positioned inside their respective front courts, matching the annotated reference.
-const gateG=[98.11662445,286.22919723],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
+const gateG=[128.5328,323.3505],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
 // The authored sign has an intrinsic -0.314 rad yaw; compensate to face the default camera.
 gmuGateSite.rotation.y=.554;
 campusPaving(gmuGateSite,0,0,22,6.2);
 box(gmuGateSite,0,1.52,0,11.6,3.04,1.25,'#a76548');signText(gmuGateSite,'GEORGE MASON UNIVERSITY',0,1.6,.66,10.5,1);
 solid(...gateG,22,6.2);blockers.at(-1).angle=.24;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
-const gmuStation=station('gmu','George Mason University',85.46870331,293.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],82.5,295);
+const gmuStation=station('gmu','George Mason University',111.964,331.862,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],108.075,333.7);
 gmuStation.stage=0;gmuStation.anchorHeight=2.2;
 const masonYichen=npc(scene,101.4,180.2,null,true,'mason');masonYichen.scale.setScalar(3.35);masonYichen.rotation.y=.24;
 // Research campus: six independently placed, interactive 3D exhibits.
@@ -6972,13 +6972,13 @@ const ringPoint=a=>[60*Math.cos(a),53*Math.sin(a)];
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10.4,kind:'road'});
 const routeRoad=(points,width=5.5)=>curvedRoad(points,width,'road');
 const avenue=[-17,92],industryJunction=[-73,29],researchJunction=[77,12];
-routeRoad([ringPoint(Math.PI/2),[-11,65],avenue,[-20,120],[-30,147],[-28.7453,160.561]],7);
+routeRoad([ringPoint(Math.PI/2),[-11,65],avenue,[-20,120],[-32,151],[-37.6563,175.062]],7);
 routeRoad([avenue,[-52,81],[-82,70],industryJunction,[-77,-18],ringPoint(Math.PI)],6);
-routeRoad([[11.4984,285.8348],[17.7001,245.1509],[12.404,200.6312],[-28.7453,160.561]],6);
-routeRoad([[17.7001,245.1509],[-7.9438,258.0134],[-45.9755,259.2108],[-88.9407,242.2456],[-129.1795,189.0072],[-134.7591,141.7354],[-115.1001,127.6863],[-79.7009,134.4025]],4.8);
-routeRoad([[17.7001,245.1509],[36.8134,289.1185],[86.4566,319.821],[150.2284,309.4003],[164.6809,260.5108],[132.2345,222.7059],[69.0504,206.7489]],4.8);
-routeRoad([[12.404,200.6312],[69.0504,206.7489],[111.1381,201.7457],[128.6231,193.8543],[145.2286,197.0166],[158.8909,176.2973]],5);
-routeRoad([[-28.7453,160.561],[-79.7009,134.4025],[-86.9803,113.8044],[-105.0992,98.675]],5);
+routeRoad([[15.0629,322.8851],[23.1871,274.8781],[16.2492,222.3448],[-37.6563,175.062]],6);
+routeRoad([[23.1871,274.8781],[-10.4064,290.0558],[-60.2279,291.4687],[-116.5123,271.4498],[-169.2251,208.6285],[-176.5344,152.8478],[-150.7811,136.2698],[-104.4082,144.195]],4.8);
+routeRoad([[23.1871,274.8781],[48.2256,326.7598],[113.2581,362.9888],[196.7992,350.6924],[215.732,293.0027],[173.2272,248.393],[90.456,229.5637]],4.8);
+routeRoad([[16.2492,222.3448],[90.456,229.5637],[145.5909,223.6599],[168.4963,214.3481],[190.2495,218.0796],[208.1471,193.6308]],5);
+routeRoad([[-37.6563,175.062],[-104.4082,144.195],[-113.9442,119.8892],[-137.68,102.0365]],5);
 
 routeRoad([ringPoint(0),researchJunction,[75,41],[77,63],[98,77],[126,70],[153,66],[181,61],[191,22]],6.2);
 routeRoad([researchJunction,[77,-13],[84,-37],[99,-55],[135,-62],[184,-61],[195,-20],[191,22]],5.6);
@@ -6992,10 +6992,10 @@ for(const st of stations){if(st.id==='gate')continue;let plaza=new T.Mesh(new T.
 paintRoads();
 // Additional real campus landmarks intentionally use the four former empty lots.
 const eduLandmarks=[
- {name:'DMU_NewLibrary',at:[-9.521,227.4014],size:[37,31],block:[33,25,0,0],yaw:-.24,scale:1.05},
- {name:'DMU_ExhibitionHall',at:[-115.6939,157.9994],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
- {name:'GMU_NguyenEngineering',at:[90.938,256.8948],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:2.10},
- {name:'GMU_JohnsonCenter',at:[136.4071,295.944],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
+ {name:'DMU_NewLibrary',at:[-12.4725,253.9337],size:[37,31],block:[33,25,0,0],yaw:-.24,scale:1.05},
+ {name:'DMU_ExhibitionHall',at:[-151.559,172.0393],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
+ {name:'GMU_NguyenEngineering',at:[119.1288,288.7359],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:2.10},
+ {name:'GMU_JohnsonCenter',at:[178.6933,334.8139],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
 ];
 for(const lm of eduLandmarks){
  const [x,z]=lm.at;lm.root=group(scene,x,0,z);lm.root.rotation.y=lm.yaw;lm.root.scale.setScalar(lm.scale);
@@ -7112,7 +7112,7 @@ roadFleet.push([patrolDog('#ccd5d8'),10,.22,2.8,.8],[cartRobot('#69a2ab'),10,.65
 for(let [obj,routeId,phase,speed,lane] of roadFleet){obj.g.scale.setScalar(1.25);patrol(obj,routes[routeId],phase,speed,lane*1.12,.22)}
 for(let [id,phase,speed,alt] of [[0,.09,6.4,5.4],[0,.57,5.6,7.0],[4,.35,5.8,4.8],[5,.77,5.2,6.2],[9,.53,4.8,5.8]]){let fly=drone(scene,0,0);fly.scale.setScalar(1.25);patrol({g:fly},routes[id],phase,speed,0,alt+.4)}
 // Avatar and pathfinding. All world coordinates use x/z; movement is camera-relative.
-const spawnPoint=[12.2428,284.1152];const rover=roverModel(scene,...spawnPoint);rover.scale.setScalar(1.55);rover.position.y=.24;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
+const spawnPoint=[16.0381,320.8559];const rover=roverModel(scene,...spawnPoint);rover.scale.setScalar(1.55);rover.position.y=.24;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
 const keys=new Set(), visited=new Set();const touchMode=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=760;let joystick={x:0,z:0};let route=[],routeTarget=null,nearest=null,visible=false,pendingStation=null;
 const cell=1.5;const nx=Math.floor((bounds.xmax-bounds.xmin)/cell)+1,nz=Math.floor((bounds.zmax-bounds.zmin)/cell)+1;
 function walkable(x,z){return x>=bounds.xmin+.5&&x<=bounds.xmax-.5&&z>=bounds.zmin+.5&&z<=bounds.zmax-.5&&pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!blockers.some(b=>{let a=b.angle||0,dx=x-b.x,dz=z-b.z;return Math.abs(Math.cos(a)*dx-Math.sin(a)*dz)<b.w/2+.82&&Math.abs(Math.sin(a)*dx+Math.cos(a)*dz)<b.d/2+.82})}
@@ -7173,11 +7173,12 @@ $('start').onclick=()=>{
  clearRoute();
  player.set(spawnPoint[0],.24,spawnPoint[1]);
  rover.rotation.y=0;
- focus.set(player.x,0,player.z-10);
+ focus.set(player.x,0,player.z-27);
+ pan.z=-17;
  const aspect=innerWidth/innerHeight;
  const compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
  const referenceHalfHeight=Math.max(173/(2*aspect*(compact?.91:.60)*.97),76/(2*.76));
- setZoom(referenceHalfHeight/narrowViewportScale(aspect));
+ setZoom(referenceHalfHeight*1.13/narrowViewportScale(aspect));
  setTimeout(scheduleAssets,250);
 };
 $('home').onclick=()=>{playing=false;document.body.classList.remove('playing','map-open');close();keys.clear();resetStick();clearRoute();$('travelList').classList.remove('open')};$('interact').onclick=()=>open(nearest);
