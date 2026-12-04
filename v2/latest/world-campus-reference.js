@@ -164,9 +164,9 @@ const greeter=npc(scene,9.5,39.6,null,true,'business');greeter.scale.setScalar(4
 const waveArm=greeter.userData.arms[0];waveArm.rotation.z=-2.45;animated.push(t=>{waveArm.rotation.z=-2.37+.24*Math.sin(t*3.5);waveArm.rotation.x=.15*Math.sin(t*2.3)});
 ring(scene,0,.10,27,2.2,C.teal,.10);bench(-15.8,27);bench(15.8,26,Math.PI);tree(-17.5,28,1.45);tree(17.5,28,1.45);
 const companion=roverModel(scene,-7.7,37.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
-const gateStation=station('gate','Meet Yichen',0,39.4,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']],greeter.position.x,greeter.position.z);
+const gateStation=station('gate','Meet Yichen',4.9,39.4,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']],greeter.position.x,greeter.position.z);
 gateStation.anchorHeight=greeter.position.y+greeter.scale.y*1.89+.6;gateStation.marker.classList.add('welcome-speech');gateStation.marker.textContent='Hi, I’m Yichen! Welcome to my robotics base.';gateStation.marker.setAttribute('aria-label','Yichen: Hi, I’m Yichen! Welcome to my robotics base.');
-moveDistrict(chunk,0,30,3,79,.24);
+moveDistrict(chunk,0,30,.4,79,.24);
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
 chunk=beginDistrict();
 const dmu=group(scene,-15,0,13),dmuAsset=group(dmu),dmuScale=.56;
