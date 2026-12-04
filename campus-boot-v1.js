@@ -6555,13 +6555,12 @@ function geoWarp(x,z){const k=T.MathUtils.smoothstep(z,-125,-90),xx=x+19*(1-k)+k
 function sitePoint(x,z){return geoWarp(x,z).map(v=>v*S)}
 const hobbyPlot=([x,z])=>[x*.64,-158+(z+158)*.68];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
-const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-87,-151],[-74,-137],[-61,-166],[-53,-181],[-29,-189],[5,-194],[36,-188],[60,-175],[77,-158],[91,-143],[114,-128],[136,-98],[133,-67],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
+const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-87,-151],[-74,-137],[-61,-166],[-53,-181],[-29,-189],[5,-194],[36,-188],[60,-175],[60,-148],[69,-121],[88,-101],[111,-79],[129,-60],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:scaled([[-126,19],[-104,23],[-86,22],[-49,20],[-27,17],[-21,-12],[-20,-41],[-42,-53],[-59,-60],[-80,-57],[-119,-42],[-128,-3]]),label:[-105,17]},
- {name:'PROJECT ARENA',subtitle:'ALGORITHM TEST FIELD',stage:2,color:'#b0ba95',map:'#a75c46',poly:scaled([[30,-55],[54,-48],[102,-52],[115,-76],[105,-103],[81,-116],[43,-110],[29,-88]]),label:[80,-92]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-162,-70],[-135,-70],[-102,-73],[-45,-73],[-43,-88],[-74,-144],[-124,-155],[-186,-165],[-192,-149],[-181,-107]]),label:[-104,-132]},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:scaled([[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot)),label:hobbyPlot([23,-137])}
 ];
@@ -6720,14 +6719,7 @@ solid(16,-20+.5,4.9,4.9);solid(16-13.1,-20+13.65,12.2,.65);
 for(const [x,z] of [[-16.3,-9.1],[-9.5,-9.1],[-15,-3.2],[8.5,-9.5],[15.2,-9.5],[8.5,-4.1],[15.2,-4.1],[-16.2,8],[-10.7,8]])solid(16+x,-20+z,3.7,1.6);
 const askmaeStation=station('askmae','AskMAE.ai™',16,-4,C.violet,'An original human-centered AI innovation center inspired by AskMAE.ai’s public brand and demos. Visual exhibits use illustrative, synthetic data rather than proprietary company systems.',[['Intelligence Systems Engineer Intern · 2026','Contributed to human personality modeling and intelligent systems research, translating human-centered AI ideas into practical development.'],['Personality modeling lab','An illustrative profile display visualizes feature relationships and individual differences using synthetic data.'],['AI development & validation','Software workstations, a central symbolic intelligence core, model-testing desks and interaction exhibits.']],16,-20);
 moveDistrict(chunk,16,-20,-84.477,-31.193,-.234432,1,1.60);
-// Project arena and skills workshop.
-chunk=beginDistrict();
-const arena=facility('arena',-16,-39,23,15,C.red,'PROJECT ARENA','Multi-agent pursuit–evasion · Algorithm tests');
-box(arena,-2,.27,0,12,.1,11,'#9fae9a');for(let i=0;i<=11;i++)box(arena,-8+i*1.09,.335,0,.035,.015,11,'#ebeee5');for(let i=0;i<=10;i++)box(arena,-2,.335,-5.5+i*1.1,12,.015,.035,'#ebeee5');
-for(let q of [[-5,-1],[1,2],[-1,-3]])box(arena,q[0],.64,q[1],.95,.63,.95,C.edge);
-const attackers=[agv(arena,-6,3,C.red),agv(arena,1,4,C.red)],defender=agv(arena,-1,-3,C.blue);animated.push(t=>{let u=t*.38;attackers[0].position.set(-5+Math.cos(u)*2,.24,1+Math.sin(u)*3);attackers[1].position.set(1+Math.cos(u+1)*2,.24,3+Math.sin(u+1)*2);defender.position.set(-1+Math.cos(u+2)*2,.24,-2+Math.sin(u+2)*2);attackers.forEach((r,i)=>r.rotation.y=-u+i);defender.rotation.y=u});desk(arena,7,2);chair(arena,7,3);npc(arena,7,4.9,null,true,'lab').scale.setScalar(2.8);
-station('pursuit','Pursuit–Evasion Test Arena',-16,-30,C.red,'A three-robot arena with two attackers and one defender. The animation is an illustrative reach–avoid scenario, not actual MCCFR output.',[['Multi-agent pursuit–evasion · Ongoing research','Bayesian belief updates, MCCFR, neural policy approximation and information-set tree search for a two-attacker, one-defender game with hidden opponent types.'],['Future interactive experiments','The arena provides a physical setting for algorithm comparisons and later live solver visualizations.']],-16,-38);
-moveDistrict(chunk,-16,-39,65,-77,-.14,2);
+// Skills workshop.
 chunk=beginDistrict();
 const workshop=group(scene,16,0,-39);
 const skillsCampus=window.skillsCampus;
@@ -6987,9 +6979,9 @@ for(const st of stations.slice(recStart.stations)){
 for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobbyScale;st.y*=hobbyScale}
 // Intentional connected road graph. Every junction has a shared named node;
 // no automatic shortest-distance spurs, no parallel duplicates, no road behind a building.
-const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-4,-36],lower:[0,-47],south:[-7,-103],park:[0,-125.2],westFar:[-121.87,1.55],eastFar:[103,-12],parkRear:hobbyPlot([-15,-198]),westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
+const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],south:[-7,-103],park:[0,-125.2],westFar:[-121.87,1.55],eastFar:[103,-12],parkRear:hobbyPlot([-15,-198]),westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
 const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
-path(['entry','eduTop','eduBottom','westJ',[-19,12],[-19,-9],[-14,-22],'center','lower',[10,-67],[-1,-85],'south','park'],6);
+path(['entry','eduTop','eduBottom','westJ',[-19,12],[-22,-8],[-24,-23],'center','lower',[-2,-74],[-1,-85],'south','park'],6);
 path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic'],4.8);
 path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
 path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
@@ -6997,11 +6989,11 @@ path(['westJ','westAcademic',[-40.70,15.62],[-47.99,10.25],[-84.43,32.39],[-101.
 path(['westFar',[-99.12,-2.59],[-66.48,-18.65],[-46.93,-30.45],[-35.56,-40.26],[-28,-51]],5);
 // Skills loop joins the industrial western perimeter instead of mirroring the arena.
 path(['lower',[-28,-51],[-52,-63],[-71,-67],[-94,-67],[-109,-67],[-128,-65],[-126,-46],[-120.65,-25.61],'westFar'],4.8);
-// The project district bends around the east edge into the research avenue.
-path(['lower',[27,-53],[49,-65],[65,-68],[91,-68],[111,-76],[120,-60],[117,-42],'eastJ'],4.8);
+// The southeast road follows the green edge of the central square.
+path(['lower',[16,-60],[42,-57],[65,-49],[85,-44],'eastJ'],5.3);
 path(['park',...[[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194]].map(hobbyPlot),'parkRear'],4.6);
 path(['parkRear',...[[25,-200],[55,-192],[72,-172],[71,-145],[49,-132],[23,-129]].map(hobbyPlot),'park'],4.6);
-path(['eastFar','eastJ',[82,-40],[48,-38],[26,-37],'center'],5);
+path(['eastFar','eastJ'],5);
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
 for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
  const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
@@ -7039,23 +7031,10 @@ enqueueAsset('campusLandmarks',async()=>{const gltf=await new GLTFLoader().parse
 });
 // Robotics-specific campus amenities are placed ONLY in shared open space, not
 // on district expansion land. They have non-overlapping footprints and no extra road stubs.
-const landmarkSites=[];
-function plotClear(x,z,r){let samples=[[x,z]];for(let i=0;i<16;i++){let a=i*Math.PI/8;samples.push([x+Math.cos(a)*r,z+Math.sin(a)*r])}return samples.every(([a,b])=>pointIn(a,b,campus)&&!pointIn(a,b,pond)&&!districts.some(d=>pointIn(a,b,d.poly)))&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r+1.5))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<r+12)&&!landmarkSites.some(f=>Math.hypot(f.x-x,f.z-z)<r+f.r+3)}
-function placeLandmark(name,anchor,r,build){let [ax,az]=sitePoint(...anchor),options=[[ax,az]];for(let d=3;d<=66;d+=3)for(let n=0;n<24;n++){let a=n*Math.PI/12;options.push([ax+d*Math.cos(a),az+d*Math.sin(a)])}let pt=options.find(([x,z])=>plotClear(x,z,r));if(!pt){console.warn('No clear landmark plot:',name);return}let [x,z]=pt,g=group(scene,x,0,z);landmarkSites.push({name,x,z,r});build(g);if(['UAV Test Range','Autonomous Mobility Lab','Robot Service & Charging','Terrain Robotics Proving Ground','Sensor Calibration Plaza'].includes(name))solid(x,z,r*1.48,r*1.0);else if(name==='Robotics Commons')solid(x,z,5,5);else if(name==='Autonomous Café Pavilion')solid(x,z-2,9,3.8);return g}
-const curb='#c0c6c1', paving='#abb5b8';
 function disk(parent,x,z,r,color,y=.03){let m=new T.Mesh(new T.CircleGeometry(r,40),mat(color));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;if(y<.2)m.userData.groundLayer=4+y*10;parent.add(m);return m}
 function localBench(parent,x,z,a){let g=group(parent,x,0,z);g.rotation.y=a;box(g,0,.48,0,1.9,.14,.55,'#ab8b68');box(g,0,.79,-.22,1.9,.38,.11,'#ab8b68');for(let q of [-.7,.7])box(g,q,.24,0,.12,.48,.45,C.dark)}
 function localTree(parent,x,z,h=1.6){cyl(parent,x,.6*h,z,.13*h,h*1.2,'#715239');ball(parent,x,h*1.45,z,.83*h,1.02*h,.75*h,'#557d49');ball(parent,x+.45*h,h*1.38,z,.62*h,.7*h,.60*h,'#70984e')}
 function siteLabel(g,label,x,z,w=8){box(g,x,1.18,z,w,.83,.15,C.dark);signText(g,label,x,1.18,z+.09,w-.15,.72);for(let q of [-1,1])cyl(g,x+q*(w/2-.3),.56,z,.06,1.1,C.dark)}
-function helipad(g,x,z,r=3.0){disk(g,x,z,r,curb,.26);disk(g,x,z,r-.25,'#64727c',.275);ring(g,x,.33,z,r-.48,C.white,.055);box(g,x-.45,.33,z,.16,.035,1.7,C.white);box(g,x+.45,.33,z,.16,.035,1.7,C.white);box(g,x,.33,z,1,.035,.16,C.white)}
-placeLandmark('UAV Test Range',[89,61],11,g=>{plinth(g,0,0,16,12,'#8d999f');for(let [x,z] of [[-4,-2],[4,-2]])helipad(g,x,z,3.2);box(g,0,1.1,4,4,2.1,2.6,C.wall);box(g,0,2.3,4,4.5,.25,3.0,C.roof);box(g,0,1.4,5.33,3.2,.65,.045,C.glass);rod(g,[1.4,2.4,4],[1.4,4.5,4],.08,C.dark);ball(g,1.4,4.55,4,.16,.16,.16,C.red,true);let d=drone(g,-4,-2);animated.push(t=>{d.position.y=1.0+1.8*(.5+.5*Math.sin(t*.7));d.rotation.y=t*.4});let d2=drone(g,4,-2);animated.push(t=>{d2.position.y=.55;d2.rotation.y=.35});siteLabel(g,'UAV FLIGHT TEST',0,6.8,9)});
-placeLandmark('Autonomous Mobility Lab',[-99,64],12,g=>{plinth(g,0,0,19,13,'#a2abad');let loop=[[-7,-4],[5,-4],[7,-1],[7,3],[4,5],[-5,5],[-7,2],[-7,-4]];for(let i=1;i<loop.length;i++){let a=loop[i-1],b=loop[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);let m=box(g,(a[0]+b[0])/2,.29,(a[1]+b[1])/2,2.5,.065,len+.55,C.path);m.rotation.y=Math.atan2(dx,dz);let stripe=box(g,(a[0]+b[0])/2,.34,(a[1]+b[1])/2,.09,.02,len*.46,C.white);stripe.rotation.y=m.rotation.y}for(let i=-1;i<2;i++)box(g,i*.8,.31,0,.65,.3,1.15,'#d6af68');let car=group(g),ch=box(car,0,.54,0,1.75,.56,3.25,'#d6e1e2');box(car,0,1.02,-.2,1.57,.56,1.7,'#426a82');cyl(car,0,1.45,0,.23,.18,C.dark);for(let q of [-1,1])for(let z of [-1.01,1.01]){let w=cyl(car,q*.89,.37,z,.34,.19,C.dark);w.rotation.z=Math.PI/2}const curve=new T.CatmullRomCurve3(loop.slice(0,-1).map(([x,z])=>new T.Vector3(x,.26,z)),true);animated.push(t=>{let v=curve.getPointAt(t*.042%1),d=curve.getTangentAt(t*.042%1);car.position.copy(v);car.rotation.y=Math.atan2(d.x,d.z)});siteLabel(g,'AUTONOMOUS VEHICLE TEST',0,7,10)});
-placeLandmark('Robot Service & Charging',[20,-62],9,g=>{plinth(g,0,0,14,9,'#a7b5b3');for(let x of [-4.7,0,4.7]){box(g,x,.35,0,3.8,.2,5,'#657f86');for(let q of [-1,1])box(g,x+q*1.72,.47,0,.11,.023,4.7,C.white);box(g,x,1.18,-2,1.2,2.1,.5,C.white);box(g,x,1.68,-1.72,.8,.54,.04,'#44babe');cyl(g,x,2.26,-2,.12,.15,C.sage);let rover=agv(g,x,0,C.teal);animated.push(t=>{rover.position.z=.2*Math.sin(t*.8+x)})}for(let x of [-6.7,6.7])for(let z of [-3.9,3.9])cyl(g,x,1.45,z,.11,2.9,C.dark);box(g,0,3.02,.1,13.9,.18,8.3,'#6b8b97');siteLabel(g,'ROBOT SERVICE · CHARGING',0,5,10)});
-placeLandmark('Terrain Robotics Proving Ground',[-87,-127],11,g=>{plinth(g,0,0,17,12,'#b3afa0');for(let i=0;i<5;i++)box(g,-5+i*1.1,.31+i*.14,-1.8,1.1,.32+i*.28,2.6,'#b29c83');const r=box(g,3,.85,-1.7,4.6,.45,3.2,'#959c96');r.rotation.z=.20;for(let [x,z] of [[-5,2],[-2.8,3],[0,2.7],[3,3],[6,1.8]])ball(g,x,.44,z,.55,.40,.54,'#827e70');let d=dog(g,-5,0);animated.push(t=>{let q=(Math.sin(t*.45)+1)/2,x=-5+10*q;d.position.set(x,.27+(x<-.5?.6*Math.max(0,1-Math.abs(x+2)/3):.65*Math.max(0,1-Math.abs(x-3)/3)), -.8);d.rotation.y=Math.cos(t*.45)>0?Math.PI/2:-Math.PI/2});for(let x of [-7.7,7.7])for(let z of [-5.3,5.3])cyl(g,x,.6,z,.09,1.2,C.dark);siteLabel(g,'QUADRUPED TERRAIN TEST',0,6.6,10)});
-placeLandmark('Sensor Calibration Plaza',[100,-119],8,g=>{disk(g,0,0,7.1,curb);disk(g,0,0,6.7,'#6b7d86',.055);for(let i=0;i<3;i++)ring(g,0,.11,0,1.65+i*1.6,C.white,.045);for(let i=0;i<8;i++){let a=i*Math.PI/4,x=5.35*Math.sin(a),z=5.35*Math.cos(a);let p=group(g,x,0,z);p.rotation.y=a+Math.PI;rod(p,[0,0,0],[0,2.1,0],.07,C.dark);for(let j=0;j<4;j++)for(let k=0;k<4;k++)box(p,(j-1.5)*.30,1.46+(k-1.5)*.30,.06,.30,.30,.09,(j+k)%2?C.black:C.white)}const rover=agv(g,0,0,C.blue);animated.push(t=>{rover.rotation.y=t*.25});siteLabel(g,'LIDAR CALIBRATION',0,7.25,9)});
-placeLandmark('Robotics Commons',[11,-24],10,g=>{disk(g,0,0,8.8,curb);disk(g,0,0,8.2,'#d6d7cb',.045);disk(g,0,0,3.3,'#738d9d',.068);ring(g,0,.16,0,3.15,'#b9cbd1',.13);let sculpture=arm(g,0,0);sculpture.scale.setScalar(2.5);for(let i=0;i<5;i++){let a=i*2*Math.PI/5,x=5.8*Math.sin(a),z=5.8*Math.cos(a);localBench(g,x,z,a);let px=7.4*Math.sin(a+.3),pz=7.4*Math.cos(a+.3);ball(g,px,.27,pz,.62,.32,.62,'#6c9750');for(let j=0;j<3;j++)ball(g,px+.36*Math.cos(j*2.1),.6,pz+.36*Math.sin(j*2.1),.14,.17,.14,j%2?'#dca96e':'#eac3ae')}siteLabel(g,'ROBOTICS COMMONS',0,9.1,9)});
-placeLandmark('Autonomous Café Pavilion',[-73,82],8,g=>{plinth(g,0,0,12,10,'#d1c5b3');box(g,0,1.2,-2,9,2.2,3.7,'#e4e4da');box(g,0,2.52,-2,9.5,.25,4.0,'#5d777e');box(g,0,1.6,-.11,8.2,.8,.065,C.glass);arm(g,-2,-1);box(g,2,1.05,.13,2.5,.4,.65,'#d1ba9d');for(let [x,z] of [[-3,2.8],[3,2.8]]){cyl(g,x,.5,z,.10,1.0,C.dark);cyl(g,x,1.0,z,.75,.14,'#a78b68');localBench(g,x-1.05,z,Math.PI/2);localBench(g,x+1.05,z,-Math.PI/2)}siteLabel(g,'ROBOT CAFÉ',0,5.6,7)});
-placeLandmark('Woodland & Lounge',[55,-27],8,g=>{disk(g,0,0,6.7,'#a4bd92');for(let [x,z,h] of [[-3,-3,1.9],[4,-3,1.5],[-4,2,1.4],[4,3,1.8]])localTree(g,x,z,h);disk(g,0,0,3.5,'#cbc8b4',.045);for(let i=0;i<3;i++){let a=i*2.094;localBench(g,2.5*Math.sin(a),2.5*Math.cos(a),a)}siteLabel(g,'WOODLAND LOUNGE',0,6.1,8)});
 // Low-profile lakeside dock, lily pads, shoreline stones and a moving fountain.
 const [shoreX,shoreZ]=sitePoint(22,10),[deckX,deckZ]=sitePoint(25,10);
 let shoreDeck=group(scene,deckX,.12,deckZ);shoreDeck.rotation.y=Math.atan2(shoreX-deckX,shoreZ-deckZ)-Math.PI/2;
@@ -7063,17 +7042,54 @@ box(shoreDeck,0,.2,0,6.5,.34,3.8,'#ab9375');for(let i=0;i<10;i++)box(shoreDeck,-
 for(let i=0;i<pond.length;i++){let [x,z]=pond[i],dx=x-lakeX,dz=z-lakeZ,n=Math.hypot(dx,dz);for(let j=0;j<3;j++){let t=i*3+j,px=x+dx/n*(.40+j*.3)+Math.sin(t*3.1)*.8,pz=z+dz/n*(.40+j*.3)+Math.cos(t*2.6)*.8;ball(scene,px,.23,pz,.35+.17*(j%2),.26,.34,'#8a9084');for(let q=0;q<3;q++)rod(scene,[px+.13*q,.12,pz],[px+.2*q,.65+q*.13,pz+.03],.025,'#6d8652')}}
 const fount=group(scene,lakeX,0,lakeZ);disk(fount,0,0,2.3,'#7c9bac',.07);cyl(fount,0,.38,0,.48,.66,'#92a6ab');let jets=[];for(let i=0;i<10;i++){let a=i*Math.PI*.2,g=group(fount);for(let j=0;j<7;j++){let u=j/6;ball(g,Math.cos(a)*u*1.7,.72+2.2*Math.sin(Math.PI*u),Math.sin(a)*u*1.7,.08,.11,.08,'#c8edf1')}jets.push(g)}animated.push(t=>{jets.forEach((g,i)=>g.scale.y=.85+.15*Math.sin(t*1.5+i));});
 for(let i=0;i<9;i++){let a=i*2.4,r=4+i*.6,x=lakeX+Math.sin(a)*r,z=lakeZ+Math.cos(a)*r;if(pointIn(x,z,water)){disk(scene,x,z,.47,'#628e58',.061);if(i%3===0)ball(scene,x,.13,z,.13,.09,.13,'#f4c7c1')}}
-console.info('Campus landmarks:',landmarkSites.map(f=>f.name).join(', '));
+// The commons sits just south of the lake, between the surrounding districts.
+const [squareX,squareZ]=sitePoint(9,-35);
+const squareOutline=Array.from({length:56},(_,i)=>{
+ const a=i*Math.PI/28,r=1+.045*Math.sin(a*3+.9)+.027*Math.cos(a*5);
+ return [squareX+37*r*Math.cos(a),squareZ+33*r*Math.sin(a)];
+});
+const insetSquare=k=>squareOutline.map(([x,z])=>[squareX+(x-squareX)*k,squareZ+(z-squareZ)*k]);
+terrainPoly(squareOutline,.055,'#b3b7a8',5.8);
+terrainPoly(insetSquare(.965),.065,'#d6d1be',6);
+terrainPoly(insetSquare(.60),.071,'#ded9c9',6.05);
+const square=group(scene,squareX,0,squareZ);
+for(const radius of [18,25,29]){
+ const band=new T.Mesh(new T.RingGeometry(radius,radius+.19,64),mat('#b1ad9e'));
+ band.rotation.x=-Math.PI/2;band.position.y=.082;band.receiveShadow=true;band.userData.groundLayer=6.15;square.add(band);
+}
+disk(square,0,0,6.6,'#a8aaa0',.095);
+disk(square,0,0,5.7,'#739bac',.11);
+disk(square,0,0,2.65,'#c2c8bd',.13);
+cyl(square,0,.52,0,2.15,.86,'#dad4c1');
+const centerpiece=arm(square,0,0);
+centerpiece.position.y=1;centerpiece.scale.setScalar(2.1);
+solid(squareX,squareZ,9.5,9.5);
+for(const [x,z,r] of [[-24,-13,3.5],[17,-22,3.6],[26,6,3.65],[-14,23,3.25]]){
+ disk(square,x,z,r,'#a4b386',.105);
+ localTree(square,x,z,2.35);
+ localBench(square,x-2.8,z+2.6,.42);
+ solid(squareX+x,squareZ+z,1.8,1.8);
+}
+for(const [x,z,yaw] of [[-7,-30,.20],[14,23,-.48],[-24,8,1.45],[27,-11,-.8]]){
+ localBench(square,x,z,yaw);localBench(square,x+2.8*Math.cos(yaw),z-2.8*Math.sin(yaw),yaw);
+}
+// Flush pedestrian approaches meet the road edge and the lakeside green.
+for(const [x,z,x2,z2] of [[-32,3,-49,3],[14,29,20,46],[-9,-30,-12,-44]]){
+ const dx=x2-x,dz=z2-z,m=box(square,(x+x2)/2,.078,(z+z2)/2,4.6,.04,Math.hypot(dx,dz),'#d6d1be');
+ m.rotation.y=Math.atan2(dx,dz);m.castShadow=false;m.userData.groundLayer=6.07;
+}
+const plazaStation=station('plaza','Central Plaza',squareX-11,squareZ+13,C.sage,'An open square beside the lake, with walking routes to the surrounding districts.',[],squareX,squareZ);
+plazaStation.anchorHeight=8;
 // Nature in the inter-district spaces, not a uniform border. Keep all paths and facilities clear.
 let seed=815;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>pointIn(x,z,d.poly))&&!landmarkSites.some(f=>Math.hypot(x-f.x,z-f.z)<f.r+2)}
+function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>pointIn(x,z,d.poly))&&!pointIn(x,z,squareOutline)}
 for(const [cx,cz,n,sx,sz] of [[-63,73,13,15,9],[19,70,15,27,12],[65,46,12,13,17],[-68,15,10,11,19],[-62,-72,13,17,10],[13,-24,12,12,12],[72,-48,10,10,17],[-9,-80,9,11,7],[-8,6,9,9,16],[-110,61,19,17,23],[107,66,14,18,16],[-126,-42,15,9,32],[114,-111,17,14,14],[-59,-128,12,10,13],[71,-123,14,16,9],[3,-95,16,19,13]]){
  for(let i=0;i<n;i++){let [x,z]=sitePoint(cx+(random()-.5)*sx*2,cz+(random()-.5)*sz*2);if(clearLandscape(x,z)){tree(x,z,1.15+random()*1.1);solid(x,z,.55,.55);if(random()>.55)ball(scene,x+1.7,.32,z+.9,.65,.36,.6,'#638d42')}}
 }
 for(const r of routes.slice(0,8)){for(let i=5;i<r.points.length;i+=12){let a=r.points[i],b=r.points[i-1],dx=a[0]-b[0],dz=a[1]-b[1],n=Math.hypot(dx,dz)||1,x=a[0]-dz/n*(r.width/2+1.1),z=a[1]+dx/n*(r.width/2+1.1);if(!stations.some(s=>Math.hypot(s.x-x,s.z-z)<9)&&!routes.some(other=>other!==r&&other.points.some(([u,v])=>Math.hypot(x-u,z-v)<other.width/2+1.5))){lamp(x,z);if(i%3===2)bench(x-dz/n,z+dx/n,Math.atan2(dx,dz))}}}
 for(const [x,z] of scaled([[-12,14],[-10,4],[5,-3],[16,8],[12,23],[-4,26]])){if(clearLandscape(x,z)){tree(x,z,1.1);solid(x,z,.55,.55);ball(scene,x+1,.25,z-1,.6,.3,.5,'#a39b83')}}
 // District wayfinding signs on free-standing posts; separate from exhibit stations.
-for(const [label,x,z,color,level] of [['ACADEMIC DISTRICT',-8,74,C.sage,0],['RESEARCH DISTRICT',34,30,C.teal,1],['INDUSTRIAL DISTRICT',-40,32,C.yellow,1],['PROJECT ARENA',32,-58,C.red,2],['SKILLS WORKSHOP',-32,-58,C.blue,2],['HOBBIES · ACTIVE LIFE',-10,-132,C.blue,2]]){
+for(const [label,x,z,color,level] of [['ACADEMIC DISTRICT',-8,74,C.sage,0],['RESEARCH DISTRICT',34,30,C.teal,1],['INDUSTRIAL DISTRICT',-40,32,C.yellow,1],['SKILLS WORKSHOP',-32,-58,C.blue,2],['HOBBIES · ACTIVE LIFE',-10,-132,C.blue,2]]){
  const [sx,sz]=sitePoint(x,z);const g=group(scene,sx,0,sz);g.userData.stage=level;for(let dx of [-2.6,2.6])cyl(g,dx,1.2,0,.11,2.4,C.dark);box(g,0,2.3,0,5.9,1.12,.2,color);signText(g,label,0,2.3,.12,5.7,.85)
 }
 // Ground labels use a transparent texture: readable as printed landscape markings.
@@ -7124,7 +7140,7 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='plaza'){angle=defaultAngle;pan.set(squareX-player.x,0,squareZ-player.z+9);setZoom(45)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
 function narrowViewportScale(aspect){return aspect<.85?Math.min(1.85,.85/aspect):1}
 function overviewHalfHeight(aspect,compact){
  return Math.max(skillsOverview.w/(2*aspect*(compact?.91:.68)*.97),skillsOverview.d/(2*.76));
@@ -7152,7 +7168,7 @@ function close(){const dialog=$('dialog');const skillPanel=dialog.classList.cont
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
 function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}$('stage').textContent='OPEN WORLD · CAMPUS MAP';$('nextLeg').hidden=true;}
 function advanceStage(){}
-$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);if(s.id!=='skills')open(s)};$('travelList').append(b)}
+$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);if(s.id!=='skills'&&s.id!=='plaza')open(s)};$('travelList').append(b)}
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
 $('nextLeg').onclick=()=>{close();closeMap();$('travelList').classList.remove('open');if(stage===0)go(-17,28);else if(stage===1)go(-4,-39)};
@@ -7206,11 +7222,10 @@ map.addEventListener('pointercancel',()=>mapGesture=null);
 function drawMap(){
  mc.fillStyle='#dce8e8';mc.fillRect(0,0,map.width,map.height);
  function poly(p,fill,stroke){mc.beginPath();p.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.closePath();mc.fillStyle=fill;mc.fill();if(stroke){mc.strokeStyle=stroke;mc.lineWidth=1.5;mc.stroke()}}
- poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)poly(d.poly,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');
+ poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)poly(d.poly,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');poly(squareOutline,'#d7cbb2','#a29b7e');
  for(const r of routes){mc.beginPath();r.points.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.lineWidth=r.kind==='road'?5:2;mc.lineCap='round';mc.lineJoin='round';mc.strokeStyle='#f4efe3';mc.stroke()}
  if(route.length){mc.beginPath();mc.moveTo(mx(player.x),mz(player.z));for(const [x,z] of route)mc.lineTo(mx(x),mz(z));mc.strokeStyle='#197b96';mc.lineWidth=2.3;mc.stroke()}
  for(const d of districts){let [x,z]=sitePoint(...d.label);mc.font='bold 13px sans-serif';mc.textAlign='center';mc.strokeStyle='#f7f9ef';mc.lineWidth=3;mc.strokeText(d.name,mx(x),mz(z));mc.fillStyle='#345344';mc.fillText(d.name,mx(x),mz(z))}
- for(const f of landmarkSites){mc.beginPath();mc.arc(mx(f.x),mz(f.z),2.5,0,Math.PI*2);mc.fillStyle='#c1824f';mc.fill();mc.strokeStyle='#fff';mc.lineWidth=.7;mc.stroke()}
  for(const s of stations){if(s.stage>stage)continue;mc.fillStyle=s.color;mc.beginPath();mc.arc(mx(s.x),mz(s.z),visited.has(s.id)?7:4.5,0,Math.PI*2);mc.fill();mc.strokeStyle='#fff';mc.lineWidth=1.5;mc.stroke()}
  if(Math.hypot(pan.x,pan.z)>2){mc.strokeStyle='#567b8a';mc.lineWidth=2;mc.strokeRect(mx(focus.x+pan.x)-9,mz(focus.z+pan.z)-7,18,14)}
  mc.fillStyle='#126078';mc.beginPath();mc.arc(mx(player.x),mz(player.z),6,0,6.3);mc.fill();mc.strokeStyle='white';mc.lineWidth=2.5;mc.stroke()
