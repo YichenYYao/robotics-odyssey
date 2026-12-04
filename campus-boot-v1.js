@@ -6744,7 +6744,7 @@ if(skillsCampus){
  }
  skillsCampus.build({root:workshop,group,box,cyl,agv,animated,signText,loadModels(mounts){
   assetQueue.unshift({id:'skillWorkshopModels',job:async()=>{
-   const url='./assets/skill-workshop-models.glb.gz?v=1';
+   const url='./assets/skill-workshop-models.glb.gz?v=2';
    const gltf=await new GLTFLoader().parseAsync(await compressedModel(url),'');
    for(const [id,{host,fallback}] of mounts){
     const exhibit=gltf.scene.getObjectByName('Skill_'+id);
