@@ -13,14 +13,48 @@ window.skillsCampus = (() => {
     { id:'carla', name:'CARLA', subtitle:'Driving simulation', color:'#556e8b', x:-44, z:17,
       action:'Add fog', reset:'Clear fog', note:'Change the weather and compare visibility at the crosswalk.',
       states:['Clear weather.','Fog reduces contrast and obscures the far side of the crossing.'] },
-    { id:'matlab', name:'MATLAB', subtitle:'Control tuning', color:'#a26746', x:0, z:17,
-      action:'Increase damping', reset:'Reduce damping', note:'Compare two normalized step responses to the same setpoint.',
-      states:['Lower damping: larger overshoot and more oscillation.','Higher damping: smaller overshoot and faster settling.'] },
+    { id:'matlab', name:'MATLAB', subtitle:'Multi-robot formation control', color:'#a26746', x:0, z:17,
+      action:'Switch to line', reset:'Switch to triangle', note:'Three robots use neighbor positions to converge to a triangle or a line. The plot tracks RMS error in the two target neighbor offsets.',
+      states:['Triangle formation','Line formation'] },
     { id:'learning', name:'PyTorch + LoRA', subtitle:'Model adaptation', color:'#78668d', x:44, z:17,
       action:'Show adapted output', reset:'Show base output', note:'Compare illustrative outputs for “Move the blue box to Zone B.”',
       states:['Base example: natural-language response.','Adapted example: structured action, object and destination.'] },
   ];
   const states = new Map();
+  const initialFormation=[[-1.25,.7],[.33,-.75],[1.19,.7]];
+  const targetFormations=[
+    [[-1.42,.72],[0,-.75],[1.42,.72]],
+    [[-1.58,0],[0,0],[1.58,0]],
+  ];
+  const neighbors=[[1],[0,2],[1]];
+  const robotColors=['#437eac','#cb9b48','#936494'];
+  const formationStep=.05;
+  const formationDuration=6;
+  let formation=runFormation(initialFormation,0);
+
+  function runFormation(initial,targetIndex){
+    const target=targetFormations[targetIndex], frames=[];
+    let positions=initial.map(p=>p.slice());
+    for(let i=0;i<=formationDuration/formationStep;i++){
+      let squared=0;
+      for(const [a,b] of [[0,1],[1,2]])for(const axis of [0,1]){
+        squared+=(positions[b][axis]-positions[a][axis]-(target[b][axis]-target[a][axis]))**2;
+      }
+      frames.push({positions,error:Math.sqrt(squared/2)});
+      positions=positions.map((p,a)=>p.map((value,axis)=>{
+        const correction=neighbors[a].reduce((sum,b)=>sum+
+          (positions[b][axis]-value)-(target[b][axis]-target[a][axis]),0);
+        const anchor=a===1?target[a][axis]-value:0;
+        return value+formationStep*(1.6*correction+1.4*anchor);
+      }));
+    }
+    return {target,frames,start:performance.now()};
+  }
+
+  function formationFrame(){
+    const index=Math.min(formation.frames.length-1,Math.floor((performance.now()-formation.start)/(1000*formationStep)));
+    return {index,...formation.frames[index]};
+  }
   function build({root,group,box,cyl,agv,animated,signText,loadModels}) {
     const mounts=new Map();
     for (const lab of labs) {
@@ -132,10 +166,18 @@ window.skillsCampus = (() => {
           box(fallback,x,1.07,.52,1.15,.08,.39,'#4c5e57');
         }
         if(lab.id==='matlab'){
-          const rover=agv(g,0,2.65,color);
-          box(g,0,.29,2.65,10,.08,1.9,'#a7b4a6');
-          box(g,2,.35,2.65,.08,.05,1.86,'#e8e8d7');
-          animated.push(t=>{const p=(t*.28)%1;rover.position.x=2-6*Math.exp(-(enabled()?7:3)*p)*Math.cos((enabled()?9:15)*p);rover.rotation.y=Math.PI/2});
+          box(g,0,.29,2.52,10,.06,3.34,'#a7b4a6');
+          for(let x=-4;x<=4;x+=2)box(g,x,.327,2.52,.025,.015,3.31,'#dce6dc');
+          const rovers=robotColors.map(color=>{
+            const rover=agv(g,0,0,color);
+            rover.scale.setScalar(.68);
+            return rover;
+          });
+          animated.push(()=>{
+            formationFrame().positions.forEach(([x,z],i)=>{
+              rovers[i].position.set(x*2.05,.33,2.52+z*1.17);
+            });
+          });
         }else{
           const traces=Array.from({length:8},(_,i)=>box(fallback,2.4,1.42+i*.08,-.367,1.4-(i%3)*.3,.026,.028,'#695782'));
           animated.push(t=>{traces.forEach((trace,i)=>{trace.visible=i<(Math.floor(t*5)%11)&&(enabled()||i<4)})});
@@ -168,14 +210,24 @@ window.skillsCampus = (() => {
       <rect x="177" y="55" width="16" height="10" rx="3" fill="#b97656"/>
       ${active?'<rect x="20" y="17" width="280" height="106" rx="8" fill="#dce3df" opacity=".78"/>':''}`;
     if(id==='matlab'){
-      const points=Array.from({length:101},(_,i)=>{
-        const t=i/13, damping=active?.68:.23, wd=Math.sqrt(1-damping*damping)*2.4;
-        const y=1-Math.exp(-damping*2.4*t)*(Math.cos(wd*t)+damping*2.4/wd*Math.sin(wd*t));
-        return (35+i*2.55)+','+(111-y*53);
-      }).join(' ');
-      return `<path d="M34 20v93h258M34 58h258" fill="none" stroke="#a1ad9e" stroke-dasharray="4 3"/>
-        <polyline points="${points}" fill="none" stroke="#a26746" stroke-width="3"/>
-        <text x="238" y="52" fill="#465e55" font-size="11">Setpoint</text>`;
+      const {index,positions,error}=formationFrame();
+      const point=([x,z])=>[81+x*36,68+z*38];
+      const history=formation.frames;
+      const peak=Math.max(.5,history[0].error);
+      const x=i=>178+i*126/(history.length-1);
+      const y=err=>111-72*err/peak;
+      const line=history.slice(0,index+1).map((frame,i)=>x(i)+','+y(frame.error)).join(' ');
+      return `<path d="M12 33h139v79H12z" fill="#d9e4d9"/>
+        <text x="12" y="21" font-size="11" fill="#40584e">Robot positions</text>
+        <text x="178" y="21" font-size="11" fill="#40584e">Formation error</text>
+        <path d="M178 35v76h126M178 73h126" fill="none" stroke="#9aa99e" stroke-dasharray="4 3"/>
+        <polyline points="${positions.map(p=>point(p).join(',')).join(' ')}" fill="none" stroke="#698478" stroke-width="1.4"/>
+        ${formation.target.map(p=>{const [cx,cy]=point(p);return `<circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="#5a7065" stroke-dasharray="2 2"/>`}).join('')}
+        ${positions.map((p,i)=>{const [cx,cy]=point(p);return `<circle cx="${cx}" cy="${cy}" r="5" fill="${robotColors[i]}" stroke="#fff"/>`}).join('')}
+        <polyline points="${line}" fill="none" stroke="#a26746" stroke-width="2.4"/>
+        <circle cx="${x(index)}" cy="${y(error)}" r="2.6" fill="#a26746"/>
+        <text x="178" y="126" font-size="10" fill="#40584e">0 s</text>
+        <text x="289" y="126" font-size="10" fill="#40584e">6 s</text>`;
     }
     return `<rect x="24" y="27" width="272" height="88" rx="9" fill="#334a43"/>
       <text x="39" y="52" fill="#ecf1e8" font-family="monospace" font-size="12">${active?'action: move':'I can move the blue box'}</text>
@@ -211,13 +263,33 @@ window.skillsCampus = (() => {
       container.querySelector('[role="status"]').textContent=lab.states[Number(active)];
       button.textContent=active?lab.reset:lab.action;
     };
-    button.onclick=()=>{states.set(selected,!states.get(selected));update()};
+    button.onclick=()=>{
+      const active=!states.get(selected);
+      states.set(selected,active);
+      if(selected==='matlab')formation=runFormation(formationFrame().positions,Number(active));
+      update();
+    };
     for(const tab of container.querySelectorAll('[data-lab]')) tab.onclick=()=>{
       const id=tab.dataset.lab;
       render(container,id);
       container.querySelector('[data-lab="'+id+'"]').focus();
     };
     update();
+    if(selected==='matlab'){
+      const svg=container.querySelector('svg');
+      let previousIndex=-1, previousRun=null;
+      const draw=()=>{
+        if(!svg.isConnected||!svg.closest('.dialog.open'))return;
+        const {index}=formationFrame();
+        if(index!==previousIndex||previousRun!==formation){
+          svg.innerHTML=scene(selected,states.get(selected)===true);
+          previousIndex=index;
+          previousRun=formation;
+        }
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    }
   }
   return { labs,build,render };
 })();
