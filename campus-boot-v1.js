@@ -6650,7 +6650,7 @@ gmuSolid(32.8,-9.6,14.5,21.2);
 
 for(const [x,y] of [[2,-11],[12,-10],[21,-12],[6,-19],[18,-20]])gmuSolid(x,-y,4.15,4.15);
 // Mason Square is now a smaller side landmark; the engineering building takes center stage.
-moveDistrict(chunk,15,12,67,150,.13,0,.75);
+moveDistrict(chunk,15,12,115,111,.13,0,.86);
 // Campus monuments are positioned inside their respective front courts, matching the annotated reference.
 const gateG=[119.11662445,176.22919723],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
 // The authored sign has an intrinsic -0.314 rad yaw; compensate to face the default camera.
@@ -6974,8 +6974,8 @@ const routeRoad=(points,width=5.5)=>curvedRoad(points,width,'road');
 const avenue=[-17,92],entryJunction=[-7,166],industryJunction=[-73,29],researchJunction=[77,12];
 routeRoad([ringPoint(Math.PI/2),[-11,65],avenue,[-17,120],entryJunction,[-3,192],[-3,206]],7);
 routeRoad([avenue,[-52,81],[-82,70],industryJunction,[-77,-18],ringPoint(Math.PI)],6);
-routeRoad([entryJunction,[-43,173],[-78,174],[-115,158],[-137,135],[-144,108],[-124,87],[-82,70]],5.8);
-routeRoad([entryJunction,[27,178],[66,185],[111,181],[135,155],[141,126]],5.5);
+routeRoad([entryJunction,[-35,175],[-66,181],[-97,175],[-124,157],[-139,136],[-143,108],[-124,87],[-82,70]],5.8);
+routeRoad([entryJunction,[27,179],[70,187],[109,186],[129,178],[139,161],[144,131],[143,115]],5.5);
 routeRoad([ringPoint(0),researchJunction,[75,41],[77,63],[98,77],[126,70],[153,66],[181,61],[191,22]],6.2);
 routeRoad([researchJunction,[77,-13],[84,-37],[99,-55],[135,-62],[184,-61],[195,-20],[191,22]],5.6);
 routeRoad([ringPoint(-Math.PI*.75),[-55,-54],[-80,-61],[-112,-62],[-155,-67],[-165,-57]],6);
@@ -6990,8 +6990,8 @@ paintRoads();
 const eduLandmarks=[
  {name:'DMU_NewLibrary',at:[-44,102],size:[37,31],block:[33,25,0,0],yaw:-.13,scale:.84},
  {name:'DMU_ExhibitionHall',at:[-110,105],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
- {name:'GMU_NguyenEngineering',at:[99,125],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:1.5},
- {name:'GMU_JohnsonCenter',at:[106,162],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
+ {name:'GMU_NguyenEngineering',at:[64,143],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.19,scale:2.03},
+ {name:'GMU_JohnsonCenter',at:[112,151],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
 ];
 for(const lm of eduLandmarks){
  const [x,z]=lm.at;lm.root=group(scene,x,0,z);lm.root.rotation.y=lm.yaw;lm.root.scale.setScalar(lm.scale);
@@ -7126,7 +7126,7 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,63,149,7);pan.x=-16;pan.z=-43;setZoom(55)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
 function narrowViewportScale(aspect){return aspect<.85?Math.min(1.85,.85/aspect):1}
 function overviewHalfHeight(aspect,compact){
  return Math.max(skillsOverview.w/(2*aspect*(compact?.91:.68)*.97),skillsOverview.d/(2*.76));
