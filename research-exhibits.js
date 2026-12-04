@@ -63,7 +63,7 @@ export function buildResearch(ctx) {
  for(let i=0;i<3;i++){let xx=(i-1)*2.3;b(control,xx,1.43,-.35,.23,.5,.3,dark);b(control,xx,1.95,-.43,2.1,1.22,.16,dark);b(control,xx,1.95,-.335,1.9,1.06,.035,['#447a88','#3c637a','#5b7289'][i]);for(let j=0;j<3;j++)b(control,xx-.4+j*.4,1.91,-.31,.24,.055,.025,'#b7d7d3')}
  b(control,0,1.28,.51,1.35,.07,.4,'#455a65');b(control,1.1,1.29,.48,.24,.08,.3,dark);
  const opChair=chair(sg,0,-10.18);opChair.scale.setScalar(1.55);
- const op=npc(sg,0,-10.24,null,true);op.scale.setScalar(1.55);op.rotation.y=Math.PI;
+ const op=npc(sg,0,-10.24,null,true);op.scale.setScalar(2.7);op.rotation.y=Math.PI-.16;op.position.z=-9.4;control.scale.y=1.5;opChair.scale.setScalar(2.15);opChair.position.z=-9.4;
  const opLegs=op.children.filter(o=>o.isGroup&&Math.abs(o.position.y-.72)<.01),opArms=op.children.filter(o=>o.isGroup&&Math.abs(o.position.y-1.24)<.01);
  opLegs.forEach(o=>o.rotation.x=-1.22);animated.push(t=>opArms.forEach((o,i)=>o.rotation.x=-.92+.10*Math.sin(t*5+i*.8)));
  b(sg,-10.5,.65,-12.2,3,1.05,1.25,'#71838b');b(sg,10.5,.65,-12.2,3,1.05,1.25,'#71838b');
@@ -148,18 +148,16 @@ export function buildResearch(ctx) {
  ['Coupled constraints · IEEE CDC 2025','Local neighbor communication and human response functions; globally coupled chance constraints are reformulated into local constraints for distributed resource allocation.'],
  ['Human preference uncertainty · IEEE L-CSS 2025','Decision field theory and maximum likelihood estimation; preference uncertainty is incorporated using a polyhedral inner approximation and decentralized saddle-point approach.'],
  ['Human-subject study','Eight participants performed 40 trials each (320 total). The five evaluated attributes were energy, safety, intelligence, reliability and pace. Peak individual prediction accuracy was 79.3%.'],
- ['Manufacturing case study','Two human-operated benches and two autonomous robotic-arm cells manufacture components from one central raw-material pool. Material, energy, and time constraints couple their decisions; the system balances task allocation, safety, pace, and reliability. The workshop and charts are illustrative, not experimental participant data.']]);
+ ['Manufacturing case study','Two human-operated benches and three autonomous robotic-arm cells manufacture components from one central raw-material pool. Material, energy, and time constraints couple their decisions; the system balances task allocation, safety, pace, and reliability. The workshop and charts are illustrative, not experimental participant data.']]);
  ht.st.papers=[{text:'Read CDC 2025 paper (arXiv)',url:'https://arxiv.org/abs/2504.02088'},{text:'Read IEEE L-CSS 2025 paper (PDF)',url:'https://mason.gmu.edu/~xwang64/papers/DRA_HAT.pdf'}];
  const hg=ht.g;
  plot(hg,-9.3,2,-14.9,16.6,2.8,'PREFERENCE / FIVE ATTRIBUTES',['ENERGY','SAFETY','INTELLIGENCE','RELIABILITY','PACE'],(i,p)=>.24+((i*2+p)%8)*.085,['#b898d6','#79b6cc','#e2b46c']);
  plot(hg,9.3,2,-14.9,16.6,2.8,'SHARED RESOURCE / CAPACITY',['MATERIAL STOCK','ENERGY','TIME CAPACITY'],(i,p)=>.47+((p+i*2)%5)*.08,['#68b3bf','#e2b768','#75b58c']);
  // Original collaborative production floor: humans on the left, arms on the right,
- // with one visibly shared material pool feeding four independent workstations.
+ // with one visibly shared material pool feeding five independent workstations.
  floor(hg,0,0,36,24,'#d5d8d6');
- for(const z of [-5.6,5.6]){
-   stripe(hg,-12.3,z,11,9,'#c4d4c9');stripe(hg,12.3,z,11,9,'#c2d0dc');
-   for(let x of [-17.5,-7.1,7.1,17.5])floor(hg,x,z,.12,9,'#d4b76d',.27);
- }
+ for(const z of [-5.6,5.6]){stripe(hg,-12.3,z,11,9,'#c4d4c9');for(let x of [-17.5,-7.1])floor(hg,x,z,.12,9,'#d4b76d',.27);}
+ for(const z of [-8,0,8]){stripe(hg,12.3,z,11,7,'#c2d0dc');for(let x of [7.1,17.5])floor(hg,x,z,.12,7,'#d4b76d',.27);}
  floor(hg,0,0,6.8,21,'#9aaeb0',.23);
  // Pooled inventory shelving and three replenishable bins. Yellow guards and open aisle.
  const blanks=[];
@@ -171,9 +169,9 @@ export function buildResearch(ctx) {
  }
  for(let x of [-3.35,3.35])for(let z of [-10,10]){cyl(hg,x,.45,z,.14,.8,'#e5b84a');b(hg,x,.86,z,.32,.14,.32,'#334956')}
  plate(hg,'SHARED RESOURCE POOL',0,11.25,10);
- // Four conveyor branches deliver the same blank stock to the two types of workcells.
+ // Five conveyor branches deliver the same blank stock to the two types of workcells.
  const feeds=[];
- for(let z of [-5.6,5.6])for(let q of [-1,1]){
+ for(let [q,z] of [[-1,-5.6],[-1,5.6],[1,-8],[1,0],[1,8]]){
    let xx=q*5.3;b(hg,xx,.54,z,4.5,.38,1.45,'#3b515e');for(let j=0;j<9;j++){let x=q*(3.4+j*.46);let r=cyl(hg,x,.8,z,.16,1.18,'#b4c6ca');r.rotation.x=Math.PI/2}
    for(let k of [-1,1])b(hg,xx,.91,z+k*.68,4.5,.18,.11,'#687f89');
    let part=cyl(hg,q*3.6,1.03,z,.41,.30,'#d7bc83');feeds.push({part,q,z});
@@ -193,13 +191,13 @@ export function buildResearch(ctx) {
    return g
  }
  for(const [i,z] of [-5.6,5.6].entries()){
-   let x=-12.25,table=workbench(x,z,'#77988f');
+   let x=-12.25,table=workbench(x,z,'#77988f');table.scale.y=1.55;
    // manual vise, steel blank, hand tool and finished gear in separate tray
    b(table,0,1.65,0,1.22,.20,1.12,'#536d78');for(let q of [-1,1])b(table,q*.52,1.83,0,.18,.34,.88,'#738994');
    let raw=cyl(table,0,1.87,0,.40,.30,'#d6bc86'),finished=gear(table,0,1.87,0,.43);finished.visible=false;
    cyl(table,-1.75,1.96,0,.38,.28,'#d6bc86');gear(table,1.72,1.90,.12,.44);gear(table,1.72,1.90,-.59,.35);
    let tool=b(table,.86,1.77,.68,.82,.13,.17,'#334c58');tool.rotation.y=.23;
-   let human=npc(hg,x,z+2.2,null,true);human.scale.setScalar(1.85);human.rotation.y=Math.PI;
+   let human=npc(hg,x,z+2.5,null,true,'factory');human.scale.setScalar(3.05);human.rotation.y=Math.PI-.22;
    if(i===1)human.traverse(o=>{if(o.isMesh&&o.material?.color?.getHexString()==='307d82'){o.material=o.material.clone();o.material.color.set('#b58a52')}});
    const arms=human.children.filter(o=>o.isGroup&&Math.abs(o.position.y-1.24)<.01);
    animated.push(t=>{let p=(t*.19+i*.4)%1;arms.forEach((arm,j)=>{arm.rotation.x=-.91-.20*Math.sin(t*4+i+j*.7);arm.rotation.z=.08*Math.sin(t*3+j)});raw.visible=p<.65;finished.visible=p>=.65});
@@ -208,7 +206,7 @@ export function buildResearch(ctx) {
  // Robotic-arm cells with moving elbow and forearm, tool head, raw blank and finished gear.
  function segment(parent,width,depth,color){return b(parent,0,0,0,width,1,depth,color)}
  function stretch(m,x1,y1,x2,y2,z){m.position.set((x1+x2)/2,(y1+y2)/2,z);m.scale.y=Math.hypot(x2-x1,y2-y1);m.rotation.z=Math.atan2(-(x2-x1),y2-y1)}
- for(const [i,z] of [-5.6,5.6].entries()){
+ for(const [i,z] of [-8,0,8].entries()){
    let table=workbench(11.4,z,'#758fa3');b(table,0,1.72,0,1.48,.24,1.34,'#566e7b');cyl(table,-1.75,1.96,0,.38,.28,'#d6bc86');gear(table,1.72,1.90,.12,.44);gear(table,1.72,1.90,-.55,.32);
    let fixture=cyl(table,0,1.89,0,.52,.22,'#879eaa'),raw=cyl(table,0,2.12,0,.39,.24,'#d6bc86'),finished=gear(table,0,2.06,0,.42);finished.visible=false;
    let g=group(hg,0,0,z);
@@ -221,7 +219,7 @@ export function buildResearch(ctx) {
    animated.push(t=>{let phase=(t*.16+i*.5)%1,xx=11.4+1.65*Math.cos(phase*2*Math.PI),yy=2.95+.7*Math.sin(phase*2*Math.PI)**2,ex=14.0+.35*Math.sin(t*.8+i),ey=4.45+.25*Math.cos(t*.8+i);
      stretch(upper,15.8,1.75,ex,ey,0);stretch(lower,ex,ey,xx,yy,0);elbow.position.set(ex,ey,0);wrist.position.set(xx,yy,0);head.position.set(xx,yy,0);raw.visible=phase<.62;finished.visible=phase>=.62
    });
-   plate(hg,'ROBOTIC WORKCELL '+(i+1),12.1,z+4.1,9);
+   plate(hg,'ROBOTIC WORKCELL '+(i+1),12.1,z+3.1,9);
  }
  // 04: wide underwater cutaway with six distinct autonomous underwater vehicles.
  const fl=shell('flocking','Multi-Robot Systems',209,71,40,44,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
@@ -252,5 +250,5 @@ export function buildResearch(ctx) {
  })}
  plate(fg,'UNDERWATER SONAR TEST FIELD',0,19,20);
  // A single dry-side research operator, outside the water.
- kiosk(fg,-13,19.8,1.65);
+ kiosk(fg,-13,19.8,3.05);
 }

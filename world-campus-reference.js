@@ -1,7 +1,8 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {ASSETS} from './assets-campus-refit.js';
-import {buildResearch} from './research-exhibits.js?v=research-campus-6';
+import {buildResearch} from './research-exhibits.js?v=personal-campus-1';
+import {characterParts} from './v2/latest/yichen-character-data.js?v=personal-campus-1';
 import {SoftwareRenderer} from './software-campus-perspective.js';
 const $=id=>document.getElementById(id), scene=new T.Scene();
 scene.background=new T.Color('#b8d8e9');scene.fog=new T.Fog('#b8d8e9',520,900);
@@ -37,9 +38,39 @@ function humanoid(p,x,z){let g=group(p,x,.22,z);box(g,0,1.65,0,.48,.65,.32,C.whi
 function arm(p,x,z){let g=group(p,x,.22,z);cyl(g,0,.18,0,.48,.36,C.dark);let base=group(g,0,.36,0);cyl(base,0,.18,0,.37,.36,C.yellow);rod(base,[0,.3,0],[.1,1.55,0],.18,C.yellow);ball(base,.1,1.55,0,.25,.25,.25,C.dark);rod(base,[.1,1.55,0],[.96,1.8,0],.15,C.yellow);ball(base,.96,1.8,0,.2,.2,.2,C.dark);rod(base,[.96,1.8,0],[1.2,1.35,0],.1,C.white);box(base,1.2,1.25,0,.34,.12,.24,C.dark);animated.push(t=>base.rotation.y=Math.sin(t*.75)*.75);return g}
 function drone(p,x,z){let g=group(p,x,2.8,z);ball(g,0,0,0,.43,.22,.28,C.white);box(g,0,-.16,.17,.22,.18,.22,C.dark);const blades=[];for(let i of[-1,1])for(let j of[-1,1]){rod(g,[0,0,0],[i*.77,.04,j*.6],.075,C.dark);cyl(g,i*.77,.08,j*.6,.14,.15,C.blue);let prop=group(g,i*.77,.18,j*.6);box(prop,0,0,0,.76,.045,.1,C.dark);box(prop,0,0,0,.1,.045,.76,C.dark);ring(g,i*.77,.16,j*.6,.37,C.blue,.025);blades.push(prop)}animated.push(t=>{g.position.y=2.8+Math.sin(t*1.3)*.22;g.rotation.y=t*.2;blades.forEach(b=>b.rotation.y=t*24)});return g}
 // A single portrait identity shared by every Yichen exhibit.
-const YICHEN={skin:'#ce9b75',hair:'#252a2c',shirt:'#307d82',pants:'#243f58',shoes:'#f1f4ef'};
-function yichenHead(parent,x,y,z,cap=null){const g=group(parent,x,y,z);ball(g,0,0,0,.217,.255,.205,YICHEN.skin);ball(g,0,.135,-.047,.229,.155,.208,YICHEN.hair);ball(g,-.08,.184,.025,.142,.075,.152,YICHEN.hair);for(let q of [-1,1]){ball(g,q*.208,-.03,0,.046,.073,.048,YICHEN.skin);ball(g,q*.078,.018,.185,.032,.026,.027,'#281f21');let brow=box(g,q*.078,.064,.184,.074,.018,.02,YICHEN.hair);brow.rotation.z=q*.08}ball(g,0,-.032,.203,.043,.044,.046,YICHEN.skin);box(g,0,-.105,.178,.078,.015,.021,'#8b6050');if(cap){ball(g,0,.155,-.02,.228,.13,.216,cap);box(g,0,.038,.187,.33,.067,.055,'#2e414d')}return g}
-function npc(p,x,z,path,standing=false){let g=group(p,x,.22,z);yichenHead(g,0,1.56,0);box(g,0,1.05,0,.48,.56,.29,YICHEN.shirt);const legs=[],arms=[];for(let i of[-1,1]){let l=group(g,i*.14,.72,0);box(l,0,-.23,0,.18,.48,.21,YICHEN.pants);box(l,0,-.48,.065,.23,.13,.32,YICHEN.shoes);legs.push(l);let a=group(g,i*.37,1.24,0);box(a,0,-.21,0,.145,.44,.17,YICHEN.shirt);ball(a,0,-.46,0,.09,.12,.09,YICHEN.skin);arms.push(a)}if(path){animated.push(t=>{let n=path.length,cycle=t%((n)*9),i=Math.floor(cycle/9),u=cycle%9,a=path[i],b=path[(i+1)%n],v=Math.min(1,u/4);g.position.x=a[0]+(b[0]-a[0])*v;g.position.z=a[1]+(b[1]-a[1])*v;g.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);if(u>=4&&(i+1)%n===0)g.rotation.y=Math.PI;let swing=u<4?Math.sin(t*8)*.43:Math.sin(t*2)*.08;let seated=!standing&&u>=4&&(i+1)%n===0;g.position.y=seated?-.08:.22;legs.forEach((l,j)=>l.rotation.x=seated?-Math.PI/2:swing*(j?1:-1));arms.forEach((a,j)=>a.rotation.x=u<4?-swing*(j?1:-1):-.65+Math.sin(t*3+j)*.12)})}return g}
+const YICHEN={skin:'#e4b99a',hair:'#252126',shirt:'#347e84',pants:'#26384d',shoes:'#eeeae2'};
+const wardrobes={
+ lab:{shirt:'#40838b',pants:'#283e53',shoe:'#f0eee7'},
+ factory:{shirt:'#315c83',pants:'#324455',shoe:'#313b42'},
+ business:{shirt:'#343b49',pants:'#343b49',shoe:'#282c33',collar:true},
+ maritime:{shirt:'#f4f1e8',pants:'#263449',shoe:'#242a33',uniform:true},
+ mason:{shirt:'#1e644f',pants:'#344454',shoe:'#eae9e0',collar:true},
+ casual:{shirt:'#adc0cc',pants:'#3c4f61',shoe:'#f0eee7'}
+};
+// Blender-authored geometry shared between all instances, with outfit recoloring only.
+const avatarGeometry={};
+for(const [slot,parts] of Object.entries(characterParts)){
+ const buckets={};for(const part of parts){let a=buckets[part.role]??={v:[],i:[],color:part.color};let n=a.v.length/3;for(let x of part.v)a.v.push(x);for(let x of part.i)a.i.push(x+n)}
+ avatarGeometry[slot]=Object.entries(buckets).map(([role,a])=>{let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(a.v,3));geo.setIndex(a.i);geo.computeVertexNormals();geo.computeBoundingSphere();return {role,geo,color:'#'+a.color}});
+}
+function avatarPart(parent,slot,outfit={}){for(const p of avatarGeometry[slot]){let m=new T.Mesh(p.geo,mat(outfit[p.role]||p.color));m.castShadow=true;m.receiveShadow=true;m.userData.authoredMesh=true;parent.add(m)}}
+function yichenHead(parent,x,y,z,cap=null){const g=group(parent,x,y,z);avatarPart(g,'head');if(!cap)avatarPart(g,'glasses');else{ball(g,0,.155,-.02,.238,.155,.224,cap);box(g,0,.038,.207,.35,.075,.07,'#2e414d')}return g}
+function npc(p,x,z,path,standing=false,style='lab'){
+ let g=group(p,x,.22,z),outfit=wardrobes[style]||wardrobes.lab;g.name='Yichen Yao · '+style;g.scale.setScalar(3.05);
+ yichenHead(g,0,1.56,0);let torso=group(g,0,1.05,0);avatarPart(torso,'torso',outfit);
+ if(outfit.collar||outfit.uniform){
+  for(let q of [-1,1]){let c=box(torso,q*.087,.215,.15,.13,.13,.042,'#f4f1e8');c.rotation.z=q*.46}
+  if(outfit.uniform){box(torso,0,.005,.164,.055,.37,.035,'#27394f');for(let q of [-1,1]){let m=box(torso,q*.188,.26,0,.12,.038,.24,'#263449');box(m,0,.51,0,.65,.16,.78,'#d1b263')}}
+  else if(style==='business'){let shirt=box(torso,0,.05,.155,.12,.34,.035,'#eae3d5');box(torso,0,.08,.178,.038,.26,.02,'#53667e')}
+ }
+ if(style==='factory'){for(let q of [-1,1])box(torso,q*.15,.02,.155,.072,.23,.02,'#d4b462')}
+ const legs=[],arms=[];for(let i of [-1,1]){
+ let l=group(g,i*.14,.72,0);avatarPart(l,'leg',outfit);legs.push(l);
+ let a=group(g,i*.34,1.24,0);avatarPart(a,'arm',outfit);arms.push(a);
+ }
+ if(path)animated.push(t=>{let n=path.length,cycle=t%(n*9),i=Math.floor(cycle/9),u=cycle%9,a=path[i],b=path[(i+1)%n],v=Math.min(1,u/4);g.position.x=a[0]+(b[0]-a[0])*v;g.position.z=a[1]+(b[1]-a[1])*v;g.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);if(u>=4&&(i+1)%n===0)g.rotation.y=Math.PI;let swing=u<4?Math.sin(t*8)*.43:Math.sin(t*2)*.08;let seated=!standing&&u>=4&&(i+1)%n===0;g.position.y=seated?-.08:.22;legs.forEach((l,j)=>l.rotation.x=seated?-Math.PI/2:swing*(j?1:-1));arms.forEach((a,j)=>a.rotation.x=u<4?-swing*(j?1:-1):-.65+Math.sin(t*3+j)*.12)});
+ g.userData.arms=arms;return g
+}
 function rack(p,x,z){let g=group(p,x,.22,z);for(let y of[.3,1.5,2.7]){box(g,0,y,0,2.8,.12,1.2,C.blue);for(let i=0;i<3;i++){box(g,-.88+i*.87,y+.34,0,.68,.55,.85,i%2?C.yellow:'#c4b9a1');box(g,-.88+i*.87,y+.34,.435,.3,.1,.015,C.white)}}for(let a of[-1.39,1.39])for(let b of[-.59,.59])box(g,a,1.6,b,.1,3.1,.1,C.dark);return g}
 function terminal(p,x,z){let g=group(p,x,.22,z);box(g,0,.65,0,.8,1.3,.62,C.teal);let display=box(g,0,1.42,.12,1.1,.65,.25,C.dark);display.rotation.x=-.3;box(g,0,1.47,.25,.89,.36,.025,C.white);return g}
 function modelSlot(id,placeholder){const conf=ASSETS[id];if(!conf?.url)return;const loader=new GLTFLoader(),apply=gltf=>{let model=gltf.scene;model.scale.setScalar(conf.scale||1);model.position.set(...(conf.offset||[0,0,0]));model.rotation.y=conf.rotation||0;
@@ -118,8 +149,21 @@ function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1){
 }
 // Entry gate and welcome plaza
 let chunk=beginDistrict();
-solid(-4,30,1.1,1.1);solid(4,30,1.1,1.1);box(scene,-4,1.6,30,1.1,3.2,1.1,C.white);box(scene,4,1.6,30,1.1,3.2,1.1,C.white);box(scene,0,3.25,30,9.5,.65,1,C.sage);signText(scene,'YICHEN’S ROBOTICS BASE',0,3.39,30.55,8.6,.75);ring(scene,0,.10,27,2.2,C.teal,.10);bench(-5.8,27);bench(5.8,26,Math.PI);flower(-5,29);flower(5,29);tree(-9,28,1.25);tree(9,28,1.25);
-const companion=roverModel(scene,6,27);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
+// Landmark-scale, open gateway with clear road passage, stone piers and a readable front sign.
+const entry=group(scene,0,0,30);
+for(const q of [-1,1]){
+ const x=q*8.35;solid(x,30,2.5,2.9);box(entry,x,.30,0,3.25,.55,3.45,'#b1b9b2');box(entry,x,3.5,0,2.25,6.6,2.55,'#e5e3d9');
+ box(entry,x,6.75,0,2.65,.35,2.9,'#536e71');box(entry,x,2.8,1.30,.52,3.8,.10,'#397d83');box(entry,x,1.05,1.38,1.72,.27,.12,'#d4b66b');
+ for(let i=0;i<3;i++)box(entry,x,4.6+i*.52,1.32,1.5,.05,.05,'#a9b8b5');
+}
+box(entry,0,7.18,0,19.4,1.65,2.0,'#365f61');box(entry,0,8.12,0,20.1,.32,2.3,'#e8e5da');box(entry,0,6.29,0,19.0,.23,1.85,'#d2b879');
+signText(entry,'ROBOTICS ODYSSEY',0,7.32,1.04,15.9,1.60);
+signText(entry,'WELCOME  ·  YICHEN YAO',0,5.98,1.07,12.2,.68);
+for(const x of [-6.0,6.0]){let m=box(entry,x,.06,-.6,3.0,.10,5.4,'#d3d3c9');m.userData.groundLayer=4;flower(x,30); }
+const greeter=npc(scene,5.65,26.0,null,true,'business');greeter.scale.setScalar(3.35);greeter.rotation.y=.15;
+const waveArm=greeter.userData.arms[0];waveArm.rotation.z=-2.45;animated.push(t=>{waveArm.rotation.z=-2.37+.24*Math.sin(t*3.5);waveArm.rotation.x=.15*Math.sin(t*2.3)});
+ring(scene,0,.10,27,2.2,C.teal,.10);bench(-10.4,27);bench(10.4,26,Math.PI);tree(-12,28,1.3);tree(12,28,1.3);
+const companion=roverModel(scene,-5.5,26.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
 station('gate','Welcome Gate',0,26,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']]);
 moveDistrict(chunk,0,30,3,76,-.10);
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
@@ -139,6 +183,7 @@ for(const side of [-1,1])campusPaving(dmu,side*15.0,21.8,5.0,8.8);
 for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4+j*5;tree(x,z,1.15);solid(x,z,.68,.68)}}
 const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,'My undergraduate years in Dalian, China. Pass the gold-lettered stone monument and explore the landmark library, twin brick towers, colonnade and Confucius courtyard, recreated in Blender from campus photographs.',[['Bachelor’s degree · 2023','Dalian Maritime University. Undergraduate study completed in 2023.'],['Campus landmarks','The original ring-shaped library, the new library (2022), and the Maritime Education Museum / Exhibition Hall, recreated as compact 3D interpretations.']],-15+5,13+31.6);
 dmuStation.anchorHeight=3.2;
+const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
 moveDistrict(chunk,-15,13,-40,54,.199280059,0,1.45);
 chunk=beginDistrict();
 const gmu=group(scene,15,0,12),gmuAsset=group(gmu),gmuScale=.57;
@@ -176,6 +221,7 @@ solid(...gateG,22,6.2);blockers.at(-1).angle=.24;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
 const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
 gmuStation.stage=0;gmuStation.anchorHeight=2.2;
+const masonYichen=npc(scene,101.4,180.2,null,true,'mason');masonYichen.scale.setScalar(3.35);masonYichen.rotation.y=.24;
 // Research campus: six independently placed, interactive 3D exhibits.
 buildResearch({T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated});
 // Industrial district.
@@ -203,8 +249,8 @@ solid(-16,-34.65,44,.5);solid(-37.75,-26.3,.5,16.3);
 solid(1,-15,3.9,1.5);solid(-33,-14,3.9,1.5);solid(0,-25.1,9,2);
 for(const b of blockers.slice(chunk.blockers))b.x-=6;
 solid(6.1,-34,12.1,.75);solid(6.1,-27.8,9,1.6);
-const techRoot=group(scene,-22,0,-20);const tech=npc(techRoot,17,7.3,[[17,7.3],[14.2,8.7],[8,7.3],[14.2,10.7],[22,10.2],[26,11.7],[22,10.2]],true);
-tech.scale.setScalar(2.15/1.50);modelSlot('yichen',tech);
+const techRoot=group(scene,-22,0,-20);const tech=npc(techRoot,17,7.3,[[17,7.3],[14.2,8.7],[8,7.3],[14.2,10.7],[22,10.2],[26,11.7],[22,10.2]],true,'factory');
+tech.scale.setScalar(2.45);
 const wellwitStation=station('wellwit','WellWit Robotics',-16,-3.5,C.yellow,'A full-scale cutaway automation warehouse inspired by WellWit products, with high-bay racks, pallet storage, roller conveyors, commissioning consoles, a separate AMR navigation and charging test yard, and mobile robots.',[['Field Robotics Engineer Intern · 2026','Supported AMR/AGV deployment, SLAM mapping, localization, fleet testing, troubleshooting and real-world system integration.'],['WellWit robot fleet','Low-profile and lifting AMRs, two-tier picking robots, laser SLAM stacker, mobile manipulator and roller-transfer AMR.'],['Deployment test yard','Product-inspired towing AMR, heavy-load platform and humanoid composite AMR demonstrations, generalized QR and LiDAR localization fixtures, and automatic charging booths.']],-16,-20);
 moveDistrict(chunk,-16,-20,-50.018,-8.753,-.191283,1,1.50);
 chunk=beginDistrict();
@@ -215,8 +261,8 @@ ai.add(aiFallback);aiFallback.position.set(0,0,0);
 for(let i=0;i<3;i++){desk(aiFallback,-12+i*4,-8);chair(aiFallback,-12+i*4,-6.7)}
 modelSlot('askmaeCenter',ai);
 const aiStaff=group(scene,16,0,-20);
-const analyst=npc(aiStaff,-12,5,[[-12,5],[-12,-1],[-10,-6],[-5,2],[-5,8],[4,8],[8,1],[10,-4],[7,8],[-5,8]],true);
-analyst.scale.setScalar(2.15/1.60);modelSlot('yichen',analyst);
+const analyst=npc(aiStaff,-12,5,[[-12,5],[-12,-1],[-10,-6],[-5,2],[-5,8],[4,8],[8,1],[10,-4],[7,8],[-5,8]],true,'business');
+analyst.scale.setScalar(2.35);
 solid(16,-20-12.8,42,.7);solid(16-20,-20-6.5,.6,12.5);solid(16+19.7,-20-7,.6,12.1);
 solid(16,-20+.5,4.9,4.9);solid(16-13.1,-20+13.65,12.2,.65);
 for(const [x,z] of [[-16.3,-9.1],[-9.5,-9.1],[-15,-3.2],[8.5,-9.5],[15.2,-9.5],[8.5,-4.1],[15.2,-4.1],[-16.2,8],[-10.7,8]])solid(16+x,-20+z,3.7,1.6);
@@ -227,7 +273,7 @@ chunk=beginDistrict();
 const arena=facility('arena',-16,-39,23,15,C.red,'PROJECT ARENA','Multi-agent pursuit–evasion · Algorithm tests');
 box(arena,-2,.27,0,12,.1,11,'#9fae9a');for(let i=0;i<=11;i++)box(arena,-8+i*1.09,.335,0,.035,.015,11,'#ebeee5');for(let i=0;i<=10;i++)box(arena,-2,.335,-5.5+i*1.1,12,.015,.035,'#ebeee5');
 for(let q of [[-5,-1],[1,2],[-1,-3]])box(arena,q[0],.64,q[1],.95,.63,.95,C.edge);
-const attackers=[agv(arena,-6,3,C.red),agv(arena,1,4,C.red)],defender=agv(arena,-1,-3,C.blue);animated.push(t=>{let u=t*.38;attackers[0].position.set(-5+Math.cos(u)*2,.24,1+Math.sin(u)*3);attackers[1].position.set(1+Math.cos(u+1)*2,.24,3+Math.sin(u+1)*2);defender.position.set(-1+Math.cos(u+2)*2,.24,-2+Math.sin(u+2)*2);attackers.forEach((r,i)=>r.rotation.y=-u+i);defender.rotation.y=u});desk(arena,7,2);chair(arena,7,3);modelSlot('yichen',npc(arena,7,3));
+const attackers=[agv(arena,-6,3,C.red),agv(arena,1,4,C.red)],defender=agv(arena,-1,-3,C.blue);animated.push(t=>{let u=t*.38;attackers[0].position.set(-5+Math.cos(u)*2,.24,1+Math.sin(u)*3);attackers[1].position.set(1+Math.cos(u+1)*2,.24,3+Math.sin(u+1)*2);defender.position.set(-1+Math.cos(u+2)*2,.24,-2+Math.sin(u+2)*2);attackers.forEach((r,i)=>r.rotation.y=-u+i);defender.rotation.y=u});desk(arena,7,2);chair(arena,7,3);npc(arena,7,4.9,null,true,'lab').scale.setScalar(2.8);
 station('pursuit','Pursuit–Evasion Test Arena',-16,-30,C.red,'A three-robot arena with two attackers and one defender. The animation is an illustrative reach–avoid scenario, not actual MCCFR output.',[['Multi-agent pursuit–evasion · Ongoing research','Bayesian belief updates, MCCFR, neural policy approximation and information-set tree search for a two-attacker, one-defender game with hidden opponent types.'],['Future interactive experiments','The arena provides a physical setting for algorithm comparisons and later live solver visualizations.']],-16,-38);
 moveDistrict(chunk,-16,-39,65,-77,-.14,2);
 chunk=beginDistrict();
@@ -239,7 +285,7 @@ station('skills','Skills Workshop',16,-30,C.sage,'A robot assembly station where
 moveDistrict(chunk,16,-39,-71,-77,.10,2);
 // Recreation & Adventure Park: cutaway athletic complex and continuous terrain.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
-const gym=group(rec,-45,0,23), metal='#899da8', rubber='#394650', pad='#203449', sport='#d9744e';
+const gym=group(rec,-57,0,23);gym.scale.setScalar(2.65);const metal='#899da8', rubber='#394650', pad='#203449', sport='#d9744e';
 plinth(gym,0,0,17,14,'#414e54');
 box(gym,0,.27,0,16.6,.05,13.6,'#667175');
 for(let i=-7;i<=7;i+=2)for(let j=-6;j<=6;j+=2)box(gym,i,.31,j,1.93,.045,1.93,'#52616a');
@@ -260,7 +306,7 @@ const sr=squatRack(gym,3.1,1.3),sb=barbell(sr,1.7,0);squatRack(gym,6.25,1.3);
 for(let z of [4.1,5.55]){box(gym,.8,.59,z,5.1,.14,.72,metal);for(let x=-1.3;x<3;x+=.8)dumbbell(gym,x,.83,z,.21,.54);for(let q of [-1,1])box(gym,.8+q*2.35,.31,z,.12,.55,.68,C.dark)}
 for(let x of [-6,-4])box(gym,x,.35,5.2,1.35,.055,2.4,'#39918e');
 // Articulated athletes: limb segments follow exercise-specific joint poses.
-function athlete(p,x,y,z,shirt=sport){let g=group(p,x,y,z),torso=box(g,0,1.04,0,.48,.55,.29,shirt),head=yichenHead(g,0,1.53,0),parts=[];for(let i=0;i<8;i++)parts.push(cyl(g,0,0,0,i%2?.067:.082,1,i<4?C.skin:'#243f58'));let feet=[box(g,0,0,0,.18,.13,.34,C.white),box(g,0,0,0,.18,.13,.34,C.white)];let hands=[ball(g,0,0,0,.09,.095,.09,C.skin),ball(g,0,0,0,.09,.095,.09,C.skin)];function seg(m,a,b){let va=new T.Vector3(...a),vb=new T.Vector3(...b),v=vb.clone().sub(va);m.position.copy(va.add(vb).multiplyScalar(.5));m.scale.y=v.length();m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}function pose(hip,shoulder,knees,ankles,elbows,wrists){const H=new T.Vector3(...hip),Q=new T.Vector3(...shoulder),d=Q.clone().sub(H).normalize();torso.position.copy(H.clone().lerp(Q,.54));torso.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);head.position.copy(Q.clone().addScaledVector(d,.24));head.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);for(let i=0;i<2;i++){let q=i?1:-1,h=[hip[0]+q*.13,hip[1],hip[2]],sh=[shoulder[0]+q*.25,shoulder[1],shoulder[2]];seg(parts[i*2],sh,elbows[i]);seg(parts[i*2+1],elbows[i],wrists[i]);seg(parts[4+i*2],h,knees[i]);seg(parts[5+i*2],knees[i],ankles[i]);feet[i].position.set(ankles[i][0],ankles[i][1]-.025,ankles[i][2]+.064);hands[i].position.set(...wrists[i])}}return {g,pose,head}}
+function athlete(p,x,y,z,shirt=sport){let g=group(p,x,y,z),torso=group(g,0,1.04,0),head=yichenHead(g,0,1.53,0),parts=[];avatarPart(torso,'torso',{shirt});for(let i=0;i<8;i++)parts.push(cyl(g,0,0,0,i%2?.067:.082,1,i<4?C.skin:'#243f58'));let feet=[box(g,0,0,0,.18,.13,.34,C.white),box(g,0,0,0,.18,.13,.34,C.white)];let hands=[ball(g,0,0,0,.09,.095,.09,C.skin),ball(g,0,0,0,.09,.095,.09,C.skin)];function seg(m,a,b){let va=new T.Vector3(...a),vb=new T.Vector3(...b),v=vb.clone().sub(va);m.position.copy(va.add(vb).multiplyScalar(.5));m.scale.y=v.length();m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}function pose(hip,shoulder,knees,ankles,elbows,wrists){const H=new T.Vector3(...hip),Q=new T.Vector3(...shoulder),d=Q.clone().sub(H).normalize();torso.position.copy(H.clone().lerp(Q,.54));torso.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);head.position.copy(Q.clone().addScaledVector(d,.24));head.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);for(let i=0;i<2;i++){let q=i?1:-1,h=[hip[0]+q*.13,hip[1],hip[2]],sh=[shoulder[0]+q*.25,shoulder[1],shoulder[2]];seg(parts[i*2],sh,elbows[i]);seg(parts[i*2+1],elbows[i],wrists[i]);seg(parts[4+i*2],h,knees[i]);seg(parts[5+i*2],knees[i],ankles[i]);feet[i].position.set(ankles[i][0],ankles[i][1]-.025,ankles[i][2]+.064);hands[i].position.set(...wrists[i])}}return {g,pose,head}}
 const gymYichen=athlete(gym,-5.8,.70,-3.37,'#307d82'),handheld=[group(gymYichen.g),group(gymYichen.g)];handheld.forEach(g=>dumbbell(g,0,0,0,.14,.38));
 // One athlete walks down the aisles and uses each piece of equipment in sequence.
 function walkingPose(person,t,k=.30){let w=Math.sin(t*6)*k,bob=.025*Math.abs(w);person.pose([0,.84+bob,0],[0,1.37+bob,.03],[[-.14,.44,w],[.14,.44,-w]],[[-.14,.10,w*1.45],[.14,.10,-w*1.45]],[[-.31,1.04,-w],[.31,1.04,w]],[[-.31,.84,-w*1.35],[.31,.84,w*1.35]])}
@@ -272,11 +318,11 @@ const workouts=[
  {at:[2.5,.75,-4.09],facing:0,move:[[2.5,-1.65],[-5.8,-1.65],[-5.8,-3.37]],run:t=>{let k=Math.sin(t*5),j=Math.cos(t*5);gymYichen.pose([0,.85,0],[0,1.27,.29],[[-.14,.54,.37+k*.16],[.14,.54,.37-k*.16]],[[-.14,.11+j*.14,.42+k*.17],[.14,.11-j*.14,.42-k*.17]],[[-.24,1.04,.52],[.24,1.04,.52]],[[-.36,1.08,.92],[.36,1.08,.92]])}}
 ];
 animated.push(t=>{let q=(t+5)%65,i=Math.floor(q/13),u=q%13,w=workouts[i];handheld.forEach(g=>g.visible=false);bb.position.set(0,1.8,-.85);sb.position.set(0,1.7,0);if(u<8){gymYichen.g.position.set(...w.at);gymYichen.g.rotation.y=w.facing;w.run(t)}else{let pts=[[w.at[0],w.at[2]],...w.move],dist=[0];for(let j=1;j<pts.length;j++)dist.push(dist[j-1]+Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]));let d=(u-8)/5*dist.at(-1),j=1;while(j<dist.length-1&&dist[j]<d)j++;let f=(d-dist[j-1])/(dist[j]-dist[j-1]||1),a=pts[j-1],b=pts[j];gymYichen.g.position.set(a[0]+(b[0]-a[0])*f,.32,a[1]+(b[1]-a[1])*f);gymYichen.g.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);walkingPose(gymYichen,t)}});
-solid(-45,-202,17,14);
+solid(-57,-202,45.05,37.1);
 const pool=group(rec,-17,0,19);
 plinth(pool,1,4,20,20,'#d6d3c9');box(pool,1,.22,4,17,.12,17,'#397fa0');box(pool,1,.3,4,16.2,.06,16.2,'#4ca5c4');for(let x of [-4.5,-.5,3.5,7.5])box(pool,x,.35,4,.08,.02,15.8,'#ecdf9b');for(let z of [-3.8,11.8])box(pool,1,.36,z,16,.03,.08,C.white);for(let x of [-7.1,8.8]){rod(pool,[x,.3,-2],[x,.95,-2],.055,C.roof);rod(pool,[x,.95,-2],[x,.95,-.8],.055,C.roof)}
 // One swimmer, alternating freestyle strokes and kicking, with a cap and goggles.
-let swimmer=group(pool,-.5,.36,0);let swimHead=yichenHead(swimmer,0,.065,0,'#d15848');swimHead.rotation.y=Math.PI;ball(swimmer,0,.04,.44,.27,.13,.48,'#2d657d');let arms=[],legs=[];for(let q of [-1,1]){let a=group(swimmer,q*.21,.09,.35);rod(a,[0,0,0],[q*.19,.06,-.44],.075,C.skin);rod(a,[q*.19,.06,-.44],[q*.06,.02,-.78],.058,C.skin);arms.push(a);let l=group(swimmer,q*.12,.02,.79);rod(l,[0,0,0],[q*.03,0,.48],.08,C.skin);box(l,q*.03,.0,.52,.16,.09,.25,C.skin);legs.push(l)}animated.push(t=>{let u=t*.34;swimmer.position.z=4+Math.sin(u)*7.1;swimmer.rotation.y=Math.cos(u)>0?Math.PI:0;arms.forEach((a,j)=>{a.rotation.x=Math.sin(t*4+j*Math.PI)*1.0;a.rotation.z=Math.cos(t*4+j*Math.PI)*.23});legs.forEach((l,j)=>l.rotation.x=Math.sin(t*8+j*Math.PI)*.24)});
+let swimmer=group(pool,-.5,.36,0);swimmer.scale.setScalar(2.45);let swimHead=yichenHead(swimmer,0,.065,0,'#d15848');swimHead.rotation.y=Math.PI;ball(swimmer,0,.04,.44,.27,.13,.48,'#2d657d');let arms=[],legs=[];for(let q of [-1,1]){let a=group(swimmer,q*.21,.09,.35);rod(a,[0,0,0],[q*.19,.06,-.44],.075,C.skin);rod(a,[q*.19,.06,-.44],[q*.06,.02,-.78],.058,C.skin);arms.push(a);let l=group(swimmer,q*.12,.02,.79);rod(l,[0,0,0],[q*.03,0,.48],.08,C.skin);box(l,q*.03,.0,.52,.16,.09,.25,C.skin);legs.push(l)}animated.push(t=>{let u=t*.34;swimmer.position.z=4+Math.sin(u)*7.1;swimmer.rotation.y=Math.cos(u)>0?Math.PI:0;arms.forEach((a,j)=>{a.rotation.x=Math.sin(t*4+j*Math.PI)*1.0;a.rotation.z=Math.cos(t*4+j*Math.PI)*.23});legs.forEach((l,j)=>l.rotation.x=Math.sin(t*8+j*Math.PI)*.24)});
 signText(pool,'LAP POOL',1,1.8,14.4,8,1.1);solid(-16,-202,18,19);
 // Physically separate alpine hiking mountain and groomed ski mountain.
 // A shared mesh builder produces continuous faceted terrain and true surface elevations.
@@ -290,7 +336,7 @@ const trailCurve=new T.CatmullRomCurve3(trailNodes.map(([x,z])=>new T.Vector3(x,
 // Continuous packed dirt switchback strip conforms to the mountain's surface.
 let trailVertices=[],trailIndices=[];for(let i=0;i<trail.length;i++){let [x,z]=trail[i],a=trail[Math.max(0,i-1)],b=trail[Math.min(trail.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz)||1;for(let q of [-1,1]){let px=x+q*dz/n*.67,pz=z-q*dx/n*.67;trailVertices.push(px,hikeHeight(px,pz)+.55,pz)}if(i){let j=(i-1)*2;trailIndices.push(j,j+1,j+2,j+1,j+3,j+2)}}let tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(trailVertices,3));tg.setIndex(trailIndices);tg.computeVertexNormals();let tm=new T.Mesh(tg,new T.MeshStandardMaterial({color:'#bfae8a',side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));tm.userData.terrainSurface=true;tm.receiveShadow=true;hiking.add(tm);
 for(let [x,z,h] of [[-20,4,3.2],[-19,-8,3.5],[-11,-17,3.5],[5,-18,2.8],[17,-9,3.2],[20,3,4],[17,14,3.3],[3,20,3.4],[-5,17,2.5],[-24,0,3],[-10,-10,2.5]])pineOn(hiking,hikeHeight,x,z,h);
-const hiker=athlete(hiking,-10,0,22,'#307d82');let pack=group(hiker.g,0,1.12,-.27);box(pack,0,0,0,.48,.59,.26,'#b9773d');box(pack,0,.24,-.07,.51,.18,.28,'#e5ab61');box(pack,0,-.16,-.16,.34,.21,.11,'#99552e');for(let q of [-1,1]){rod(hiker.g,[q*.18,1.31,-.20],[q*.18,.93,.17],.045,'#584e42');cyl(pack,q*.28,-.04,0,.074,.35,'#527e97');}
+const hiker=athlete(hiking,-10,0,22,'#307d82');hiker.g.scale.setScalar(2.8);let pack=group(hiker.g,0,1.12,-.27);box(pack,0,0,0,.48,.59,.26,'#b9773d');box(pack,0,.24,-.07,.51,.18,.28,'#e5ab61');box(pack,0,-.16,-.16,.34,.21,.11,'#99552e');for(let q of [-1,1]){rod(hiker.g,[q*.18,1.31,-.20],[q*.18,.93,.17],.045,'#584e42');cyl(pack,q*.28,-.04,0,.074,.35,'#527e97');}
 // Hiking poles and a summit marker make the high mountain distinct from skiing.
 let pole=rod(hiker.g,[.35,.1,.49],[.35,1.0,.19],.026,C.dark);
 animated.push(t=>{let u=(t*.035)%2,v=u<1?u:2-u,n=v*(trail.length-1),i=Math.min(trail.length-2,Math.floor(n)),f=n-i,[a,b]=trail[i],[c,d]=trail[i+1],x=a+(c-a)*f,z=b+(d-b)*f;hiker.g.position.set(x,hikeHeight(x,z)+.55,z);hiker.g.rotation.y=Math.atan2(c-a,d-b)+(u<1?0:Math.PI);walkingPose(hiker,t,.24);pole.rotation.x=Math.sin(t*6)*.06});
@@ -300,7 +346,7 @@ const skiHeight=(x,z)=>{let r=Math.max(0,1-(x/25)**2-(z/28)**2),natural=r*(12.8+
 mountainSurface(ski,{w:52,d:56,nx:36,nz:39},skiHeight,(x,z,h)=>Math.abs(x-piste(z))<5.4&&z<24?'#f4f8fa':h>7?'#dbe7ed':h>3?'#9aadb4':h>1.2?'#789478':'#abc3a8');
 for(let [x,z,h] of [[-19,-8,3.7],[-16,-18,3.1],[17,-19,3.5],[19,-4,3.6],[17,9,3],[19,18,3],[-17,16,3.2],[-14,22,2.8],[-9,-22,2.9]])pineOn(ski,skiHeight,x,z,h,true);
 // One skier, with skis, poles, helmet and goggles, carving down the groomed slope.
-const skier=athlete(ski,0,0,-16,'#307d82');ball(skier.head,0,.17,-.015,.235,.15,.223,'#273b4c');box(skier.head,0,.045,.202,.34,.105,.07,'#4d99bb');for(let q of [-1,1]){box(skier.g,q*.16,.055,0,.14,.065,1.63,'#c8533e');rod(skier.g,[q*.32,.08,-.43],[q*.36,.86,.22],.024,C.dark)}
+const skier=athlete(ski,0,0,-16,'#307d82');skier.g.scale.setScalar(2.8);ball(skier.head,0,.17,-.015,.235,.15,.223,'#273b4c');box(skier.head,0,.045,.202,.34,.105,.07,'#4d99bb');for(let q of [-1,1]){box(skier.g,q*.16,.055,0,.14,.065,1.63,'#c8533e');rod(skier.g,[q*.32,.08,-.43],[q*.36,.86,.22],.024,C.dark)}
 animated.push(t=>{let u=(t*.062)%1,z=-20+u*43,x=piste(z)+Math.sin(u*16)*3.0;skier.g.position.set(x,skiHeight(x,z)+.09,z);skier.g.rotation.y=Math.sin(u*16)*.44;skier.g.rotation.z=-Math.sin(u*16)*.14;skier.pose([0,.65,-.10],[0,1.15,.07],[[-.14,.36,.16],[.14,.36,.16]],[[-.14,.1,0],[.14,.1,0]],[[-.32,.92,.08],[.32,.92,.08]],[[-.32,.80,.16],[.32,.80,.16]])});
 for(let z=-16;z<=19;z+=5){let x=piste(z)+(Math.round(z/5)%2?3.8:-3.8),y=skiHeight(x,z);rod(ski,[x,y,z],[x,y+1.4,z],.038,C.dark);box(ski,x+.26,y+1.15,z,.48,.35,.035,Math.round(z/5)%2?C.red:C.blue)}
 let liftLine=[];for(let z=-19;z<=22;z+=8.2){let x=10.8,y=skiHeight(x,z);rod(ski,[x,y,z],[x,y+3.7,z],.14,metal);box(ski,x,y+3.7,z,1.7,.16,.26,C.dark);liftLine.push([x-.6,y+3.64,z])}for(let i=1;i<liftLine.length;i++)rod(ski,liftLine[i-1],liftLine[i],.047,C.dark);
