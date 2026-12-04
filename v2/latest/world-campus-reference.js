@@ -302,9 +302,9 @@ const skillItems=[['Control',-7,-3,C.blue],['Decision',-2,-4,C.violet],['Optimiz
 for(const [txt,x,z,c] of skillItems){box(workshop,x,.55,z,3,1,2,c);signText(workshop,txt,x,1.24,z+1.03,2.8,.7);solid(16+x,-39+z,3,2);cyl(workshop,x,1.26,z,.48,.45,C.dark);ball(workshop,x,1.65,z,.47,.26,.47,C.white)}
 station('skills','Skills Workshop',16,-30,C.sage,'A robot assembly station where each physical module represents a technical competency.',[['Decision Core','Game theory, Bayesian inference, decision-making under uncertainty, and multi-agent systems.'],['Control Unit & Optimization Engine','Control theory, optimal control, distributed optimization and resource allocation.'],['Localization & Software','SLAM, localization, Python, C++, MATLAB, ROS 2, simulation and AMR deployment.']],16,-38);
 moveDistrict(chunk,16,-39,-71,-77,.10,2);
-// Recreation & Adventure Park: cutaway athletic complex and continuous terrain.
+// Hobbies: four balanced, separately modeled miniature venues.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
-const gym=group(rec,-57,0,23);gym.scale.setScalar(2.4);const metal='#899da8', rubber='#394650', pad='#203449', sport='#d9744e';
+const gym=group(rec,-34,0,23);gym.scale.setScalar(2.4);const metal='#899da8', rubber='#394650', pad='#203449', sport='#d9744e';
 plinth(gym,0,0,17,14,'#376689');
 box(gym,0,.27,0,16.6,.05,13.6,'#667175');
 for(let i=-7;i<=7;i+=2)for(let j=-6;j<=6;j+=2)box(gym,i,.31,j,1.93,.045,1.93,(i<-2||j>2)?'#416f93':'#525c60');
@@ -319,7 +319,7 @@ for(let i=0;i<12;i++){let z=4.8-i*.77,y=.34+i*.25;box(gym,-7.35,y,z,1.45,.23,.59
 for(let q of [-1,1])rod(gym,[-7.35+q*.71,1.13,4.8],[-7.35+q*.71,3.91,-3.67],.045,'#37454e');
 for(let x of [-5.2,0,5.2])cyl(gym,x,1.75,-3.71,.13,2.95,'#dfdfd6');
 box(gym,0,.38,6.82,17,.13,.32,'#28634d');
-signText(gym,'GEORGE MASON UNIVERSITY | FITNESS CENTER',0,7.46,-6.46,14.8,1.18);
+signText(gym,'FITNESS CENTER',0,7.46,-6.46,14.8,1.18);
 function dumbbell(p,x,y,z,r=.22,span=.54){rod(p,[x-span/2,y,z],[x+span/2,y,z],.045,metal);for(let q of [-1,1]){let w=cyl(p,x+q*(span/2-.07),y,z,r,.17,rubber);w.rotation.z=Math.PI/2;let cap=cyl(p,x+q*span/2,y,z,r*.55,.055,metal);cap.rotation.z=Math.PI/2}}
 function treadmill(p,x,z){let g=group(p,x,.33,z);box(g,0,.13,0,1.55,.24,3.4,rubber);box(g,0,.30,.12,1.2,.08,2.8,C.black);for(let q of [-1,1]){box(g,q*.7,.35,0,.13,.11,3.35,metal);rod(g,[q*.62,.18,-1.42],[q*.62,1.60,-1.29],.08,metal);rod(g,[q*.62,1.35,-1.29],[q*.62,1.32,-.26],.075,C.dark)}box(g,0,1.65,-1.43,1.42,.22,.38,rubber);let d=box(g,0,1.77,-1.38,.86,.07,.23,'#5dc9ca');d.rotation.x=.15;return g}
 function benchPress(p,x,z){let g=group(p,x,.34,z);for(let q of [-1,1]){box(g,q*.82,.10,-.85,.28,.18,2.2,metal);box(g,q*.82,1.27,-.85,.11,2.5,.11,metal);box(g,q*.82,1.8,-.75,.23,.10,.35,C.yellow)}box(g,0,.56,.33,.62,.18,2.28,pad);for(let k of [-.45,1.15])box(g,0,.27,k,.12,.52,.10,metal);return g}
@@ -404,9 +404,9 @@ const workouts=[
  {at:[2.5,.75,-4.09],facing:0,move:[[2.5,-1.65],[-5.8,-1.65],[-5.8,-3.37]],run:t=>{let k=Math.sin(t*5),j=Math.cos(t*5);gymYichen.pose([0,.85,0],[0,1.27,.29],[[-.14,.54,.37+k*.16],[.14,.54,.37-k*.16]],[[-.14,.11+j*.14,.42+k*.17],[.14,.11-j*.14,.42-k*.17]],[[-.24,1.04,.52],[.24,1.04,.52]],[[-.36,1.08,.92],[.36,1.08,.92]])}}
 ];
 animated.push(t=>{let q=(t+5)%65,i=Math.floor(q/13),u=q%13,w=workouts[i];handheld.forEach(g=>g.visible=false);bb.position.set(0,1.8,-.85);sb.position.set(0,1.7,0);if(u<8){gymYichen.g.position.set(...w.at);gymYichen.g.rotation.y=w.facing;w.run(t)}else{let pts=[[w.at[0],w.at[2]],...w.move],dist=[0];for(let j=1;j<pts.length;j++)dist.push(dist[j-1]+Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]));let d=(u-8)/5*dist.at(-1),j=1;while(j<dist.length-1&&dist[j]<d)j++;let f=(d-dist[j-1])/(dist[j]-dist[j-1]||1),a=pts[j-1],b=pts[j];gymYichen.g.position.set(a[0]+(b[0]-a[0])*f,.32,a[1]+(b[1]-a[1])*f);gymYichen.g.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);walkingPose(gymYichen,t)}});
-solid(-57,-202,40.8,33.6);
+solid(-34,-202,40.8,33.6);
 // GMU Aquatic & Fitness Center: open-sided natatorium, eight lanes and starting blocks.
-const pool=group(rec,-9,0,25);
+const pool=group(rec,24,0,23);pool.scale.setScalar(1.12);
 plinth(pool,0,0,30,31,'#d7d3cb');
 box(pool,0,.22,0,25.5,.14,27,'#277b99');
 box(pool,0,.31,0,24.9,.055,26.5,'#54b1ca');
@@ -425,7 +425,7 @@ for(let x of [-11,11]){box(pool,x,.64,-14.55,5.3,.23,.83,'#a88764');box(pool,x,.
 for(let x of [-13.75,13.75]){rod(pool,[x,.3,-11.6],[x,1.9,-11.6],.09,'#71868b');for(let i=0;i<4;i++)box(pool,x,.6+i*.31,-11.45,.81,.07,.21,'#cbd2d0')}
 for(let x of [-12,0,12]){rod(pool,[x,6.35,-15.2],[x,8.0,-10.5],.12,'#485661');rod(pool,[x,8.0,-10.5],[x,6.35,-5.8],.12,'#485661');rod(pool,[x,6.35,-15.2],[x,6.35,-5.8],.08,'#485661');rod(pool,[x,6.35,-10.5],[x,8.0,-10.5],.07,'#485661')}
 rod(pool,[-14.4,8,-10.5],[14.4,8,-10.5],.09,'#485661');
-signText(pool,'GEORGE MASON SWIMMING',0,6.5,-14.95,22,1.45);
+signText(pool,'SWIMMING',0,6.5,-14.95,22,1.45);
 // Green/white pennants across the far end, with a clear view into the pool.
 for(let z of [-10.3,10.3]){let h=1.65;for(let q of [-1,1])rod(pool,[q*13.4,.3,z],[q*13.4,h,z],.046,'#71868b');rod(pool,[-13.4,h,z],[13.4,h,z],.018,'#60746d');for(let i=0;i<20;i++){let x=-12.8+i*1.32;let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([x-.47,h,z,x+.47,h,z,x,h-.55,z],3));geo.computeVertexNormals();let m=new T.Mesh(geo,new T.MeshStandardMaterial({color:i%2?'#f1f0e5':'#207c69',side:T.DoubleSide}));pool.add(m)}}
 // Freestyle laps with a pause at each wall, followed by a turn and the next lap.
@@ -434,12 +434,12 @@ let swimHead=yichenHead(swimmer,0,.065,0,'#d15848');swimHead.rotation.y=Math.PI;
 let arms=[],legs=[];for(let q of [-1,1]){let a=group(swimmer,q*.21,.09,.35);rod(a,[0,0,0],[q*.19,.06,-.44],.075,C.skin);rod(a,[q*.19,.06,-.44],[q*.06,.02,-.78],.058,C.skin);arms.push(a);let l=group(swimmer,q*.12,.02,.79);rod(l,[0,0,0],[q*.03,0,.48],.08,C.skin);box(l,q*.03,.0,.52,.16,.09,.25,C.skin);legs.push(l)}
 const splashes=[];for(let j=0;j<3;j++){let r=ring(pool,0,.43,0,.55+j*.38,'#b2e4e9',.025);splashes.push(r)}
 animated.push(t=>{let u=t%24,leg=Math.floor(u/12),p=u%12,swim=p<9.2,v=Math.min(1,p/9.2),direction=leg?-1:1;swimmer.position.z=direction*(-9.7+19.4*v);swimmer.rotation.y=direction>0?Math.PI:0;swimmer.position.y=swim?.43:.53+Math.sin(t*2)*.035;arms.forEach((a,j)=>{a.rotation.x=swim?Math.sin(t*4+j*Math.PI)*1.05:-.16;a.rotation.z=swim?Math.cos(t*4+j*Math.PI)*.23:.16});legs.forEach((l,j)=>l.rotation.x=swim?Math.sin(t*8+j*Math.PI)*.24:0);splashes.forEach((r,i)=>{r.visible=swim;r.position.set(swimmer.position.x,.43,swimmer.position.z-direction*(1+i*.65));r.scale.setScalar(.65+((t*.7+i*.28)%1)*.5)})});
-solid(-9,-200,30,31);
+solid(24,-202,33.6,34.72);
 // Physically separate alpine hiking mountain and groomed ski mountain.
 // A shared mesh builder produces continuous faceted terrain and true surface elevations.
 function mountainSurface(parent,spec,height,colorFor){const patches={};let nx=spec.nx||32,nz=spec.nz||34,dx=spec.w/nx,dz=spec.d/nz;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){let x=-spec.w/2+i*dx,z=-spec.d/2+j*dz;for(let tri of [[[x,z],[x,z+dz],[x+dx,z]],[[x+dx,z],[x,z+dz],[x+dx,z+dz]]]){let cx=tri.reduce((a,b)=>a+b[0],0)/3,cz=tri.reduce((a,b)=>a+b[1],0)/3,h=height(cx,cz);if(h<.08)continue;let color=colorFor(cx,cz,h);(patches[color]??=[]).push(...tri.flatMap(([a,b])=>[a,height(a,b)+.025,b]))}}for(let [color,verts] of Object.entries(patches)){let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.computeVertexNormals();let m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.93,side:T.DoubleSide}));m.castShadow=true;m.receiveShadow=true;m.userData.terrainSurface=true;parent.add(m)}}
 function pineOn(parent,height,x,z,h,snow=false){let g=group(parent,x,height(x,z),z);cyl(g,0,h*.31,0,.11,h*.62,'#755742');for(let i=0;i<3;i++)mesh(g,'cone',snow&&i===2?'#c4d9d9':i===0?'#335948':'#476e50',0,h*(.42+i*.21),0,h*(.31-i*.055),h*.48,h*(.31-i*.055));}
-const hiking=group(rec,-43,0,-26),ski=group(rec,35,0,-14);
+const hiking=group(rec,-34,0,-26),ski=group(rec,24,0,-26);hiking.scale.setScalar(.70);ski.scale.setScalar(.70);
 // Shenandoah / Skyline Drive: overlapping Blue Ridge ridgelines, woodland and exposed granite.
 const hill=(x,z,cx,cz,rx,rz,h)=>h*Math.pow(Math.max(0,1-((x-cx)/rx)**2-((z-cz)/rz)**2),1.35);
 const hikeHeight=(x,z)=>Math.max(hill(x,z,-9,-8,24,15,22),hill(x,z,9,-12,23,14,18),hill(x,z,3,5,25,19,18.6),hill(x,z,-16,9,16,15,12))*(.97+.035*Math.sin(x*.63+z*.37)+.035*Math.cos(z*.51-x*.19));
@@ -455,7 +455,7 @@ for(let i=0;i<170;i++){let x=-31+rng()*62,z=-25+rng()*50,h=hikeHeight(x,z);if(h<
 function rock(p,x,z,h,rx,ry,rz,c){let m=mesh(p,new T.DodecahedronGeometry(1,0),c,x,h,z,rx,ry,rz);m.rotation.set(.22+rng()*.45,rng()*Math.PI,.17-rng()*.33);return m}
 let lookoutX=-7,lookoutZ=-1,lookoutY=hikeHeight(lookoutX,lookoutZ);
 for(let [x,z,rx,ry,rz] of [[-9,0,2.6,1.2,2.1],[-6.8,-1,3,1.0,2.4],[-4.6,-1.3,2.2,.7,1.9],[-8.6,2.4,1.6,.65,1.6],[-5.9,2,1.8,.7,1.45]])rock(hiking,x,z,hikeHeight(x,z)+.44,rx,ry,rz,'#a6a19a');
-const hiker=athlete(hiking,lookoutX,lookoutY+1.27,lookoutZ,'#a7aaa9','hiking');hiker.g.scale.setScalar(3.05);hiker.g.rotation.y=.18;
+const hiker=athlete(hiking,lookoutX,lookoutY+1.27,lookoutZ,'#a7aaa9','hiking');hiker.g.scale.setScalar(3.6);hiker.g.rotation.y=.18;
 hiker.pose([0,.13,-.11],[0,.72,-.05],[[-.16,.03,.36],[.16,-.04,.47]],[[-.23,-.38,.66],[.23,-.47,.72]],[[-.56,.92,.01],[.56,.94,.03]],[[-.78,1.08,.12],[.74,1.17,.09]]);
 signText(hiking,'SHENANDOAH | SKYLINE DRIVE',-9,2.3,25,21,2.2);
 // Whitetail: three distinct groomed routes from a shared ridge, chairlift and lodge.
@@ -468,7 +468,7 @@ for(let i=0;i<100;i++){let x=-29+rng()*58,z=-24+rng()*46,h=skiHeight(x,z);if(h<.
 const difficulty=['#448b62','#366eae','#303a46'],runNames=['SIDEWINDER','LIMELIGHT','EXHIBITION'];
 for(let i=0;i<3;i++){let x=runX(i,-20),z=-20,y=skiHeight(x,z);rod(ski,[x-2,y,z],[x-2,y+1.8,z],.045,C.dark);box(ski,x-1.1,y+1.47,z,1.7,.65,.075,difficulty[i]);for(let zz=-13;zz<=17;zz+=7){let xx=runX(i,zz)+3.4,y=skiHeight(xx,zz);rod(ski,[xx,y,zz],[xx,y+1.15,zz],.035,C.dark);box(ski,xx+.21,y+1.02,zz,.4,.30,.06,difficulty[i])}
 signText(ski,runNames[i],runX(i,23),1.14,24.8,10.0,1.3)}
-const skier=athlete(ski,0,0,-16,'#202125','ski');skier.g.scale.setScalar(2.9);
+const skier=athlete(ski,0,0,-16,'#202125','ski');skier.g.scale.setScalar(3.55);
 for(let q of [-1,1]){
  box(skier.g,q*.16,.055,0,.145,.065,1.63,'#433052');ball(skier.g,q*.16,.065,.77,.075,.037,.14,'#433052');
  for(let j=0;j<5;j++){let m=box(skier.g,q*.16,.091,-.64+j*.12,.11,.014,.042,['#bea664','#9677a6','#cb7aa7','#6d9b9f','#ebd5b8'][j]);m.rotation.y=q*.45}
@@ -486,20 +486,20 @@ animated.push(t=>{let cycle=t%84,i=Math.floor(cycle/28),u=cycle%28,down=u<14,ret
 let liftLine=[];for(let z=-20;z<=24;z+=8.6){let y=skiHeight(liftX,z);rod(ski,[liftX,y,z],[liftX,y+3.9,z],.13,metal);box(ski,liftX,y+3.9,z,1.8,.17,.27,C.dark);liftLine.push([liftX,y+3.85,z])}for(let i=1;i<liftLine.length;i++)rod(ski,liftLine[i-1],liftLine[i],.045,C.dark);
 for(let i=0;i<4;i++){let ch=group(ski);rod(ch,[0,0,0],[0,-1.15,0],.05,metal);box(ch,0,-1.27,0,1.2,.14,.53,C.blue);box(ch,0,-1.02,-.25,1.2,.49,.10,C.blue);animated.push(t=>{let u=(t*.025+i/4)%1,z=22-u*41;ch.position.set(liftX,skiHeight(liftX,z)+3.65,z)})}
 const lodge=group(ski,21,.0,24);box(lodge,0,1.25,0,10,2.5,5.1,'#987f63');for(let x of [-3.8,-1.9,0,1.9,3.8])box(lodge,x,1.36,2.58,1.3,1.35,.06,'#65858f');for(let q of [-1,1]){let r=box(lodge,0,2.91,q*1.39,10.6,.32,3.1,'#59656a');r.rotation.x=q*.34}signText(lodge,'WHITETAIL RESORT',0,3.4,2.8,9.5,1.3);
-solid(-43,-251,68,54);solid(35,-239,62,59);
+solid(-34,-251,47.6,37.8);solid(24,-251,43.4,41.3);
 for(let [x,z] of [[-66,-225],[-68,-195],[-3,-253],[57,-244],[65,-210],[4,-196]])tree(x,z,1.7);
 const hobbyStation=station('hobbies','Hobbies',-1,-181,C.blue,'Beyond robotics, these are four of my favorite ways to stay active and explore. The miniature venues are inspired by the places I regularly visit.',[
  ['Hiking · Shenandoah National Park / Skyline Drive','Rocky Blue Ridge overlooks, wooded ridgelines and a scenic summit trail. My avatar rests on a rock, wearing my gray sleeveless hiking top and black cap.'],
  ['Skiing · Whitetail Resort','A multi-run snow mountain inspired by Whitetail, with Sidewinder, Limelight and Exhibition runs, chairlift and base lodge. My skier cycles through the routes.'],
- ['Fitness · George Mason University','A two-level gym inspired by the GMU fitness center, with treadmills, bikes, bench press, squat racks, dumbbells and cable equipment.'],
- ['Swimming · George Mason University','A cutaway indoor natatorium with lane ropes, starting blocks and freestyle swim–rest–swim laps.']
-],13,-177);hobbyStation.stage=2;
+ ['Fitness','A two-level gym with treadmills, bikes, bench press, squat racks, dumbbells and cable equipment.'],
+ ['Swimming','A cutaway indoor natatorium with lane ropes, starting blocks and freestyle swim–rest–swim laps.']
+] ,0,-177);hobbyStation.stage=2;
 // Independent world labels remain legible at campus scale and identify the real venues.
 const hobbySigns=[
- ['Hiking · Skyline Drive',-43,24,-252],
- ['Skiing · Whitetail Resort',35,20,-253],
- ['Fitness · GMU',-57,4,-184],
- ['Swimming · GMU',-9,3,-184]
+ ['Hiking · Skyline Drive',-34,17,-252],
+ ['Skiing · Whitetail Resort',24,14,-265],
+ ['Fitness',-34,4,-186],
+ ['Swimming',24,3.4,-184]
 ].map(([name,x,y,z])=>{const el=document.createElement('button');el.className='sign hobby-sign';el.textContent=name;el.onclick=()=>open(hobbyStation);$('signs').append(el);return {el,x,y,z}});
 // Translate the entire recreation park (including obstacles and station) as one rigid site.
 const [parkX,parkZ]=sitePoint(0,-225/1.42);const recShift=group(scene,parkX,0,parkZ+225);
