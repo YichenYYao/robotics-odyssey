@@ -7102,6 +7102,10 @@ function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
 function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'||s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-43;pan.x=-5;setZoom(72)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function narrowViewportScale(aspect){return aspect<.85?Math.min(1.85,.85/aspect):1}
+function overviewHalfHeight(aspect,compact){
+ return Math.max(skillsOverview.w/(2*aspect*(compact?.91:.60)*.97),skillsOverview.d/(2*.76));
+}
 function frameSkills(s){
  framedSkill=s;
  overheadView();
@@ -7113,9 +7117,8 @@ function frameSkills(s){
  const panel=$('dialog').classList.contains('skills-detail')&&$('dialog').classList.contains('open');
  const width=panel&&!compact?1-Math.min(420,innerWidth-36)/innerWidth:single||compact?.91:.80;
  const height=panel&&compact?.48:.76;
- const mapWidth=!single&&!panel&&!compact?.60:width;
- const fitted=Math.max(v.w/(2*aspect*mapWidth*.97),v.d/(2*height));
- const correction=aspect<.85?Math.min(1.85,.85/aspect):1;
+ const fitted=single||panel?Math.max(v.w/(2*aspect*width*.97),v.d/(2*height)):overviewHalfHeight(aspect,compact);
+ const correction=narrowViewportScale(aspect);
  const slide=panel&&!compact?fitted*aspect*(1-width):0;
  const lift=panel&&compact?fitted*.47/Math.sin(Math.atan2(cameraHeight,cameraDistance)):0;
  pan.set(v.x-focus.x+Math.cos(angle)*slide+Math.sin(angle)*lift,0,v.z-focus.z-Math.sin(angle)*slide+Math.cos(angle)*lift);
@@ -7134,7 +7137,17 @@ $('start').onclick=()=>{
  playing=true;
  document.body.classList.add('playing');
  close();
- fastTravel(workshopStation);
+ framedSkill=null;
+ overheadView();
+ angle=defaultAngle;
+ pan.set(0,0,0);
+ clearRoute();
+ player.set(spawnPoint[0],.24,spawnPoint[1]);
+ rover.rotation.y=0;
+ focus.set(player.x,0,player.z-10);
+ const aspect=innerWidth/innerHeight;
+ const compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
+ setZoom(overviewHalfHeight(aspect,compact)/narrowViewportScale(aspect));
  setTimeout(scheduleAssets,250);
 };
 $('home').onclick=()=>{playing=false;document.body.classList.remove('playing','map-open');close();keys.clear();resetStick();clearRoute();$('travelList').classList.remove('open')};$('interact').onclick=()=>open(nearest);
@@ -7151,7 +7164,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addE
 $('rotateL').onclick=()=>angle-=Math.PI/4;$('rotateR').onclick=()=>angle+=Math.PI/4;
 function setZoom(z){zoom=Math.max(10,Math.min(330,z));resize()}
 $('zoomIn').onclick=()=>setZoom(zoom-4);$('zoomOut').onclick=()=>setZoom(zoom+7);$('resetCam').onclick=()=>{if(framedSkill){frameSkills(framedSkill);return}overheadView();angle=defaultAngle;pan.set(0,0,0);setZoom(35)};
-function resize(){let w=innerWidth,h=innerHeight,aspect=w/h;let actual=zoom*(aspect<.85?Math.min(1.85,.85/aspect):1);viewHalfHeight=actual;if(camera.isPerspectiveCamera){camera.aspect=aspect;camera.fov=T.MathUtils.radToDeg(2*Math.atan(actual/Math.hypot(cameraDistance,cameraHeight-cameraTargetY)))}else{camera.left=-actual*aspect;camera.right=actual*aspect;camera.top=actual;camera.bottom=-actual}camera.updateProjectionMatrix();renderer.setSize(w,h);updateCamera()}function resizeViewport(){if(framedSkill)frameSkills(framedSkill);else resize()}window.addEventListener('resize',resizeViewport);window.visualViewport?.addEventListener('resize',resizeViewport);
+function resize(){let w=innerWidth,h=innerHeight,aspect=w/h;let actual=zoom*narrowViewportScale(aspect);viewHalfHeight=actual;if(camera.isPerspectiveCamera){camera.aspect=aspect;camera.fov=T.MathUtils.radToDeg(2*Math.atan(actual/Math.hypot(cameraDistance,cameraHeight-cameraTargetY)))}else{camera.left=-actual*aspect;camera.right=actual*aspect;camera.top=actual;camera.bottom=-actual}camera.updateProjectionMatrix();renderer.setSize(w,h);updateCamera()}function resizeViewport(){if(framedSkill)frameSkills(framedSkill);else resize()}window.addEventListener('resize',resizeViewport);window.visualViewport?.addEventListener('resize',resizeViewport);
 function updateCamera(){let x=focus.x+pan.x,z=focus.z+pan.z;camera.position.set(x+Math.sin(angle)*cameraDistance,cameraHeight,z+Math.cos(angle)*cameraDistance);camera.lookAt(x,cameraTargetY,z);camera.updateMatrixWorld()}
 let ray=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3();
 const canvas=renderer.domElement,pointers=new Map();let gesture=null,pinch=null;
