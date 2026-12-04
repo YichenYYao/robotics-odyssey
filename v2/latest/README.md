@@ -73,3 +73,6 @@ Lower 34° overview camera, aligned principal academic front elevations, varied 
 
 ## Photo-guided architecture refinement
 Reference photographs supplied by Yichen informed the folded concrete Maritime Exhibition Hall with lawn terraces, the irregular polygon of the Nguyen Engineering Building traced from the floor plan, and the Johnson Center faceted entry tower and George Mason sculpture. The DMU new library is rotated further for a three-quarter view. Both university monuments now occupy the user-marked interior forecourts; Mason’s is diagonal.
+
+## GMU Engineering-centered campus
+Nguyen Engineering is now the primary building at the center of the Fairfax campus composition, enlarged and facing the default camera. Mason Square is a smaller western landmark and Johnson Center remains on the eastern side. The school monument faces the observer beside the GMU fast-travel terminal, with a clear pedestrian approach.

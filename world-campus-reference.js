@@ -156,10 +156,8 @@ gmuSolid(32.8,-9.6,21.2,14.5);
 gmuSolid(32.8,-9.6,14.5,21.2);
 
 for(const [x,y] of [[2,-11],[12,-10],[21,-12],[6,-19],[18,-20]])gmuSolid(x,-y,4.15,4.15);
-campusPaving(gmu,-3.8,18.0,11.5,8.0);
-const gmuStation=station('gmu','George Mason University',15-3.8,12+18.8,C.sage,'Doctoral study and teaching. Explore the Mason Square silver-clad tower, its green glass facade, connected academic buildings, landscaped courtyard, and angled brick-and-stone university entrance monument, recreated from reference photographs.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],15-3.8,12+18.8);
-gmuStation.anchorHeight=3.2;
-moveDistrict(chunk,15,12,36,57,.364,0,1.56);
+// Mason Square is now a smaller side landmark; the engineering building takes center stage.
+moveDistrict(chunk,15,12,13,49,.023,0,.75);
 // Campus monuments are positioned inside their respective front courts, matching the annotated reference.
 const gateD=[-42.7655048,109.08531623],dmuGateSite=group(scene,...[gateD[0],0,gateD[1]]);
 dmuGateSite.rotation.y=.24;
@@ -168,11 +166,15 @@ box(dmuGateSite,0,1.2,0,19.5,2.4,1.4,'#c1c0b4');
 signText(dmuGateSite,'DALIAN MARITIME UNIVERSITY',0,1.3,.72,17,.9);
 modelSlot('dmuGate',dmuGateSite);
 solid(...gateD,29,2.5);blockers.at(-1).angle=.24;
-const gateG=[131.61831547,189.11065981],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
-gmuGateSite.rotation.y=-.37;
+const gateG=[119.11662445,176.22919723],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
+// The authored sign has an intrinsic -0.314 rad yaw; compensate to face the default camera.
+gmuGateSite.rotation.y=.554;
 campusPaving(gmuGateSite,0,0,22,6.2);
 box(gmuGateSite,0,1.52,0,11.6,3.04,1.25,'#a76548');signText(gmuGateSite,'GEORGE MASON UNIVERSITY',0,1.6,.66,10.5,1);
-solid(...gateG,22,7);blockers.at(-1).angle=-.68;
+solid(...gateG,22,6.2);blockers.at(-1).angle=.24;
+// The transfer terminal is beside the entrance monument instead of obstructing its lettering.
+const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
+gmuStation.stage=0;gmuStation.anchorHeight=2.2;
 // Research district: open-front, cutaway labs, each genuinely modeled in 3D.
 chunk=beginDistrict();
 const lab=facility('lab',-16,-2,23,16,C.teal,'RESEARCH LAB','Autonomy · Intelligence · Robotics');
@@ -363,8 +365,8 @@ paintRoads();
 const eduLandmarks=[
  {name:'DMU_NewLibrary',at:[-10,62],size:[37,31],block:[33,25,0,0],yaw:-.24,scale:1.05},
  {name:'DMU_ExhibitionHall',at:[-60,46],size:[23,18],block:[21,15,0,0],yaw:.9,scale:1.35},
- {name:'GMU_NguyenEngineering',at:[13,50],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:0,scale:1.15},
- {name:'GMU_JohnsonCenter',at:[62,71],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.6},
+ {name:'GMU_NguyenEngineering',at:[37,57],size:[30,24],block:[28.5,21,0,0],blocks:[[15.2,7.1,-5.8,-5.3,0],[9.2,11.9,4.8,-3.0,-.52],[6.5,9.5,7.6,5.7,.49]],yaw:.24,scale:2.10},
+ {name:'GMU_JohnsonCenter',at:[63,71],size:[17,14],block:[16.2,10.0,0,-1.0],yaw:.7,scale:1.5},
 ];
 for(const lm of eduLandmarks){
  const [x,z]=sitePoint(...lm.at);lm.root=group(scene,x,0,z);lm.root.rotation.y=lm.yaw;lm.root.scale.setScalar(lm.scale);
@@ -473,7 +475,7 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='recreation'){pan.z=-40;setZoom(65)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.id==='gmu'){campusView(.24,45,122,10);pan.x=7;pan.z=-20;setZoom(48)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='recreation'){pan.z=-40;setZoom(65)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.id==='gmu'){campusView(.24,47,133,10);pan.x=4;pan.z=-34;setZoom(49)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
 function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');$('dialog').classList.add('open');$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
 function close(){$('dialog').classList.remove('open')}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
