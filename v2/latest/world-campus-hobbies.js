@@ -6,7 +6,7 @@ import {characterParts} from './yichen-character-data.js?v=personal-campus-2';
 import {SoftwareRenderer} from './software-campus-perspective.js';
 const $=id=>document.getElementById(id), scene=new T.Scene();
 scene.background=new T.Color('#b8d8e9');scene.fog=new T.Fog('#b8d8e9',520,900);
-let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08}catch(e){renderer=new SoftwareRenderer();console.info('WebGL unavailable; using CPU 3D renderer.')}renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.25:1.6));$('game').append(renderer.domElement);
+let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08}catch(e){renderer=new SoftwareRenderer();console.info('WebGL unavailable; using CPU 3D renderer.')}renderer.setPixelRatio(Math.min(devicePixelRatio,renderer instanceof SoftwareRenderer?1:2,matchMedia('(pointer:coarse)').matches?1.25:1.6));$('game').append(renderer.domElement);
 const mapCamera=new T.OrthographicCamera(-25,25,20,-20,.1,950), campusCamera=new T.PerspectiveCamera(42,1,1,950), focus=new T.Vector3(4,0,103);let camera=mapCamera;const defaultAngle=.24;let angle=defaultAngle,cameraHeight=112,cameraDistance=165,cameraTargetY=0,viewHalfHeight=35,zoom=35,playing=false,stage=3;const pan=new T.Vector3();const S=1.90;
 scene.add(new T.HemisphereLight('#d8eeff','#73815b',1.9));const sun=new T.DirectionalLight('#fff5df',2.6);sun.position.set(-110,215,-15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-430;sun.shadow.camera.right=430;sun.shadow.camera.top=430;sun.shadow.camera.bottom=-430;sun.shadow.bias=-.0005;scene.add(sun);
 const C={grass:'#79a65b',grass2:'#477b3c',path:'#777f81',floor:'#c8c9c2',edge:'#93958b',wall:'#e4e3dc',white:'#fcfcf5',sage:'#4d8b63',teal:'#247f85',violet:'#6775aa',skin:'#ce9b75',blue:'#3979a4',red:'#bc5841',yellow:'#e5ad38',dark:'#26343c',black:'#1e292e',glass:'#668ea4',roof:'#515d69'};
@@ -73,6 +73,23 @@ function npc(p,x,z,path,standing=false,style='lab'){
 }
 function rack(p,x,z){let g=group(p,x,.22,z);for(let y of[.3,1.5,2.7]){box(g,0,y,0,2.8,.12,1.2,C.blue);for(let i=0;i<3;i++){box(g,-.88+i*.87,y+.34,0,.68,.55,.85,i%2?C.yellow:'#c4b9a1');box(g,-.88+i*.87,y+.34,.435,.3,.1,.015,C.white)}}for(let a of[-1.39,1.39])for(let b of[-.59,.59])box(g,a,1.6,b,.1,3.1,.1,C.dark);return g}
 function terminal(p,x,z){let g=group(p,x,.22,z);box(g,0,.65,0,.8,1.3,.62,C.teal);let display=box(g,0,1.42,.12,1.1,.65,.25,C.dark);display.rotation.x=-.3;box(g,0,1.47,.25,.89,.36,.025,C.white);return g}
+// Optional authored assets never block campus startup. Keep procedural models visible
+// and fetch only one heavy model at a time after the visitor enters the map.
+const assetQueue=[];let assetActive=false;
+function enqueueAsset(id,job){assetQueue.push({id,job})}
+function scheduleAssets(){
+ if(assetActive||!playing||!assetQueue.length)return;
+ assetActive=true;const {id,job}=assetQueue.shift();
+ Promise.resolve().then(job).catch(e=>console.warn('Using procedural fallback for',id,e)).finally(()=>{assetActive=false;setTimeout(scheduleAssets,180)});
+}
+async function compressedModel(url){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000);
+ try{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)throw Error('Model download '+r.status);
+ let bytes=await r.arrayBuffer(),head=new Uint8Array(bytes,0,2);
+ if(head[0]===31&&head[1]===139){if(!globalThis.DecompressionStream)throw Error('Gzip decompression unavailable');bytes=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
+ return bytes;
+ }finally{clearTimeout(timer)}
+}
 function modelSlot(id,placeholder){const conf=ASSETS[id];if(!conf?.url)return;const loader=new GLTFLoader(),apply=gltf=>{let model=gltf.scene;model.scale.setScalar(conf.scale||1);model.position.set(...(conf.offset||[0,0,0]));model.rotation.y=conf.rotation||0;
  // Keep the large nameboard above the highest warehouse truss, with two visible steel mounts.
  if(id==='wellwitWarehouse'){
@@ -95,7 +112,8 @@ if(id==='gmuBuilding'){
  }
 }
 for(let child of placeholder.children)child.visible=false;placeholder.add(model);if(id==='wellwitWarehouse')animateWarehouseFleet(model);if(id==='askmaeCenter'){const core=model.getObjectByName('AI_Core');if(core)animated.push(t=>{core.rotation.y=t*.13;core.position.y=3.2+Math.sin(t*1.4)*.12})}console.info('Loaded custom model:',id)},fail=e=>console.warn('Using procedural fallback for',id,e);
- if(conf.url.endsWith('.gz')){fetch(conf.url).then(r=>{if(!r.ok)throw Error('Model download '+r.status);return r.arrayBuffer()}).then(async bytes=>{let head=new Uint8Array(bytes,0,2);if(head[0]===31&&head[1]===139){if(!globalThis.DecompressionStream)throw Error('Gzip decompression unavailable');bytes=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}return bytes}).then(bytes=>loader.parse(bytes,'',apply,fail)).catch(fail)}else loader.load(conf.url,apply,undefined,fail)}
+ enqueueAsset(id,async()=>{const gltf=conf.url.endsWith('.gz')?await loader.parseAsync(await compressedModel(conf.url),''):await loader.loadAsync(conf.url);apply(gltf)})}
+
 function station(id,label,x,z,color,desc,entries,anchorX=x,anchorZ=z){const s={id,label,x,z,color,desc,entries,anchorX,anchorZ};stations.push(s);let b=document.createElement('button');b.className='sign';b.textContent=label;b.onclick=()=>{if(Math.hypot(player.x-s.x,player.z-s.z)<4.5)open(s);else{go(s.x,s.z);pendingStation=route.length?s:null}};$('signs').append(b);s.marker=b;if(id!=='gate'){terminal(scene,x+.75,z-.45);ring(scene,x,.12,z,1.1,color,.055)}return s}
 function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,c);box(g,0,h+.13,0,w+.35,.25,d+.35,C.roof);for(let i=0;i<Math.floor(w/1.7);i++)for(let j=0;j<Math.floor(h/1.6);j++){box(g,-w/2+.85+i*1.7,.95+j*1.6,d/2+.016,1.05,.9,.035,C.glass)}for(let i=0;i<Math.floor(d/1.7);i++)for(let j=0;j<Math.floor(h/1.6);j++)box(g,w/2+.02,.95+j*1.6,-d/2+.85+i*1.7,.035,.9,1.05,C.glass);box(g,0,.9,d/2+.05,1.5,1.8,.13,C.dark);if(style==='tower'){box(g,0,h+1,0,w*.45,1.8,d*.45,C.white);cyl(g,0,h+2.2,0,.09,1.2,C.dark)}return g}
 // An expansive, irregular campus. Coordinates use metres on an X/Z plane.
@@ -531,9 +549,7 @@ for(const lm of eduLandmarks){
 }
 // Load one compressed GLB; each named collection root can be independently
 // attached to its map plot, retaining all mesh/text/material data.
-fetch('./assets/Campus_Landmarks_Reference.glb.gz').then(r=>{if(!r.ok)throw Error('Campus landmarks '+r.status);return r.arrayBuffer()}).then(async b=>{
- if(new Uint8Array(b,0,2)[0]===31)return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return b
-}).then(bytes=>new GLTFLoader().parse(bytes,'',gltf=>{
+enqueueAsset('campusLandmarks',async()=>{const gltf=await new GLTFLoader().parseAsync(await compressedModel('./assets/Campus_Landmarks_Reference.glb.gz'),'');
  for(const lm of eduLandmarks){
   const node=gltf.scene.getObjectByName(lm.name);if(!node)continue;
   node.position.set(0,0,0);node.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.authoredMesh=true;o.userData.authoredAsset=lm.name;
@@ -542,7 +558,7 @@ fetch('./assets/Campus_Landmarks_Reference.glb.gz').then(r=>{if(!r.ok)throw Erro
    if(lm.name==="GMU_NguyenEngineering"&&/_lawn$/.test(o.name))o.userData.cpuGround=6.25;
   }});lm.fallback.visible=false;lm.root.add(node);
  }console.info('Loaded reference-based campus landmarks');
-},e=>console.warn('Landmarks fallback:',e))).catch(e=>console.warn('Landmarks fallback:',e));
+});
 // Robotics-specific campus amenities are placed ONLY in shared open space, not
 // on district expansion land. They have non-overlapping footprints and no extra road stubs.
 const landmarkSites=[];
@@ -640,7 +656,7 @@ $('close').onclick=close;for(let s of stations){const b=document.createElement('
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
 $('nextLeg').onclick=()=>{close();closeMap();$('travelList').classList.remove('open');if(stage===0)go(-17,28);else if(stage===1)go(-4,-39)};
-$('start').onclick=()=>{overheadView();setZoom(35);playing=true;document.body.classList.add('playing');close();pan.set(0,0,0);focus.set(player.x,0,player.z-10);updateCamera()};
+$('start').onclick=()=>{overheadView();setZoom(35);playing=true;document.body.classList.add('playing');close();pan.set(0,0,0);focus.set(player.x,0,player.z-10);updateCamera();setTimeout(scheduleAssets,250)};
 $('home').onclick=()=>{playing=false;document.body.classList.remove('playing','map-open');close();keys.clear();resetStick();clearRoute();$('travelList').classList.remove('open')};$('interact').onclick=()=>open(nearest);
 refreshStage();
 const dirs={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'};
@@ -685,6 +701,6 @@ function drawMap(){
 function move(dx,dz){let x=player.x+dx,z=player.z+dz;if(walkable(x,z)){player.x=x;player.z=z}else{if(walkable(x,player.z))player.x=x;if(walkable(player.x,z))player.z=z;}if(Math.abs(dx)+Math.abs(dz)>.001){let a=Math.atan2(dx,dz);rover.rotation.y=a}}
 let last=performance.now(),lastHUD=0;
 function updateHUD(){for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=zoom<100&&(!camera.isPerspectiveCamera||d<65)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;let seen=(!camera.isPerspectiveCamera||d<28)&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';$('mission').textContent=nearest?nearest.label:'Explore the research base';$('status').textContent=nearest?(touchMode()?'Tap Explore to open the exhibit.':'Press E to open the exhibit.'):route.length?'Navigating to destination…':'Explore any district. Drag to view the map.';drawMap()}
-function frame(now){let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
+function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
 $('count').textContent='0 / '+stations.length;resize();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
 
