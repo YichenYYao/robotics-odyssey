@@ -58,3 +58,6 @@ A 42 × 30 m original Blender scene inspired by AskMAE.ai public branding (purpl
 
 ## Industry district re-layout
 WellWit is now centrally placed with a roughly 56 × 30 m warehouse and deployment annex. Original warehouse models are retained. The annex includes charging stations, simulated QR localization targets, LiDAR fixtures, a towing train, a heavy-load AMR and a humanoid composite platform inspired by published product categories on wellwit.com and cn.wellwit.com.cn. AskMAE is farther into the central industrial plot rather than on the perimeter. The products are illustrative, not precise CAD or a claim of work on every platform.
+
+## Industry branding and expansion
+WellWit Robotics occupies a larger centrally placed 73 × 39 m campus, while AskMAE.ai™ occupies a 59 × 42 m site. The original AskMAE asset was recolored from the supplied wordmark and sunburst reference, with bright neutral walls and paving, charcoal signage details, and purple accents. Building signs and station labels use the requested name. The industry ground was extended into unused space, preserving roads, and navigation blockers and station approaches follow facility transforms.
