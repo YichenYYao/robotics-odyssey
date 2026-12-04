@@ -64,3 +64,6 @@ WellWit Robotics occupies a larger centrally placed 73 × 39 m campus, while Ask
 
 ## Campus frontage and density
 The existing DMU and GMU models and their approaches are now 1.52× and 1.60× their previous linear sizes. WellWit and AskMAE use 1.50× and 1.60× the original asset size; each faces the default camera, as does GMU. Interior Yichen avatars at the two companies use a separate, more visible scale. Industrial roads are reconnected around the enlarged sites, retaining a single connected junction and clear entrances. Map extent is unchanged.
+
+## Reference-based education landmarks
+Additional original 3D interpretations of the DMU new library and Maritime Education Museum, and GMU Nguyen Engineering Building and Johnson Center / Wilkins Plaza clock occupy formerly vacant campus plots. Existing school name monuments are moved beside their entrance branch roads. The campus is an illustrative composite, not a geographically exact survey. References: https://bkzs.dlmu.edu.cn/xxfz/xxhj/tsg.htm ; https://alumni.dlmu.edu.cn/info/1028/4535.htm ; https://cec.gmu.edu/why-choose-cec ; https://studentcenters.gmu.edu/the-johnson-center/ ; https://www.gmu.edu/about/campuses/landmarks .
