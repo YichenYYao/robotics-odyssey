@@ -12,7 +12,7 @@ export function buildResearch(ctx) {
  function kiosk(g,x,z,scale=1){let p=npc(g,x,z,[[x,z],[x+1.4,z],[x+1.4,z-1],[x,z]],true);p.scale.setScalar(scale);return p}
  function monitor(g,x,y,z,w,h,title,draw){
    b(g,x,y,z-.14,w+.32,h+.32,.24,dark);
-   const cv=document.createElement('canvas');cv.width=768;cv.height=Math.round(768*h/w);let c=cv.getContext('2d');
+   const cv=document.createElement('canvas');cv.width=768;cv.height=Math.max(300,Math.round(768*h/w));let c=cv.getContext('2d');
    const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;
    const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));m.position.set(x,y,z);g.add(m);
    const paint=(fn=draw)=>{c.fillStyle='#101c27';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#7dd6c7';c.font='bold 28px sans-serif';c.fillText(title,20,35);if(fn)fn(c,cv.width,cv.height);tex.needsUpdate=true};
@@ -28,10 +28,10 @@ export function buildResearch(ctx) {
    floor(g,0,0,w,d,'#e5e7e2',.12);floor(g,0,0,w-.8,d-.8,'#c5cece',.19);
    // Distinct front apron, trim and rear laboratory facade. Open sides preserve exhibits.
    stripe(g,0,d/2-1.25,w-1,2.1,'#e8ebe4');stripe(g,0,d/2-2.45,w-1,.16,color);
-   b(g,0,2.25,-d/2+.3,w,4.45,.55,'#dce4e2');b(g,0,4.6,-d/2+.3,w+.2,.28,.82,color);
+   const wallH=id==='lab'?10.2:5.5; b(g,0,wallH/2,-d/2+.3,w,wallH,.55,'#dce4e2');b(g,0,wallH+.15,-d/2+.3,w+.2,.28,.82,color);
    for(let u of [-w/2+.35,w/2-.35]){b(g,u,2.3,-d/2+.5,.55,4.6,.8,steel);b(g,u,1.65,-d/2+3.5,.4,3.3,5.5,'#bdcbcd');b(g,u,3.4,-d/2+3.5,.55,.18,5.5,color)}
-   txt(g,title,0,4.01,-d/2+.64,Math.min(w-2,26),1);
-   txt(g,sub,0,3.13,-d/2+.65,Math.min(w-3,24),.65);
+   txt(g,title,0,wallH-.55,-d/2+.64,Math.min(w-2,32),1);
+   txt(g,sub,0,wallH-1.4,-d/2+.65,Math.min(w-3,28),.65);
    collision(x,z,0,-d/2+.3,w,.8);
    for(const s of [-1,1])collision(x,z,s*(w/2-.35),-d/2+3,.5,6);
    const [tx,tz]=local(x,z,0,d/2-1.2),[ax,az]=local(x,z,0,d/2-2.8);
