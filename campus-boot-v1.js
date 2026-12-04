@@ -6728,12 +6728,25 @@ const attackers=[agv(arena,-6,3,C.red),agv(arena,1,4,C.red)],defender=agv(arena,
 station('pursuit','Pursuit–Evasion Test Arena',-16,-30,C.red,'A three-robot arena with two attackers and one defender. The animation is an illustrative reach–avoid scenario, not actual MCCFR output.',[['Multi-agent pursuit–evasion · Ongoing research','Bayesian belief updates, MCCFR, neural policy approximation and information-set tree search for a two-attacker, one-defender game with hidden opponent types.'],['Future interactive experiments','The arena provides a physical setting for algorithm comparisons and later live solver visualizations.']],-16,-38);
 moveDistrict(chunk,-16,-39,65,-77,-.14,2);
 chunk=beginDistrict();
-const workshop=facility('skills',16,-39,23,15,C.sage,'SKILLS WORKSHOP','Control · Optimization · Software');
-const robot=humanoid(workshop,0,0);robot.scale.setScalar(2.1);modelSlot('humanoid',robot);ring(workshop,0,.27,0,2.6,C.teal,.1);
-const skillItems=[['Control',-7,-3,C.blue],['Decision',-2,-4,C.violet],['Optimization',5,-3,C.yellow],['Software',-7,3,C.teal],['Localization',6,3,C.red]];
-for(const [txt,x,z,c] of skillItems){box(workshop,x,.55,z,3,1,2,c);signText(workshop,txt,x,1.24,z+1.03,2.8,.7);solid(16+x,-39+z,3,2);cyl(workshop,x,1.26,z,.48,.45,C.dark);ball(workshop,x,1.65,z,.47,.26,.47,C.white)}
-station('skills','Skills Workshop',16,-30,C.sage,'A robot assembly station where each physical module represents a technical competency.',[['Decision Core','Game theory, Bayesian inference, decision-making under uncertainty, and multi-agent systems.'],['Control Unit & Optimization Engine','Control theory, optimal control, distributed optimization and resource allocation.'],['Localization & Software','SLAM, localization, Python, C++, MATLAB, ROS 2, simulation and AMR deployment.']],16,-38);
-moveDistrict(chunk,16,-39,-71,-77,.10,2);
+const workshop=group(scene,16,0,-39);
+const skillsCampus=window.skillsCampus;
+if(skillsCampus){
+ skillsCampus.build({root:workshop,T,group,box,cyl,agv,animated});
+ box(workshop,0,.04,-1.5,47,.065,24,'#c9ccbd');
+ box(workshop,0,.085,-1.5,44,.03,2.3,'#aebbb1');
+ box(workshop,0,.085,10.1,44,.03,1.8,'#aebbb1');
+ for(const x of [-8,8])box(workshop,x,.085,4.6,1.7,.03,12,'#aebbb1');
+ for(const lab of skillsCampus.labs){
+  const exhibit=station('skill-'+lab.id,lab.name,16+lab.x,-39+lab.z+5.2,lab.color,lab.note,[],16+lab.x,-39+lab.z);
+  exhibit.anchorHeight=4.8;
+  exhibit.skillLab=lab.id;
+  exhibit.marker.classList.add('skill-sign');
+ }
+}
+const workshopStation=station('skills','Skills Workshop',16,-27,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-26);
+workshopStation.anchorHeight=3.3;
+moveDistrict(chunk,16,-39,-71,-81,.10,2,1.15);
+// Consider the skills platforms a single precinct when centering its entrance.
 // Hobbies: four balanced, separately modeled miniature venues.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
 const gym=group(rec,-34,0,23);gym.scale.setScalar(2.4);const metal='#899da8', rubber='#394650', pad='#203449', sport='#d9744e';
@@ -7080,8 +7093,8 @@ function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function line
 function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
-function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='hobbies'){pan.z=-43;pan.x=-5;setZoom(72)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
-function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.add('open');$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
+function fastTravel(s){if(s.stage>stage)return;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.id==='skills'){pan.z=-12;setZoom(45)}else if(s.skillLab){setZoom(26)}else if(s.id==='hobbies'){pan.z=-43;pan.x=-5;setZoom(72)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(32)}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
+function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');if(skillsCampus&&(s.skillLab||s.id==='skills')){const exhibit=document.createElement('div');$('details').prepend(exhibit);skillsCampus.render(exhibit,s.skillLab||'gazebo');if(s.skillLab)exhibit.nextElementSibling?.remove()}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.add('open');$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
 function close(){$('dialog').classList.remove('open')}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
 function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}$('stage').textContent='OPEN WORLD · CAMPUS MAP';$('nextLeg').hidden=true;}
