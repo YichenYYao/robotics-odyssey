@@ -6989,7 +6989,7 @@ for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobb
 const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
 const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
 curvedRoad([...scaled([roadNodes.entry,roadNodes.eduTop,roadNodes.eduBottom,roadNodes.westJ,[-19,12],[-22,-8],[-24,-23]]),[-52,-46],ringPoint(Math.PI/2)],6.5);
-path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic'],4.8);
+path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic',[-32,26],'westJ'],4.8);
 path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
 path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
 const westIndustry=[-240,-78],skillAccess=[-171,-147],upperJunction=[-88,-153];
