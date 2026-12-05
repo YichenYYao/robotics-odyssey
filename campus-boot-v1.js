@@ -6999,7 +6999,7 @@ curvedRoad([westIndustry,[-247,-74],[-220,-79],[-179,-85],[-132,-93],ringPoint(M
 routes.at(-1).omitStartCap=true;
 curvedRoad([skillAccess,[-143,-142],[-116,-143],upperJunction,ringPoint(-Math.PI*.71)],5.5);
 curvedRoad([ringPoint(0),[43,-86],[66,-76],eastMainJunction,sitePoint(85,-44),eastResearch],6);
-curvedRoad([upperJunction,[-78,-193],[-50,-216],[-8,-220],[51,-208],[111,-187],[162,-162],[194,-126],[207,-83],[204,-43],eastResearch],5.8);
+curvedRoad([upperJunction,[-78,-193],[-50,-216],[-8,-224],[52,-232],[116,-218],[173,-187],[203,-145],[207,-83],[204,-43],eastResearch],5.8);
 path(['eastFar','eastJ'],5);
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
 curvedRoad([askmaeOuterBend,[-303,-169],[-311,-207],[-307,-246],[-282,-291],[-231,-310],[-177,-312],[-126,-294],[-96,-255],[-82,-218],[-78,-193]],5.7);
