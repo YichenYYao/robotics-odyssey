@@ -6154,8 +6154,8 @@ function buildResearch(ctx) {
    collision(x,z,0,-d/2+.3,w,.8);
    for(const s of [-1,1])collision(x,z,s*(w/2-.35),-d/2+3,.5,6);
    const [tx,tz]=local(x,z,0,d/2-1.2);
-   const labelDepth=id==='research-pursuit'?-d/2-19:d/2+(id==='lab'?17:12);
-   const [ax,az]=local(x,z,id==='coupled'?5:0,labelDepth);
+   const labelDepth=id==='research-pursuit'?-d/2-19:d/2+(id==='lab'||id==='coupled'?18:12);
+   const [ax,az]=local(x,z,id==='research-pursuit'?-25:id==='coupled'?5:0,labelDepth);
    const st=station(id,label,tx,tz,color,desc,entries,ax,az);st.stage=1;st.anchorHeight=.15;st.researchView={x,z,w,d};
    // Short pedestrian approach from the exhibit's own marked entrance.
    stripe(g,-w/2+1.5,d/2-1.25,.5,1.3,color);stripe(g,w/2-1.5,d/2-1.25,.5,1.3,color);
@@ -6624,7 +6624,7 @@ const waveArm=greeter.userData.arms[0];waveArm.rotation.z=-2.45;animated.push(t=
 ring(scene,0,.10,27,2.2,C.teal,.10);bench(-38,24);bench(38,24,Math.PI);tree(-39,29,1.45);tree(39,29,1.45);
 const companion=roverModel(scene,-7.7,37.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
 const gateStation=station('gate','Meet Yichen',4.9,39.4,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']],greeter.position.x,greeter.position.z);
-gateStation.anchorHeight=greeter.position.y+greeter.scale.y*1.89+.6;gateStation.marker.classList.add('welcome-speech');gateStation.marker.textContent='Hi, I’m Yichen! Welcome to my robotics base.';gateStation.marker.setAttribute('aria-label','Yichen: Hi, I’m Yichen! Welcome to my robotics base.');
+gateStation.anchorHeight=greeter.position.y+greeter.scale.y*1.16;gateStation.marker.classList.add('welcome-speech');gateStation.marker.textContent='Hi, I’m Yichen! Welcome to my robotics base.';gateStation.marker.setAttribute('aria-label','Yichen: Hi, I’m Yichen! Welcome to my robotics base.');
 moveDistrict(chunk,0,30,2,92,.24);
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
 chunk=beginDistrict();
@@ -6680,7 +6680,7 @@ box(gmuGateSite,0,1.52,0,11.6,3.04,1.25,'#a76548');signText(gmuGateSite,'GEORGE 
 solid(...gateG,22,6.2);blockers.at(-1).angle=.24;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
 const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
-gmuStation.stage=0;gmuStation.anchorHeight=.15;gmuStation.anchorX-=8;gmuStation.anchorZ+=15;
+gmuStation.stage=0;gmuStation.anchorHeight=.15;gmuStation.anchorX-=19;gmuStation.anchorZ+=9;
 const masonYichen=npc(scene,101.4,180.2,null,true,'mason');masonYichen.scale.setScalar(3.35);masonYichen.rotation.y=.24;
 // Research campus: six independently placed, interactive 3D exhibits.
 buildResearch({T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated});
