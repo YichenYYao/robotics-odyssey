@@ -6157,6 +6157,10 @@ function buildResearch(ctx) {
    const [ax,az]=local(x,z,0,-d/2);
    const st=station(id,label,tx,tz,color,desc,entries,ax,az);
    st.stage=1;
+   st.marker.classList.add('research-sign');
+   st.marker.setAttribute('aria-label',label);
+   st.marker.title=label;
+   st.marker.textContent=({'lab':'Multi-Robot & LLMs','research-pursuit':'Game Theory & RL','coupled':'Human–Autonomy'})[id]??label;
    st.anchorHeight=wallH*scale;
    st.researchView={x,z,w:w*scale,d:d*scale};
    st.researchEnvelope=[-w/2,w/2].flatMap(u=>[-d/2,d/2].flatMap(v=>{
@@ -6574,7 +6578,12 @@ const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:[[92,-7],[119,-9],[151,0],[154,25],[148,43],[132,53],[101,52],[90,36]],extraPlots:[[[222,8],[246,-4],[280,-4],[299,10],[303,38],[291,53],[259,62],[236,63],[223,49]],[[304,37],[331,28],[361,29],[375,49],[376,72],[358,91],[323,94],[305,80]],[[220,94],[238,81],[265,75],[287,75],[301,94],[305,122],[297,140],[270,151],[241,153],[223,137],[216,113]]],worldLabel:[318,122]},
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:[
+  [92,-7],[120,-10],[151,0],[171,14],[200,10],[227,3],[248,-4],[280,-4],[300,9],
+  [314,25],[342,27],[365,31],[377,49],[376,74],[361,91],[329,99],[308,126],
+  [297,141],[271,154],[240,155],[220,140],[215,115],[219,91],[211,71],[185,56],
+  [153,51],[132,55],[102,53],[90,36]
+ ],worldLabel:[313,101]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[
   [-67,0],[-64,-20],[-51,-32],[-34,-31],[-22,-26],[-8,-33],[9,-34],[23,-27],[38,-33],[53,-31],[65,-22],[68,-7],
@@ -6585,7 +6594,7 @@ const districts=[
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
 function terrainPoly(poly,y,color,layer=0){let shape=new T.Shape();poly.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);let m=new T.Mesh(g,mat(color));m.position.y=y;m.receiveShadow=true;m.userData.groundLayer=layer;scene.add(m);return m}
 terrainPoly([[-650,-650],[650,-650],[650,650],[-650,650]],-.06,'#8ba679',-1);
-for(const d of districts)for(const plot of [d.poly,...(d.extraPlots??[])]){const m=terrainPoly(plot,.002,d.color,1);m.userData.stage=d.stage;}
+for(const d of districts){const m=terrainPoly(d.poly,.002,d.color,1);m.userData.stage=d.stage;}
 const pond=[[17,48],[36,61],[53,62],[70,62],[77,47],[74,30],[72,12],[65,-16],[57,-37],[37,-45],[15,-40],[0,-29],[-11,-15],[-13,4],[-9,17],[1,32]];
 terrainPoly(pond,.016,'#527f95',2);
 const [lakeX,lakeZ]=[32,10];const water=pond.map(([x,z])=>[lakeX+(x-lakeX)*.91,lakeZ+(z-lakeZ)*.91]);terrainPoly(water,.029,'#4089a6',3);
@@ -7047,7 +7056,7 @@ path(['eastFar','eastJ'],5);
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
 curvedRoad([askmaeOuterBend,[-303,-169],[-311,-207],[-307,-246],[-282,-291],[-231,-310],[-177,-312],[-126,-294],[-96,-255],[-82,-218],[-78,-193]],5.7);
 routes.at(-1).omitStartCap=true;
-curvedRoad([sitePoint(...roadNodes.eastFar),[211,45],[223,66],[249,71],[277,70],[295,58]],4,'path');
+curvedRoad([sitePoint(...roadNodes.eastFar),[211,45],[221,60],[228,70]],4,'path');
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
 for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
  const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
@@ -7164,7 +7173,7 @@ function campusBoundary(points,verge=12){
  return half(padded).concat(half(padded.reverse()));
 }
 const campus=campusBoundary([
- ...originalCampus,...districts.flatMap(d=>[d.poly,...(d.extraPlots??[])].flat()),...routes.flatMap(r=>r.points),
+ ...originalCampus,...districts.flatMap(d=>d.poly),...routes.flatMap(r=>r.points),
  ...pond,...squareOutline,...stations.map(s=>[s.x,s.z]),
  ...blockers.flatMap(({x,z,w,d,angle=0})=>[-1,1].flatMap(a=>[-1,1].map(b=>[
   x+a*w/2*Math.cos(angle)+b*d/2*Math.sin(angle),
@@ -7181,7 +7190,7 @@ terrainPoly(campus,-.025,C.grass,0);
 
 // Nature in the inter-district spaces, not a uniform border. Keep all paths and facilities clear.
 let seed=815;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>[d.poly,...(d.extraPlots??[])].some(plot=>pointIn(x,z,plot)))&&!pointIn(x,z,squareOutline)}
+function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>pointIn(x,z,d.poly))&&!pointIn(x,z,squareOutline)}
 for(const [cx,cz,n,sx,sz] of [[-63,73,13,15,9],[19,70,15,27,12],[65,46,12,13,17],[-68,15,10,11,19],[-62,-72,13,17,10],[13,-24,12,12,12],[72,-48,10,10,17],[-9,-80,9,11,7],[-8,6,9,9,16],[-110,61,19,17,23],[107,66,14,18,16],[-126,-42,15,9,32],[114,-111,17,14,14],[-59,-128,12,10,13],[71,-123,14,16,9],[3,-95,16,19,13]]){
  for(let i=0;i<n;i++){let [x,z]=sitePoint(cx+(random()-.5)*sx*2,cz+(random()-.5)*sz*2);if(clearLandscape(x,z)){tree(x,z,1.15+random()*1.1);solid(x,z,.55,.55);if(random()>.55)ball(scene,x+1.7,.32,z+.9,.65,.36,.6,'#638d42')}}
 }
@@ -7321,7 +7330,7 @@ map.addEventListener('pointercancel',()=>mapGesture=null);
 function drawMap(){
  mc.fillStyle='#dce8e8';mc.fillRect(0,0,map.width,map.height);
  function poly(p,fill,stroke){mc.beginPath();p.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.closePath();mc.fillStyle=fill;mc.fill();if(stroke){mc.strokeStyle=stroke;mc.lineWidth=1.5;mc.stroke()}}
- poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)for(const plot of [d.poly,...(d.extraPlots??[])])poly(plot,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');poly(squareOutline,'#d7cbb2','#a29b7e');
+ poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)poly(d.poly,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');poly(squareOutline,'#d7cbb2','#a29b7e');
  for(const r of routes){mc.beginPath();r.points.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.lineWidth=r.kind==='road'?5:2;mc.lineCap='round';mc.lineJoin='round';mc.strokeStyle='#f4efe3';mc.stroke()}
  if(route.length){mc.beginPath();mc.moveTo(mx(player.x),mz(player.z));for(const [x,z] of route)mc.lineTo(mx(x),mz(z));mc.strokeStyle='#197b96';mc.lineWidth=2.3;mc.stroke()}
  for(const d of districts){let [x,z]=d.worldLabel??sitePoint(...d.label);mc.font='bold 13px sans-serif';mc.textAlign='center';mc.strokeStyle='#f7f9ef';mc.lineWidth=3;mc.strokeText(d.name,mx(x),mz(z));mc.fillStyle='#345344';mc.fillText(d.name,mx(x),mz(z))}
@@ -7339,10 +7348,11 @@ function researchLabelPositions(){
   return [(v.x+1)*innerWidth/2,(1-v.y)*innerHeight/2,v.z];
  };
  const envelopes=researchStations.map(s=>{
-  const corners=s.researchEnvelope.map(project);
+  const corners=s.researchEnvelope.map(project).filter(p=>Math.abs(p[2])<1);
+  if(!corners.length)return null;
   return {s,left:Math.min(...corners.map(p=>p[0])),right:Math.max(...corners.map(p=>p[0])),
    top:Math.min(...corners.map(p=>p[1])),bottom:Math.max(...corners.map(p=>p[1]))};
- });
+ }).filter(Boolean);
  const placed=[];
  const pondScreen=pond.map(([x,z])=>project(new T.Vector3(x,0,z)));
  const roadsOnScreen=researchRoads.flatMap(r=>{
@@ -7370,10 +7380,10 @@ function researchLabelPositions(){
  const positions=new Map();
  for(const e of envelopes){
   const s=e.s,[x,,z]=project(new T.Vector3(s.anchorX,s.anchorHeight,s.anchorZ));
-  const width=s.marker.offsetWidth||Math.ceil(s.label.length*6.7+24),height=s.marker.offsetHeight||28;
+  const width=s.marker.offsetWidth||Math.ceil(s.marker.textContent.length*6.4+16),height=s.marker.offsetHeight||22;
   if(z<=-1||z>=1||x<width/2+4||x>innerWidth-width/2-4)continue;
-  for(const gap of [10,20,31,44,58]){
-   const y=e.top-gap,rect={left:x-width/2-2,right:x+width/2+2,top:y-height-2,bottom:y+7};
+  for(const gap of [5,11,18,26,35,45,57,71,87,105,126,150]){
+   const y=e.top-gap,rect={left:x-width/2-2,right:x+width/2+2,top:y-height-1,bottom:y+1};
    if(rect.top<5||y>innerHeight-40||envelopes.some(other=>overlaps(rect,other))||placed.some(other=>overlaps(rect,other)))continue;
    if(pointIn(x,(rect.top+rect.bottom)/2,pondScreen)||
       pondScreen.some((p,i)=>crosses(rect,p,pondScreen[(i+1)%pondScreen.length]))||
