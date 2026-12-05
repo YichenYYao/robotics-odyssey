@@ -6120,14 +6120,14 @@ const buildResearch=(()=>{
 // Original interactive research exhibits. All animations are explanatory, not replayed solver output.
 function buildResearch(ctx) {
  const {T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated}=ctx;
- const a=.24, co=Math.cos(a),si=Math.sin(a), dark='#263c49', white='#f1f3ed', steel='#71828b';
+ const a=.24, scale=1.24, co=Math.cos(a),si=Math.sin(a), dark='#263c49', white='#f1f3ed', steel='#71828b';
  const b=(g,x,y,z,w,h,d,c)=>box(g,x,y,z,w,h,d,c);
  const floor=(g,x,z,w,d,c,y=.18)=>{let m=b(g,x,y,z,w,.07,d,c);m.userData.cpuGround=6.14+y/10;m.castShadow=false;return m};
  const stripe=(g,x,z,w,d,c)=>floor(g,x,z,w,d,c,.25);
  const txt=(g,t,x,y,z,w,h=1)=>signText(g,t,x,y,z,w,h);
  const plate=(g,t,x,z,w=10)=>{let m=txt(g,t,x,.29,z,w,1.25);m.rotation.x=-Math.PI/2;return m};
- const local=(x,z,u,v)=>[x+co*u+si*v,z-si*u+co*v];
- function collision(x,z,u,v,w,d){solid(...local(x,z,u,v),w,d);blockers.at(-1).angle=a}
+ const local=(x,z,u,v)=>[x+scale*(co*u+si*v),z+scale*(-si*u+co*v)];
+ function collision(x,z,u,v,w,d){solid(...local(x,z,u,v),w*scale,d*scale);blockers.at(-1).angle=a}
  function kiosk(g,x,z,scale=1){let p=npc(g,x,z,[[x,z],[x+1.4,z],[x+1.4,z-1],[x,z]],true);p.scale.setScalar(scale);return p}
  function monitor(g,x,y,z,w,h,title,draw){
    b(g,x,y,z-.14,w+.32,h+.32,.24,dark);
@@ -6143,7 +6143,7 @@ function buildResearch(ctx) {
    animated.push(t=>{let phase=Math.floor(t*1.1)%8;if(phase===prev)return;prev=phase;m.paint((c,W,H)=>{let row=(H-67)/labels.length;labels.forEach((l,i)=>{let yy=56+i*row;c.fillStyle='#d5e4e6';c.font='23px sans-serif';c.fillText(l,20,yy+20);c.fillStyle='#30404f';c.fillRect(265,yy, W-290,Math.min(row-7,19));c.fillStyle=colors[i%colors.length];c.fillRect(265,yy,(W-290)*Math.max(.04,Math.min(1,values(i,phase))),Math.min(row-7,19))});c.fillStyle='#849ca7';c.font='17px sans-serif';c.fillText('ILLUSTRATIVE / WEB DEMO',20,H-8)})});return m;
  }
  function shell(id,label,x,z,w,d,color,title,sub,desc,entries){
-   const g=group(scene,x,0,z);g.rotation.y=a;g.userData.stage=1;
+   const g=group(scene,x,0,z);g.rotation.y=a;g.scale.setScalar(scale);g.userData.stage=1;
    floor(g,0,0,w,d,'#e5e7e2',.12);floor(g,0,0,w-.8,d-.8,'#c5cece',.19);
    // Distinct front apron, trim and rear laboratory facade. Open sides preserve exhibits.
    stripe(g,0,d/2-1.25,w-1,2.1,'#e8ebe4');stripe(g,0,d/2-2.45,w-1,.16,color);
@@ -6154,9 +6154,15 @@ function buildResearch(ctx) {
    collision(x,z,0,-d/2+.3,w,.8);
    for(const s of [-1,1])collision(x,z,s*(w/2-.35),-d/2+3,.5,6);
    const [tx,tz]=local(x,z,0,d/2-1.2);
-   const labelDepth=id==='research-pursuit'?-d/2-19:d/2+(id==='lab'||id==='coupled'?18:12);
-   const [ax,az]=local(x,z,id==='research-pursuit'?-25:id==='coupled'?5:0,labelDepth);
-   const st=station(id,label,tx,tz,color,desc,entries,ax,az);st.stage=1;st.anchorHeight=.15;st.researchView={x,z,w,d};
+   const [ax,az]=local(x,z,0,-d/2);
+   const st=station(id,label,tx,tz,color,desc,entries,ax,az);
+   st.stage=1;
+   st.anchorHeight=wallH*scale;
+   st.researchView={x,z,w:w*scale,d:d*scale};
+   st.researchEnvelope=[-w/2,w/2].flatMap(u=>[-d/2,d/2].flatMap(v=>{
+    const [px,pz]=local(x,z,u,v);
+    return [0,(wallH+.5)*scale].map(y=>new T.Vector3(px,y,pz));
+   }));
    // Short pedestrian approach from the exhibit's own marked entrance.
    stripe(g,-w/2+1.5,d/2-1.25,.5,1.3,color);stripe(g,w/2-1.5,d/2-1.25,.5,1.3,color);
    return {g,st};
@@ -6166,7 +6172,7 @@ function buildResearch(ctx) {
  function line(g,x,z,x2,z2,c,y=.32){let m=b(g,(x+x2)/2,y,(z+z2)/2,Math.hypot(x2-x,z2-z),.045,.11,c);m.rotation.y=-Math.atan2(z2-z,x2-x);return m}
  function bed(g,x,z){b(g,x,.48,z,1.95,.46,3.2,'#b8c3c9');b(g,x,.78,z,1.72,.24,2.9,'#416992');b(g,x,.95,z-1,1.48,.22,.6,'#e7e9e3');for(let s of [-1,1])b(g,x+s*.95,.93,z,.07,.35,2.25,'#a4b2bb')}
  // 01: largest exhibit, real references from the user's experiments.
- const sim=shell('lab','Multi-Robot Systems & Large Models',115,50,43,34,'#428d78','MULTI-ROBOT SYSTEMS & LARGE MODELS','01  ·  ISAAC SIM / VISION-LANGUAGE REASONING','A multi-robot and large-model simulation research center inspired by my NVIDIA Isaac Sim / Infinigen environments. The 3D campus scenes and monitor visuals are explanatory recreations, not actual simulator footage.',[
+ const sim=shell('lab','Multi-Robot Systems & Large Models',262,30,43,34,'#428d78','MULTI-ROBOT SYSTEMS & LARGE MODELS','01  ·  ISAAC SIM / VISION-LANGUAGE REASONING','A multi-robot and large-model simulation research center inspired by my NVIDIA Isaac Sim / Infinigen environments. The 3D campus scenes and monitor visuals are explanatory recreations, not actual simulator footage.',[
  ['Simulation pipeline','Residential interiors, hospital and outdoor disaster environments; heterogeneous Go2, Spot, H1 and Nova Carter robots, with RGB and depth sensor observations.'],
  ['Distributed causal memory','Compare each robot’s local belief against world truth after changes such as a blocked area or moved object. A robot that has not observed an event can retain stale information.'],
  ['Large-model research','Scenario generation, multimodal episode collection, GPU-aware scheduling, and ongoing vision-language model / event-memory experiments. A single researcher operates the simulation control station.'],
@@ -6207,7 +6213,7 @@ function buildResearch(ctx) {
  plate(sg,'FLOOD / FIRE SCENARIOS',11,14.1,16);
 
  // 02: an original, stylized humanoid reach–avoid arena.
- const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',127,-2,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
+ const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',121,23,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
  ['Hidden types and beliefs','One attacker has the hidden key; the defender reasons about its identity while protecting the objective.'],
  ['Research methods','Bayesian belief updates, Monte Carlo counterfactual regret minimization (MCCFR), neural policy approximation, and information-set tree search (PUCT/UCB).'],
  ['Research data','Training samples are used in the policy approximation workflow.']]);
@@ -6265,7 +6271,7 @@ function buildResearch(ctx) {
  });
  plate(pg,'OPEN ARENA',-6,10,12);
  // 03: one combined human–multi-agent exhibit, with both publications independently accessible.
- const ht=shell('coupled','Human–Autonomy Teaming',161,26,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
+ const ht=shell('coupled','Human–Autonomy Teaming',338,61,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
  ['Coupled constraints · IEEE CDC 2025','Local neighbor communication and human response functions; globally coupled chance constraints are reformulated into local constraints for distributed resource allocation.'],
  ['Human preference uncertainty · IEEE L-CSS 2025','Decision field theory and maximum likelihood estimation; preference uncertainty is incorporated using a polyhedral inner approximation and decentralized saddle-point approach.'],
  ['Human-subject study','Eight participants performed 40 trials each (320 total). The five evaluated attributes were energy, safety, intelligence, reliability and pace. Peak individual prediction accuracy was 79.3%.'],
@@ -6343,7 +6349,7 @@ function buildResearch(ctx) {
    plate(hg,'ROBOTIC WORKCELL '+(i+1),12.1,z+3.1,9);
  }
  // 04: wide underwater cutaway with six distinct autonomous underwater vehicles.
- const fl=shell('flocking','Multi-Robot Systems',209,71,40,44,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
+ const fl=shell('flocking','Multi-Robot Systems',263,112,40,44,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
  ['Acoustic sensing','Doppler-based relative motion cues for decentralized collective motion, alignment and separation.'],
  ['Underwater demonstration','Six AUVs swim in formation over a cutaway seabed. Expanding sonar wave rings illustrate acoustic signals and distinct sensing ranges, not a numerical simulation of underwater propagation.']]);
  const fg=fl.g;plot(fg,0,2,-20.9,30,2.8,'ACOUSTIC / RELATIVE MOTION',['ALIGNMENT','SEPARATION','COHESION'],(i,p)=>.4+((i+p)%6)*.08,['#77c5b7','#d9bc7c','#90b4db']);
@@ -6567,7 +6573,7 @@ const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:[[92,-7],[119,-9],[151,0],[154,25],[148,43],[132,53],[101,52],[90,36]],extraPlots:[[[222,8],[246,-4],[280,-4],[299,10],[303,38],[291,53],[259,62],[236,63],[223,49]],[[304,37],[331,28],[361,29],[375,49],[376,72],[358,91],[323,94],[305,80]],[[220,94],[238,81],[265,75],[287,75],[301,94],[305,122],[297,140],[270,151],[241,153],[223,137],[216,113]]],worldLabel:[259,69]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[
   [-67,0],[-64,-20],[-51,-32],[-34,-31],[-22,-26],[-8,-33],[9,-34],[23,-27],[38,-33],[53,-31],[65,-22],[68,-7],
@@ -6578,7 +6584,7 @@ const districts=[
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
 function terrainPoly(poly,y,color,layer=0){let shape=new T.Shape();poly.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);let m=new T.Mesh(g,mat(color));m.position.y=y;m.receiveShadow=true;m.userData.groundLayer=layer;scene.add(m);return m}
 terrainPoly([[-650,-650],[650,-650],[650,650],[-650,650]],-.06,'#8ba679',-1);
-for(const d of districts){const m=terrainPoly(d.poly,.002,d.color,1);m.userData.stage=d.stage;}
+for(const d of districts)for(const plot of [d.poly,...(d.extraPlots??[])]){const m=terrainPoly(plot,.002,d.color,1);m.userData.stage=d.stage;}
 const pond=[[17,48],[36,61],[53,62],[70,62],[77,47],[74,30],[72,12],[65,-16],[57,-37],[37,-45],[15,-40],[0,-29],[-11,-15],[-13,4],[-9,17],[1,32]];
 terrainPoly(pond,.016,'#527f95',2);
 const [lakeX,lakeZ]=[32,10];const water=pond.map(([x,z])=>[lakeX+(x-lakeX)*.91,lakeZ+(z-lakeZ)*.91]);terrainPoly(water,.029,'#4089a6',3);
@@ -7013,6 +7019,7 @@ curvedRoad([skillAccess,[-143,-142],[-116,-143],upperJunction,ringPoint(-Math.PI
 curvedRoad([ringPoint(0),[43,-86],[66,-76],eastMainJunction,sitePoint(85,-44),eastResearch],6);
 curvedRoad([upperJunction,[-78,-193],[-50,-216],[-8,-224],[52,-232],[116,-218],[173,-187],[203,-145],[207,-83],[204,-43],eastResearch],5.8);
 path(['eastFar','eastJ'],5);
+curvedRoad([sitePoint(...roadNodes.eastFar),[211,45],[223,66],[249,71],[277,70],[295,58]],4,'path');
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
 curvedRoad([askmaeOuterBend,[-303,-169],[-311,-207],[-307,-246],[-282,-291],[-231,-310],[-177,-312],[-126,-294],[-96,-255],[-82,-218],[-78,-193]],5.7);
 routes.at(-1).omitStartCap=true;
@@ -7132,7 +7139,7 @@ function campusBoundary(points,verge=12){
  return half(padded).concat(half(padded.reverse()));
 }
 const campus=campusBoundary([
- ...originalCampus,...districts.flatMap(d=>d.poly),...routes.flatMap(r=>r.points),
+ ...originalCampus,...districts.flatMap(d=>[d.poly,...(d.extraPlots??[])].flat()),...routes.flatMap(r=>r.points),
  ...pond,...squareOutline,...stations.map(s=>[s.x,s.z]),
  ...blockers.flatMap(({x,z,w,d,angle=0})=>[-1,1].flatMap(a=>[-1,1].map(b=>[
   x+a*w/2*Math.cos(angle)+b*d/2*Math.sin(angle),
@@ -7149,7 +7156,7 @@ terrainPoly(campus,-.025,C.grass,0);
 
 // Nature in the inter-district spaces, not a uniform border. Keep all paths and facilities clear.
 let seed=815;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>pointIn(x,z,d.poly))&&!pointIn(x,z,squareOutline)}
+function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>[d.poly,...(d.extraPlots??[])].some(plot=>pointIn(x,z,plot)))&&!pointIn(x,z,squareOutline)}
 for(const [cx,cz,n,sx,sz] of [[-63,73,13,15,9],[19,70,15,27,12],[65,46,12,13,17],[-68,15,10,11,19],[-62,-72,13,17,10],[13,-24,12,12,12],[72,-48,10,10,17],[-9,-80,9,11,7],[-8,6,9,9,16],[-110,61,19,17,23],[107,66,14,18,16],[-126,-42,15,9,32],[114,-111,17,14,14],[-59,-128,12,10,13],[71,-123,14,16,9],[3,-95,16,19,13]]){
  for(let i=0;i<n;i++){let [x,z]=sitePoint(cx+(random()-.5)*sx*2,cz+(random()-.5)*sz*2);if(clearLandscape(x,z)){tree(x,z,1.15+random()*1.1);solid(x,z,.55,.55);if(random()>.55)ball(scene,x+1.7,.32,z+.9,.65,.36,.6,'#638d42')}}
 }
@@ -7251,11 +7258,11 @@ $('start').onclick=()=>{
  rover.rotation.y=0;
  cameraHeight=167;
  cameraTargetY=8;
- pan.set(-5,0,-137);
+ pan.set(36,0,-137);
  focus.set(player.x,0,player.z-10);
  const aspect=innerWidth/innerHeight;
  const compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
- const referenceHalfHeight=Math.max(430/(2*aspect*(compact?.94:.93)),135);
+ const referenceHalfHeight=Math.max(570/(2*aspect*(compact?.94:.93)),135);
  setZoom(referenceHalfHeight/narrowViewportScale(aspect));
  setTimeout(scheduleAssets,250);
 };
@@ -7289,7 +7296,7 @@ map.addEventListener('pointercancel',()=>mapGesture=null);
 function drawMap(){
  mc.fillStyle='#dce8e8';mc.fillRect(0,0,map.width,map.height);
  function poly(p,fill,stroke){mc.beginPath();p.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.closePath();mc.fillStyle=fill;mc.fill();if(stroke){mc.strokeStyle=stroke;mc.lineWidth=1.5;mc.stroke()}}
- poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)poly(d.poly,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');poly(squareOutline,'#d7cbb2','#a29b7e');
+ poly(campus,'#b7cc9d','#8ba47c');for(const d of districts)if(d.stage<=stage)for(const plot of [d.poly,...(d.extraPlots??[])])poly(plot,d.map+'55',d.map);poly(pond,'#70a9bf','#4e8ca3');poly(squareOutline,'#d7cbb2','#a29b7e');
  for(const r of routes){mc.beginPath();r.points.forEach(([x,z],i)=>i?mc.lineTo(mx(x),mz(z)):mc.moveTo(mx(x),mz(z)));mc.lineWidth=r.kind==='road'?5:2;mc.lineCap='round';mc.lineJoin='round';mc.strokeStyle='#f4efe3';mc.stroke()}
  if(route.length){mc.beginPath();mc.moveTo(mx(player.x),mz(player.z));for(const [x,z] of route)mc.lineTo(mx(x),mz(z));mc.strokeStyle='#197b96';mc.lineWidth=2.3;mc.stroke()}
  for(const d of districts){let [x,z]=d.worldLabel??sitePoint(...d.label);mc.font='bold 13px sans-serif';mc.textAlign='center';mc.strokeStyle='#f7f9ef';mc.lineWidth=3;mc.strokeText(d.name,mx(x),mz(z));mc.fillStyle='#345344';mc.fillText(d.name,mx(x),mz(z))}
@@ -7299,7 +7306,59 @@ function drawMap(){
 }
 function move(dx,dz){if(framedSkill&&Math.hypot(player.x-framedSkill.x,player.z-framedSkill.z)>23)framedSkill=null;let x=player.x+dx,z=player.z+dz;if(walkable(x,z)){player.x=x;player.z=z}else{if(walkable(x,player.z))player.x=x;if(walkable(player.x,z))player.z=z;}if(Math.abs(dx)+Math.abs(dz)>.001){let a=Math.atan2(dx,dz);rover.rotation.y=a}}
 let last=performance.now(),lastHUD=0;
-function updateHUD(){for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;let seen=(!camera.isPerspectiveCamera||d<28)&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';drawMap()}
+const researchStations=stations.filter(s=>s.researchEnvelope);
+const researchRoads=routes.map(r=>({width:r.width,points:r.points.map(([x,z])=>x<68?null:new T.Vector3(x,0,z))}));
+function researchLabelPositions(){
+ const project=p=>{
+  const v=p.clone().project(camera);
+  return [(v.x+1)*innerWidth/2,(1-v.y)*innerHeight/2,v.z];
+ };
+ const envelopes=researchStations.map(s=>{
+  const corners=s.researchEnvelope.map(project);
+  return {s,left:Math.min(...corners.map(p=>p[0])),right:Math.max(...corners.map(p=>p[0])),
+   top:Math.min(...corners.map(p=>p[1])),bottom:Math.max(...corners.map(p=>p[1]))};
+ });
+ const placed=[];
+ const pondScreen=pond.map(([x,z])=>project(new T.Vector3(x,0,z)));
+ const roadsOnScreen=researchRoads.flatMap(r=>{
+  const points=r.points.map(p=>p&&project(p));
+  return points.slice(1).flatMap((b,i)=>{
+   const a=points[i];
+   if(!a||!b||Math.abs(a[2])>=1||Math.abs(b[2])>=1)return [];
+   const mid=r.points[i],edge=project(new T.Vector3(mid.x+r.width/2,0,mid.z));
+   return [{a,b,pad:Math.max(2,Math.hypot(edge[0]-a[0],edge[1]-a[1]))}];
+  });
+ });
+ function crosses(rect,a,b,pad=0){
+  if(Math.max(a[0],b[0])<rect.left-pad||Math.min(a[0],b[0])>rect.right+pad||
+     Math.max(a[1],b[1])<rect.top-pad||Math.min(a[1],b[1])>rect.bottom+pad)return false;
+  let lo=0,hi=1;
+  for(const [axis,min,max] of [[0,rect.left-pad,rect.right+pad],[1,rect.top-pad,rect.bottom+pad]]){
+   const delta=b[axis]-a[axis];
+   if(Math.abs(delta)<.001)continue;
+   const u=(min-a[axis])/delta,v=(max-a[axis])/delta;
+   lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));
+  }
+  return lo<=hi;
+ }
+ const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+ const positions=new Map();
+ for(const e of envelopes){
+  const s=e.s,[x,,z]=project(new T.Vector3(s.anchorX,s.anchorHeight,s.anchorZ));
+  const width=s.marker.offsetWidth||Math.ceil(s.label.length*6.7+24),height=s.marker.offsetHeight||28;
+  if(z<=-1||z>=1||x<width/2+4||x>innerWidth-width/2-4)continue;
+  for(const gap of [10,20,31,44,58]){
+   const y=e.top-gap,rect={left:x-width/2-2,right:x+width/2+2,top:y-height-2,bottom:y+7};
+   if(rect.top<5||y>innerHeight-40||envelopes.some(other=>overlaps(rect,other))||placed.some(other=>overlaps(rect,other)))continue;
+   if(pointIn(x,(rect.top+rect.bottom)/2,pondScreen)||
+      pondScreen.some((p,i)=>crosses(rect,p,pondScreen[(i+1)%pondScreen.length]))||
+      roadsOnScreen.some(({a,b,pad})=>crosses(rect,a,b,pad)))continue;
+   positions.set(s,[x,y]);placed.push(rect);break;
+  }
+ }
+ return positions;
+}
+function updateHUD(){const researchLabels=researchLabelPositions();for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;const aligned=researchLabels.get(s);if(aligned)[x,y]=aligned;let seen=(!s.researchEnvelope||!!aligned)&&(!camera.isPerspectiveCamera||d<(s.researchEnvelope?65:28))&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';drawMap()}
 function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
 $('count').textContent='0 / '+stations.length;resize();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
 
