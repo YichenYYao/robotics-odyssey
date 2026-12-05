@@ -6607,7 +6607,7 @@ function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1,worldAngle,offset=
 // Entry gate and welcome plaza
 let chunk=beginDistrict();
 // Landmark-scale, open gateway with clear road passage, stone piers and a readable front sign.
-const entry=group(scene,0,0,30);const gateScale=1.55;entry.scale.set(gateScale,1.22,gateScale);
+const entry=group(scene,0,0,30);const gateScale=2.65;entry.scale.set(gateScale,2.45,gateScale);
 for(const q of [-1,1]){
  const x=q*8.35;solid(x*gateScale,30,2.5*gateScale,2.9*gateScale);box(entry,x,.30,0,3.25,.55,3.45,'#b1b9b2');box(entry,x,3.5,0,2.25,6.6,2.55,'#e5e3d9');
  box(entry,x,6.75,0,2.65,.35,2.9,'#536e71');box(entry,x,2.8,1.30,.52,3.8,.10,'#397d83');box(entry,x,1.05,1.38,1.72,.27,.12,'#d4b66b');
@@ -6617,13 +6617,13 @@ box(entry,0,7.18,0,19.4,1.65,2.0,'#365f61');box(entry,0,8.12,0,20.1,.32,2.3,'#e8
 const doorSign=document.createElement('canvas');doorSign.width=1024;doorSign.height=160;const dc=doorSign.getContext('2d');dc.fillStyle='#365f61';dc.fillRect(0,0,1024,160);dc.strokeStyle='#ccae72';dc.lineWidth=4;dc.strokeRect(6,6,1012,148);dc.textAlign='center';dc.textBaseline='middle';dc.fillStyle='#fff3d6';dc.font='bold 90px sans-serif';dc.fillText('ROBOTICS ODYSSEY',512,62,978);dc.font='bold 33px sans-serif';dc.fillText('WELCOME  ·  YICHEN YAO',512,127,960);
 const doorTex=new T.CanvasTexture(doorSign);doorTex.colorSpace=T.SRGBColorSpace;let board=new T.Mesh(new T.PlaneGeometry(18.65,1.58),new T.MeshBasicMaterial({map:doorTex,side:T.DoubleSide}));board.position.set(0,7.18,1.045);entry.add(board);
 for(const x of [-6.0,6.0]){let m=box(entry,x,.06,-.6,3.0,.10,5.4,'#d3d3c9');m.userData.groundLayer=4;flower(x*gateScale,30); }
-const greeter=npc(scene,9.5,39.6,null,true,'business');greeter.scale.setScalar(4.65);greeter.rotation.y=0;
+const greeter=npc(scene,12.5,40.5,null,true,'business');greeter.scale.setScalar(6.2);greeter.rotation.y=0;
 const waveArm=greeter.userData.arms[0];waveArm.rotation.z=-2.45;animated.push(t=>{waveArm.rotation.z=-2.37+.24*Math.sin(t*3.5);waveArm.rotation.x=.15*Math.sin(t*2.3)});
-ring(scene,0,.10,27,2.2,C.teal,.10);bench(-15.8,27);bench(15.8,26,Math.PI);tree(-17.5,28,1.45);tree(17.5,28,1.45);
+ring(scene,0,.10,27,2.2,C.teal,.10);bench(-26,25);bench(26,25,Math.PI);tree(-28,29,1.45);tree(28,29,1.45);
 const companion=roverModel(scene,-7.7,37.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
 const gateStation=station('gate','Meet Yichen',4.9,39.4,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']],greeter.position.x,greeter.position.z);
 gateStation.anchorHeight=greeter.position.y+greeter.scale.y*1.89+.6;gateStation.marker.classList.add('welcome-speech');gateStation.marker.textContent='Hi, I’m Yichen! Welcome to my robotics base.';gateStation.marker.setAttribute('aria-label','Yichen: Hi, I’m Yichen! Welcome to my robotics base.');
-moveDistrict(chunk,0,30,.4,79,.24);
+moveDistrict(chunk,0,30,2,88,.24);
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
 chunk=beginDistrict();
 const dmu=group(scene,-15,0,13),dmuAsset=group(dmu),dmuScale=.56;
@@ -6986,7 +6986,7 @@ for(const st of stations.slice(recStart.stations)){
 for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobbyScale;st.y*=hobbyScale}
 // Intentional connected road graph. Every junction has a shared named node;
 // no automatic shortest-distance spurs, no parallel duplicates, no road behind a building.
-const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
+const roadNodes={entry:[3,100],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
 const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
 curvedRoad([...scaled([roadNodes.entry,roadNodes.eduTop,roadNodes.eduBottom,roadNodes.westJ,[-19,12],[-22,-8],[-24,-23]]),[-52,-46],ringPoint(Math.PI/2)],6.5);
 path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic',[-32,26],'westJ'],4.8);
@@ -7141,7 +7141,7 @@ roadFleet.push([patrolDog('#ccd5d8'),10,.22,2.8,.8],[cartRobot('#69a2ab'),10,.65
 for(let [obj,routeId,phase,speed,lane] of roadFleet){obj.g.scale.setScalar(1.25);patrol(obj,routes[routeId],phase,speed,lane*1.12,.22)}
 for(let [id,phase,speed,alt] of [[0,.09,6.4,5.4],[0,.57,5.6,7.0],[4,.35,5.8,4.8],[5,.77,5.2,6.2],[8,.53,4.8,5.8]]){let fly=drone(scene,0,0);fly.scale.setScalar(1.25);patrol({g:fly},routes[id],phase,speed,0,alt+.4)}
 // Avatar and pathfinding. All world coordinates use x/z; movement is camera-relative.
-const spawnPoint=sitePoint(3.2,85.5);const rover=roverModel(scene,...spawnPoint);rover.scale.setScalar(1.55);rover.position.y=.24;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
+const spawnPoint=sitePoint(3.2,99);const rover=roverModel(scene,...spawnPoint);const roverScale=greeter.scale.y*1.89/1.84;const roverGroundHeight=.07*roverScale;rover.scale.setScalar(roverScale);rover.position.y=roverGroundHeight;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
 const keys=new Set(), visited=new Set();const touchMode=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=760;let joystick={x:0,z:0};let route=[],routeTarget=null,nearest=null,visible=false,pendingStation=null;
 const cell=1.5;const nx=Math.floor((bounds.xmax-bounds.xmin)/cell)+1,nz=Math.floor((bounds.zmax-bounds.zmin)/cell)+1;
 function walkable(x,z){return x>=bounds.xmin+.5&&x<=bounds.xmax-.5&&z>=bounds.zmin+.5&&z<=bounds.zmax-.5&&pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!blockers.some(b=>{let a=b.angle||0,dx=x-b.x,dz=z-b.z;return Math.abs(Math.cos(a)*dx-Math.sin(a)*dz)<b.w/2+.82&&Math.abs(Math.sin(a)*dx+Math.cos(a)*dz)<b.d/2+.82})}
@@ -7200,7 +7200,7 @@ $('start').onclick=()=>{
  angle=defaultAngle;
  pan.set(0,0,0);
  clearRoute();
- player.set(spawnPoint[0],.24,spawnPoint[1]);
+ player.set(spawnPoint[0],roverGroundHeight,spawnPoint[1]);
  rover.rotation.y=0;
  focus.set(player.x,0,player.z-10);
  const aspect=innerWidth/innerHeight;
