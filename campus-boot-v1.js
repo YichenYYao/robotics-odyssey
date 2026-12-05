@@ -7300,6 +7300,9 @@ function moveStick(e){let r=stick.getBoundingClientRect(),dx=(e.clientX-r.left-r
 stick.addEventListener('pointerdown',e=>{if(stickId!==null)return;e.preventDefault();stickId=e.pointerId;stick.setPointerCapture(stickId);clearRoute();moveStick(e)});
 stick.addEventListener('pointermove',e=>{if(stickId===e.pointerId)moveStick(e)});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(event,e=>{if(stickId===e.pointerId)resetStick()});
+$('rotateL').onclick=()=>angle-=Math.PI/4;$('rotateR').onclick=()=>angle+=Math.PI/4;
+$('zoomIn').onclick=()=>setZoom(zoom-4);$('zoomOut').onclick=()=>setZoom(zoom+7);
+$('resetCam').onclick=()=>{if(framedSkill){frameSkills(framedSkill);return}overheadView();angle=defaultAngle;pan.set(0,0,0);setZoom(35)};
 function setZoom(z){zoom=Math.max(10,Math.min(330,z));resize()}
 function resize(){let w=innerWidth,h=innerHeight,aspect=w/h;let actual=zoom*narrowViewportScale(aspect);viewHalfHeight=actual;if(camera.isPerspectiveCamera){camera.aspect=aspect;camera.fov=T.MathUtils.radToDeg(2*Math.atan(actual/Math.hypot(cameraDistance,cameraHeight-cameraTargetY)))}else{camera.left=-actual*aspect;camera.right=actual*aspect;camera.top=actual;camera.bottom=-actual}camera.updateProjectionMatrix();renderer.setSize(w,h);updateCamera()}function resizeViewport(){if(framedSkill)frameSkills(framedSkill);else resize()}window.addEventListener('resize',resizeViewport);window.visualViewport?.addEventListener('resize',resizeViewport);
 function updateCamera(){let x=focus.x+pan.x,z=focus.z+pan.z;camera.position.set(x+Math.sin(angle)*cameraDistance,cameraHeight,z+Math.cos(angle)*cameraDistance);camera.lookAt(x,cameraTargetY,z);camera.updateMatrixWorld()}
