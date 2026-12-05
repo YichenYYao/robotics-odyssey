@@ -6553,7 +6553,13 @@ function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,
 // while staggering eastern and western districts. The recreation park remains rigid.
 function geoWarp(x,z){const k=T.MathUtils.smoothstep(z,-125,-90),xx=x+19*(1-k)+k*(12*Math.sin((z+27)/38)+.14*z+8*Math.sin(x/36)*Math.cos(z/64)),zz=z-4*(1-k)+k*(.21*x+10*Math.sin((x+23)/47)+5*Math.sin(z/35)*Math.sin(x/58));return [xx,zz]}
 function sitePoint(x,z){return geoWarp(x,z).map(v=>v*S)}
-const [parkX,parkZ]=sitePoint(57,-109);
+const [oldParkX,oldParkZ]=sitePoint(57,-109);
+const parkX=oldParkX+5,parkZ=oldParkZ+49;
+const skillOffset=[31,28];
+const shiftSkills=([x,z])=>[x+skillOffset[0],z+skillOffset[1]];
+const [skillX,skillZ]=shiftSkills(sitePoint(-103,-102));
+const [squareX,squareZ]=[-36,-98];
+const ringPoint=a=>[squareX+53*Math.cos(a),squareZ+47*Math.sin(a)];
 const hobbyPlot=([x,z])=>[parkX+x*.64*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-91,-151],[-68,-127],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
@@ -6562,7 +6568,7 @@ const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:scaled([[-126,19],[-104,23],[-86,22],[-49,20],[-27,17],[-21,-12],[-20,-41],[-42,-53],[-59,-60],[-80,-57],[-119,-42],[-128,-3]]),label:[-105,17]},
- {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-162,-70],[-135,-70],[-102,-73],[-45,-73],[-43,-88],[-74,-144],[-124,-155],[-186,-165],[-192,-149],[-181,-107]]),label:[-104,-132]},
+ {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-162,-70],[-135,-70],[-102,-73],[-45,-73],[-43,-88],[-74,-144],[-124,-155],[-186,-165],[-192,-149],[-181,-107]] ).map(shiftSkills),worldLabel:shiftSkills(sitePoint(-104,-132))},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[60,-137],[71,-166],[58,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),worldLabel:hobbyPlot([23,-137])}
 ];
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
@@ -6592,8 +6598,8 @@ function paintRoads(){
  }});
 }
 function beginDistrict(){return {objects:scene.children.length,blockers:blockers.length,stations:stations.length}}
-function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1,worldAngle){
- const [wx,wz]=sitePoint(x,z),[tx,tz]=sitePoint(x+Math.sin(angle),z+Math.cos(angle));angle=worldAngle??Math.atan2(tx-wx,tz-wz);x=wx;z=wz;const items=scene.children.slice(begin.objects),root=group(scene,x,0,z),inner=group(root,-ox,0,-oz);root.rotation.y=angle;root.scale.setScalar(scale);root.userData.stage=level;for(let item of items)inner.add(item);
+function moveDistrict(begin,ox,oz,x,z,angle=0,level=0,scale=1,worldAngle,offset=[0,0]){
+ const [wx,wz]=sitePoint(x,z),[tx,tz]=sitePoint(x+Math.sin(angle),z+Math.cos(angle));angle=worldAngle??Math.atan2(tx-wx,tz-wz);x=wx+offset[0];z=wz+offset[1];const items=scene.children.slice(begin.objects),root=group(scene,x,0,z),inner=group(root,-ox,0,-oz);root.rotation.y=angle;root.scale.setScalar(scale);root.userData.stage=level;for(let item of items)inner.add(item);
  const convert=(px,pz)=>[x+scale*(Math.cos(angle)*(px-ox)+Math.sin(angle)*(pz-oz)),z+scale*(-Math.sin(angle)*(px-ox)+Math.cos(angle)*(pz-oz))];
  for(let b of blockers.slice(begin.blockers)){[b.x,b.z]=convert(b.x,b.z);b.angle=(b.angle||0)+angle;b.w*=scale;b.d*=scale}
  for(let s of stations.slice(begin.stations)){[s.x,s.z]=convert(s.x,s.z);[s.anchorX,s.anchorZ]=convert(s.anchorX,s.anchorZ);s.stage=level}
@@ -6757,7 +6763,7 @@ if(skillsCampus){
 }
 const workshopStation=station('skills','Skills Workshop',16,-6,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-6);
 workshopStation.anchorHeight=4.5;
-moveDistrict(chunk,16,-39,-103,-102,.10,2,1.52,-.197);
+moveDistrict(chunk,16,-39,-103,-102,.10,2,1.52,-.197,skillOffset);
 const skillsCenter=workshop.getWorldPosition(new T.Vector3());
 const skillsRight=workshop.localToWorld(new T.Vector3(1,0,0)).sub(skillsCenter);
 const skillsAzimuth=Math.atan2(-skillsRight.z,skillsRight.x)+.10;
@@ -6982,21 +6988,29 @@ for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobb
 // no automatic shortest-distance spurs, no parallel duplicates, no road behind a building.
 const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
 const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
-path(['entry','eduTop','eduBottom','westJ',[-19,12],[-22,-8],[-24,-23],'center','lower',[14,-70],[37,-78],[56,-82],'parkApproach'],6);
+curvedRoad([...scaled([roadNodes.entry,roadNodes.eduTop,roadNodes.eduBottom,roadNodes.westJ,[-19,12],[-22,-8],[-24,-23]]),[-52,-46],ringPoint(Math.PI/2)],6.5);
 path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic'],4.8);
 path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
 path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
 path(['westJ','westAcademic',[-40.70,15.62],[-47.99,10.25],[-84.43,32.39],[-101.63,33.89],[-114.87,21.50],'westFar'],5);
 path(['westFar',[-99.12,-2.59],[-66.48,-18.65],[-46.93,-30.45],[-35.56,-40.26],[-28,-51]],5);
 // Skills loop joins the industrial western perimeter instead of mirroring the arena.
-path(['lower',[-28,-51],[-52,-63],[-71,-67],[-94,-67],[-109,-67],[-128,-65],[-126,-46],[-120.65,-25.61],'westFar'],4.8);
+const skillRoadPoint=([x,z])=>[skillX+Math.cos(-.197)*x+Math.sin(-.197)*z,skillZ-Math.sin(-.197)*x+Math.cos(-.197)*z];
+const skillRing=[[-101,-46],[-91,-64],[-42,-66],[35,-65],[87,-61],[99,-43],[100,25],[91,54],[48,61],[-36,61],[-85,54],[-101,35]];
+curvedRoad([...skillRing,skillRing[0]].map(skillRoadPoint),5.6);
 // The southeast road follows the green edge of the central square.
-path(['lower',[16,-60],[42,-57],[65,-49],[85,-44],'eastJ'],5.3);
+curvedRoad([ringPoint(0),[45,-86],[95,-65],sitePoint(85,-44),sitePoint(...roadNodes.eastJ)],6);
 const parkFront=hobbyPlot([0,-125.2]),parkRear=hobbyPlot([-15,-198]);
-curvedRoad([sitePoint(...roadNodes.parkApproach),parkFront],5.1);
+curvedRoad([ringPoint(-Math.PI*.31),[16,-144],[48,-128],[83,-113],parkFront],5.4);
 curvedRoad([parkFront,...[[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194]].map(hobbyPlot),parkRear],4.6);
 curvedRoad([parkRear,...[[25,-200],[55,-192],[72,-172],[71,-145],[49,-132],[23,-129]].map(hobbyPlot),parkFront],4.6);
 path(['eastFar','eastJ'],5);
+routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
+curvedRoad([sitePoint(-28,-51),ringPoint(Math.PI)],5.3);
+curvedRoad([skillRoadPoint(skillRing[7]),[-93,-151],ringPoint(-Math.PI*.70)],5.5);
+curvedRoad([skillRoadPoint(skillRing[11]),[skillX-100,skillZ+78],sitePoint(...roadNodes.westFar)],5.3);
+curvedRoad([skillRoadPoint(skillRing[5]),[-50,-197],[12,-177],hobbyPlot([-68,-151])],5.2);
+curvedRoad([hobbyPlot([72,-172]),[213,-143],[221,-97],[211,-47],sitePoint(...roadNodes.eastJ)],5.5);
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
 for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
  const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
@@ -7043,38 +7057,54 @@ const [shoreX,shoreZ]=sitePoint(22,10),[deckX,deckZ]=sitePoint(25,10);
 let shoreDeck=group(scene,deckX,.12,deckZ);shoreDeck.rotation.y=Math.atan2(shoreX-deckX,shoreZ-deckZ)-Math.PI/2;
 box(shoreDeck,0,.2,0,6.5,.34,3.8,'#ab9375');for(let i=0;i<10;i++)box(shoreDeck,-2.95+i*.65,.39,0,.60,.05,3.6,'#c6ab84');for(let x of [-3,3])for(let z of [-1.7,1.7])rod(shoreDeck,[x,.37,z],[x,1.36,z],.07,C.dark);for(let z of [-1.7,1.7])rod(shoreDeck,[-3,1.25,z],[3,1.25,z],.04,C.dark);localBench(shoreDeck,0,.5,0);siteLabel(shoreDeck,'LAKE VIEW',0,2.4,5.5);
 for(let i=0;i<pond.length;i++){let [x,z]=pond[i],dx=x-lakeX,dz=z-lakeZ,n=Math.hypot(dx,dz);for(let j=0;j<3;j++){let t=i*3+j,px=x+dx/n*(.40+j*.3)+Math.sin(t*3.1)*.8,pz=z+dz/n*(.40+j*.3)+Math.cos(t*2.6)*.8;ball(scene,px,.23,pz,.35+.17*(j%2),.26,.34,'#8a9084');for(let q=0;q<3;q++)rod(scene,[px+.13*q,.12,pz],[px+.2*q,.65+q*.13,pz+.03],.025,'#6d8652')}}
+const lakeStar=Array.from({length:10},(_,i)=>{
+ const a=i*Math.PI/5-Math.PI/2,r=i%2?2.6:5.8;
+ return [lakeX+Math.cos(a)*r,lakeZ+Math.sin(a)*r];
+});
+terrainPoly(lakeStar,.058,'#d7e7df',4.5);
 const fount=group(scene,lakeX,0,lakeZ);disk(fount,0,0,2.3,'#7c9bac',.07);cyl(fount,0,.38,0,.48,.66,'#92a6ab');let jets=[];for(let i=0;i<10;i++){let a=i*Math.PI*.2,g=group(fount);for(let j=0;j<7;j++){let u=j/6;ball(g,Math.cos(a)*u*1.7,.72+2.2*Math.sin(Math.PI*u),Math.sin(a)*u*1.7,.08,.11,.08,'#c8edf1')}jets.push(g)}animated.push(t=>{jets.forEach((g,i)=>g.scale.y=.85+.15*Math.sin(t*1.5+i));});
 for(let i=0;i<9;i++){let a=i*2.4,r=4+i*.6,x=lakeX+Math.sin(a)*r,z=lakeZ+Math.cos(a)*r;if(pointIn(x,z,water)){disk(scene,x,z,.47,'#628e58',.061);if(i%3===0)ball(scene,x,.13,z,.13,.09,.13,'#f4c7c1')}}
 // The commons sits just south of the lake, between the surrounding districts.
-const [squareX,squareZ]=sitePoint(9,-35);
-const squareOutline=Array.from({length:56},(_,i)=>{
- const a=i*Math.PI/28,r=1+.045*Math.sin(a*3+.9)+.027*Math.cos(a*5);
- return [squareX+37*r*Math.cos(a),squareZ+33*r*Math.sin(a)];
-});
+const squareOutline=Array.from({length:96},(_,i)=>[squareX+47*Math.cos(i*Math.PI/48),squareZ+41*Math.sin(i*Math.PI/48)]);
 const insetSquare=k=>squareOutline.map(([x,z])=>[squareX+(x-squareX)*k,squareZ+(z-squareZ)*k]);
-terrainPoly(squareOutline,.055,'#b3b7a8',5.8);
-terrainPoly(insetSquare(.965),.065,'#d6d1be',6);
-terrainPoly(insetSquare(.60),.071,'#ded9c9',6.05);
+terrainPoly(squareOutline,.055,'#aeb5a0',5.8);
+terrainPoly(insetSquare(.97),.068,'#dcd5c1',6);
+terrainPoly(insetSquare(.70),.078,'#e6dfce',6.08);
 const square=group(scene,squareX,0,squareZ);
-for(const radius of [18,25,29]){
- const band=new T.Mesh(new T.RingGeometry(radius,radius+.19,64),mat('#b1ad9e'));
- band.rotation.x=-Math.PI/2;band.position.y=.082;band.receiveShadow=true;band.userData.groundLayer=6.15;square.add(band);
+for(const r of [22,29,36]){
+ const band=new T.Mesh(new T.RingGeometry(r,r+.27,80),mat('#b5ab98'));
+ band.rotation.x=-Math.PI/2;band.position.y=.091;band.receiveShadow=true;band.userData.groundLayer=6.15;square.add(band);
 }
-disk(square,0,0,11.3,'#a8aaa0',.095);
-disk(square,0,0,10.4,'#739bac',.11);
-disk(square,0,0,4.6,'#c2c8bd',.13);
-cyl(square,0,.73,0,4,1.35,'#dad4c1');
-const centerpiece=arm(square,0,0);
-centerpiece.position.y=1.42;centerpiece.scale.setScalar(7.3);
-solid(squareX,squareZ,21,21);
-for(const [x,z,r] of [[-24,-13,3.5],[17,-22,3.6],[26,6,3.65],[-14,23,3.25]]){
- disk(square,x,z,r,'#a4b386',.105);
- localTree(square,x,z,2.35);
- localBench(square,x-2.8,z+2.6,.42);
- solid(squareX+x,squareZ+z,1.8,1.8);
+disk(square,0,0,16.3,'#a09d90',.11);
+disk(square,0,0,15.4,'#7c9ca6',.12);
+for(const [r,h,y,color] of [[10,1.2,.67,'#b1a899'],[8,1.2,1.87,'#d9d0ba'],[6.1,1.15,3.05,'#b5a991'],[4.7,2.0,4.62,'#303e43']]){
+ cyl(square,0,y,0,r,h,color);
 }
-for(const [x,z,yaw] of [[-7,-30,.20],[14,23,-.48],[-24,8,1.45],[27,-11,-.8]]){
- localBench(square,x,z,yaw);localBench(square,x+2.8*Math.cos(yaw),z-2.8*Math.sin(yaw),yaw);
+const monument=group(square);
+const bronze='#b58839',highlight='#d0aa5d',steel='#334344';
+const shoulder=[0,23,0],elbow=[6.6,34,-2.1],wrist=[14.8,30,-3.4];
+rod(monument,[0,5.3,0],shoulder,2.95,bronze);
+for(let i=0;i<10;i++){
+ const a=i*Math.PI/5,x=Math.cos(a)*2.95,z=Math.sin(a)*2.95;
+ rod(monument,[x,7,z],[x,20.8,z],.19,highlight);
+}
+for(const y of [6.1,8.1,20.8,22.3])cyl(monument,0,y,0,3.38,.42,steel);
+rod(monument,shoulder,elbow,2.7,bronze);
+rod(monument,elbow,wrist,2.3,bronze);
+for(const [x,y,z] of [shoulder,elbow,wrist]){
+ ball(monument,x,y,z,3.25,3.25,3.15,steel);
+ const cap=cyl(monument,x,y,z+2.65,1.72,.82,highlight);
+ cap.rotation.x=Math.PI/2;
+}
+rod(monument,wrist,[16.2,25,-3.4],1.35,highlight);
+for(const z of [-4.8,-2])rod(monument,[16.2,25,z],[16.65,22.7,z],.60,steel);
+solid(squareX,squareZ,27,25);
+for(const a of [.69,1.15,2.03,2.53,3.87,4.34,5.15,5.78]){
+ const x=39*Math.cos(a),z=32*Math.sin(a);
+ disk(square,x,z,3.5,'#a1b083',.105);
+ localTree(square,x,z,2.55);
+ localBench(square,x*.87,z*.87,-a+Math.PI/2);
+ solid(squareX+x,squareZ+z,1.7,1.7);
 }
 // Nature in the inter-district spaces, not a uniform border. Keep all paths and facilities clear.
 let seed=815;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
