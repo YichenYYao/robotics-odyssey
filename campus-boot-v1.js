@@ -6120,7 +6120,8 @@ const buildResearch=(()=>{
 // Original interactive research exhibits. All animations are explanatory, not replayed solver output.
 function buildResearch(ctx) {
  const {T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated}=ctx;
- const a=.24, scale=1.67, co=Math.cos(a),si=Math.sin(a), dark='#263c49', white='#f1f3ed', steel='#71828b';
+ const {angle:a,scale,sites}=ctx.researchLayout;
+ const co=Math.cos(a),si=Math.sin(a), dark='#263c49', white='#f1f3ed', steel='#71828b';
  const b=(g,x,y,z,w,h,d,c)=>box(g,x,y,z,w,h,d,c);
  const floor=(g,x,z,w,d,c,y=.18)=>{let m=b(g,x,y,z,w,.07,d,c);m.userData.cpuGround=6.14+y/10;m.castShadow=false;return m};
  const stripe=(g,x,z,w,d,c)=>floor(g,x,z,w,d,c,.25);
@@ -6176,7 +6177,7 @@ function buildResearch(ctx) {
  function line(g,x,z,x2,z2,c,y=.32){let m=b(g,(x+x2)/2,y,(z+z2)/2,Math.hypot(x2-x,z2-z),.045,.11,c);m.rotation.y=-Math.atan2(z2-z,x2-x);return m}
  function bed(g,x,z){b(g,x,.48,z,1.95,.46,3.2,'#b8c3c9');b(g,x,.78,z,1.72,.24,2.9,'#416992');b(g,x,.95,z-1,1.48,.22,.6,'#e7e9e3');for(let s of [-1,1])b(g,x+s*.95,.93,z,.07,.35,2.25,'#a4b2bb')}
  // 01: largest exhibit, real references from the user's experiments.
- const sim=shell('lab','Multi-Robot Systems & Large Models',271,29,43,34,'#428d78','MULTI-ROBOT SYSTEMS & LARGE MODELS','01  ·  ISAAC SIM / VISION-LANGUAGE REASONING','A multi-robot and large-model simulation research center inspired by my NVIDIA Isaac Sim / Infinigen environments. The 3D campus scenes and monitor visuals are explanatory recreations, not actual simulator footage.',[
+ const sim=shell('lab','Multi-Robot Systems & Large Models',...sites.lab,'#428d78','MULTI-ROBOT SYSTEMS & LARGE MODELS','01  ·  ISAAC SIM / VISION-LANGUAGE REASONING','A multi-robot and large-model simulation research center inspired by my NVIDIA Isaac Sim / Infinigen environments. The 3D campus scenes and monitor visuals are explanatory recreations, not actual simulator footage.',[
  ['Simulation pipeline','Residential interiors, hospital and outdoor disaster environments; heterogeneous Go2, Spot, H1 and Nova Carter robots, with RGB and depth sensor observations.'],
  ['Distributed causal memory','Compare each robot’s local belief against world truth after changes such as a blocked area or moved object. A robot that has not observed an event can retain stale information.'],
  ['Large-model research','Scenario generation, multimodal episode collection, GPU-aware scheduling, and ongoing vision-language model / event-memory experiments. A single researcher operates the simulation control station.'],
@@ -6217,7 +6218,7 @@ function buildResearch(ctx) {
  plate(sg,'FLOOD / FIRE SCENARIOS',11,14.1,16);
 
  // 02: an original, stylized humanoid reach–avoid arena.
- const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',134,26,40,32,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
+ const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',...sites.pursuit,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
  ['Hidden types and beliefs','One attacker has the hidden key; the defender reasons about its identity while protecting the objective.'],
  ['Research methods','Bayesian belief updates, Monte Carlo counterfactual regret minimization (MCCFR), neural policy approximation, and information-set tree search (PUCT/UCB).'],
  ['Research data','Training samples are used in the policy approximation workflow.']]);
@@ -6275,7 +6276,7 @@ function buildResearch(ctx) {
  });
  plate(pg,'OPEN ARENA',-6,10,12);
  // 03: one combined human–multi-agent exhibit, with both publications independently accessible.
- const ht=shell('coupled','Human–Autonomy Teaming',362,68,40,32,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
+ const ht=shell('coupled','Human–Autonomy Teaming',...sites.coupled,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
  ['Coupled constraints · IEEE CDC 2025','Local neighbor communication and human response functions; globally coupled chance constraints are reformulated into local constraints for distributed resource allocation.'],
  ['Human preference uncertainty · IEEE L-CSS 2025','Decision field theory and maximum likelihood estimation; preference uncertainty is incorporated using a polyhedral inner approximation and decentralized saddle-point approach.'],
  ['Human-subject study','Eight participants performed 40 trials each (320 total). The five evaluated attributes were energy, safety, intelligence, reliability and pace. Peak individual prediction accuracy was 79.3%.'],
@@ -6353,7 +6354,7 @@ function buildResearch(ctx) {
    plate(hg,'ROBOTIC WORKCELL '+(i+1),12.1,z+3.1,9);
  }
  // 04: wide underwater cutaway with six distinct autonomous underwater vehicles.
- const fl=shell('flocking','Multi-Robot Systems',268,139,40,44,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
+ const fl=shell('flocking','Multi-Robot Systems',...sites.flocking,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
  ['Acoustic sensing','Doppler-based relative motion cues for decentralized collective motion, alignment and separation.'],
  ['Underwater demonstration','Six AUVs swim in formation over a cutaway seabed. Expanding sonar wave rings illustrate acoustic signals and distinct sensing ranges, not a numerical simulation of underwater propagation.']]);
  const fg=fl.g;plot(fg,0,2,-20.9,30,2.8,'ACOUSTIC / RELATIVE MOTION',['ALIGNMENT','SEPARATION','COHESION'],(i,p)=>.4+((i+p)%6)*.08,['#77c5b7','#d9bc7c','#90b4db']);
@@ -6575,24 +6576,17 @@ const ringPoint=a=>[squareX+53*Math.cos(a),squareZ+47*Math.sin(a)];
 const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
-// Round the land boundary while retaining the concave gaps between districts.
-function roundedOutline(points){
- for(let pass=0;pass<2;pass++){
-  points=points.flatMap(([x,z],i)=>{
-   const [nx,nz]=points[(i+1)%points.length];
-   return [[x+(nx-x)*.25,z+(nz-z)*.25],[x+(nx-x)*.75,z+(nz-z)*.75]];
-  });
- }
- return points;
-}
+const researchLayout={angle:.24,scale:1.67,sites:{
+ lab:[271,29,43,34],pursuit:[134,26,40,32],coupled:[362,68,40,32],flocking:[268,139,40,44]
+}};
+const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
+ const {angle,scale}=researchLayout;
+ const co=Math.cos(angle),si=Math.sin(angle);
+ return [-w/2,w/2].flatMap(u=>[-d/2,d/2].map(v=>[x+scale*(co*u+si*v),z+scale*(-si*u+co*v)]));
+});
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:roundedOutline([
-  [90,-3],[112,-12],[159,-15],[176,5],[198,8],[222,5],[246,-7],[282,-15],[305,-16],
-  [315,17],[351,23],[390,25],[407,52],[411,89],[389,109],[350,113],[318,130],
-  [319,164],[304,181],[273,192],[237,192],[222,174],[215,134],[219,102],[209,74],
-  [180,60],[147,64],[105,68],[91,48],[86,25]
- ]),worldLabel:[348,122]},
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[348,122]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[
   [-67,0],[-64,-20],[-51,-32],[-34,-31],[-22,-26],[-8,-33],[9,-34],[23,-27],[38,-33],[53,-31],[65,-22],[68,-7],
@@ -6651,7 +6645,7 @@ ring(scene,0,.10,27,2.2,C.teal,.10);bench(-38,24);bench(38,24,Math.PI);tree(-39,
 const companion=roverModel(scene,-7.7,37.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
 const gateStation=station('gate','Meet Yichen',4.9,39.4,C.teal,'Welcome to my robotics research base. Explore the campus from education to research, internships and engineering skills.',[['Yichen Yao','Ph.D. student in Electrical and Computer Engineering at George Mason University. My work focuses on autonomous decision-making, distributed control and multi-agent systems.']],greeter.position.x,greeter.position.z);
 gateStation.anchorHeight=greeter.position.y+greeter.scale.y*1.98;gateStation.marker.classList.add('welcome-speech');gateStation.marker.textContent='Hi, I’m Yichen! Welcome to my robotics base.';gateStation.marker.setAttribute('aria-label','Yichen: Hi, I’m Yichen! Welcome to my robotics base.');
-moveDistrict(chunk,0,30,2,92,.24);
+moveDistrict(chunk,0,30,2,105,.24);
 scene.updateMatrixWorld(true);
 const welcomeSilhouettes=[new T.Box3().setFromObject(greeter,true),new T.Box3().setFromObject(entry,true)];
 // Two generously sized academic campuses. Landmark sign, paved approach and courtyard form one cohesive DMU site.
@@ -6713,7 +6707,7 @@ const gmuStation=station('gmu','George Mason University',106.46870331,183.442385
 gmuStation.stage=0;gmuStation.anchorHeight=.15;gmuStation.anchorX-=19;gmuStation.anchorZ+=9;
 const masonYichen=npc(scene,101.4,180.2,null,true,'mason');masonYichen.scale.setScalar(3.35);masonYichen.rotation.y=.24;
 // Research campus: six independently placed, interactive 3D exhibits.
-buildResearch({T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated});
+buildResearch({researchLayout,T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated});
 // Industrial district.
 chunk=beginDistrict();
 // Dedicated warehouse site; 44 x 30 m, open front and structural roof cutaway.
@@ -7027,12 +7021,12 @@ for(const st of stations.slice(recStart.stations)){
 for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobbyScale;st.y*=hobbyScale}
 // Intentional connected road graph. Every junction has a shared named node;
 // no automatic shortest-distance spurs, no parallel duplicates, no road behind a building.
-const roadNodes={entry:[3,100],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
+const roadNodes={entry:[2,114],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
 const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
 curvedRoad([...scaled([roadNodes.entry,roadNodes.eduTop,roadNodes.eduBottom,roadNodes.westJ,[-19,12],[-22,-8],[-24,-23]]),[-52,-46],ringPoint(Math.PI/2)],6.5);
 path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic',[-32,26],'westJ'],4.8);
 path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
-path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
+curvedRoad([...scaled([roadNodes.eduBottom,roadNodes.eastAcademic,[47,26]]),[154,89],[172,76],[185,56],[197,36],sitePoint(...roadNodes.eastFar)],5);
 const westIndustry=[-270,-72],askmaeOuterBend=[-282,-140],skillAccess=[-171,-147],upperJunction=[-88,-153];
 const eastMainJunction=[95,-65],eastResearch=sitePoint(...roadNodes.eastJ);
 curvedRoad([sitePoint(-72,45),[-147,27],[-183,8],[-230,-27],westIndustry,[-286,-106],askmaeOuterBend,[-253,-155],[-213,-154],skillAccess],5.8);
@@ -7045,7 +7039,6 @@ path(['eastFar','eastJ'],5);
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
 curvedRoad([askmaeOuterBend,[-303,-169],[-311,-207],[-307,-246],[-282,-291],[-231,-310],[-177,-312],[-126,-294],[-96,-255],[-82,-218],[-78,-193]],5.7);
 routes.at(-1).omitStartCap=true;
-curvedRoad([sitePoint(...roadNodes.eastFar),[211,45],[221,60],[228,70]],4,'path');
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
 for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
  const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
@@ -7219,7 +7212,7 @@ roadFleet.push([patrolDog('#ccd5d8'),10,.22,2.8,.8],[cartRobot('#69a2ab'),10,.65
 for(let [obj,routeId,phase,speed,lane] of roadFleet){obj.g.scale.setScalar(1.25);patrol(obj,routes[routeId],phase,speed,lane*1.12,.22)}
 for(let [id,phase,speed,alt] of [[0,.09,6.4,5.4],[0,.57,5.6,7.0],[4,.35,5.8,4.8],[5,.77,5.2,6.2],[8,.53,4.8,5.8]]){let fly=drone(scene,0,0);fly.scale.setScalar(1.25);patrol({g:fly},routes[id],phase,speed,0,alt+.4)}
 // Avatar and pathfinding. All world coordinates use x/z; movement is camera-relative.
-const spawnPoint=sitePoint(3.2,99);const rover=roverModel(scene,...spawnPoint);const roverScale=6.55;const roverGroundHeight=.07*roverScale;rover.scale.setScalar(roverScale);rover.position.y=roverGroundHeight;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
+const spawnPoint=sitePoint(2,111);const rover=roverModel(scene,...spawnPoint);const roverScale=6.55;const roverGroundHeight=.07*roverScale;rover.scale.setScalar(roverScale);rover.position.y=roverGroundHeight;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
 const keys=new Set(), visited=new Set();const touchMode=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=760;let joystick={x:0,z:0};let route=[],routeTarget=null,nearest=null,visible=false,pendingStation=null;
 const cell=1.5;const nx=Math.floor((bounds.xmax-bounds.xmin)/cell)+1,nz=Math.floor((bounds.zmax-bounds.zmin)/cell)+1;
 function walkable(x,z){return x>=bounds.xmin+.5&&x<=bounds.xmax-.5&&z>=bounds.zmin+.5&&z<=bounds.zmax-.5&&pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!blockers.some(b=>{let a=b.angle||0,dx=x-b.x,dz=z-b.z;return Math.abs(Math.cos(a)*dx-Math.sin(a)*dz)<b.w/2+.82&&Math.abs(Math.sin(a)*dx+Math.cos(a)*dz)<b.d/2+.82})}
