@@ -82,6 +82,8 @@ button:active{transform:scale(.97)}
 .resume-link{position:absolute;top:calc(18px + var(--sat));left:calc(18px + var(--sal));padding:10px 14px;font-size:13px;font-weight:650;text-decoration:none}
 .resume-link:hover{background:#fff}
 @media(max-width:760px),(pointer:coarse){.resume-link{top:calc(9px + var(--sat));left:calc(8px + var(--sal));display:grid;place-items:center;min-height:47px}}
+.sign.welcome-speech{transform:translate(-50%,-100%)}
+.sign.welcome-speech:after{left:50%}
 </style>
 
 </head><body>
@@ -101,5 +103,5 @@ setTimeout(()=>{if(!window.worldReady)document.getElementById('loader').textCont
 setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startup is taking too long'})},30000);
 </script>
 <script defer src="./skills-campus.js?v=5"></script>
-<script defer src="./campus-boot-v1.js?v=research-layout-1" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
+<script defer src="./campus-boot-v1.js?v=research-and-gates-1" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
 </body></html>
