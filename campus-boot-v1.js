@@ -6564,19 +6564,20 @@ const [squareX,squareZ]=[-36,-98];
 const ringPoint=a=>[squareX+53*Math.cos(a),squareZ+47*Math.sin(a)];
 const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
-const campus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
-Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
+const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:scaled([[32,28],[55,38],[98,31],[116,9],[109,-24],[87,-36],[44,-29],[30,-8]]),label:[93,23]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
- {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:scaled([[-162,-70],[-135,-70],[-102,-73],[-45,-73],[-43,-88],[-74,-144],[-124,-155],[-186,-165],[-192,-149],[-181,-107]] ).map(shiftSkills),worldLabel:shiftSkills(sitePoint(-104,-132))},
+ {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[
+  [-67,0],[-64,-20],[-51,-32],[-34,-31],[-22,-26],[-8,-33],[9,-34],[23,-27],[38,-33],[53,-31],[65,-22],[68,-7],
+  [62,7],[67,19],[59,31],[44,37],[27,36],[13,33],[-2,39],[-18,37],[-32,33],[-45,38],[-59,33],[-66,20],[-62,10]
+ ].map(([x,z])=>[skillX+1.52*(Math.cos(-.197)*x+Math.sin(-.197)*z),skillZ+1.52*(-Math.sin(-.197)*x+Math.cos(-.197)*z)]),worldLabel:[skillX,skillZ-12]},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[57,-137],[66,-166],[53,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),worldLabel:hobbyPlot([23,-137])}
 ];
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
 function terrainPoly(poly,y,color,layer=0){let shape=new T.Shape();poly.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);let m=new T.Mesh(g,mat(color));m.position.y=y;m.receiveShadow=true;m.userData.groundLayer=layer;scene.add(m);return m}
 terrainPoly([[-650,-650],[650,-650],[650,650],[-650,650]],-.06,'#8ba679',-1);
-terrainPoly(campus,-.025,C.grass,0);
 for(const d of districts){const m=terrainPoly(d.poly,.002,d.color,1);m.userData.stage=d.stage;}
 const pond=[[17,48],[36,61],[53,62],[70,62],[77,47],[74,30],[72,12],[65,-16],[57,-37],[37,-45],[15,-40],[0,-29],[-11,-15],[-13,4],[-9,17],[1,32]];
 terrainPoly(pond,.016,'#527f95',2);
@@ -6733,11 +6734,20 @@ chunk=beginDistrict();
 const workshop=group(scene,16,0,-39);
 const skillsCampus=window.skillsCampus;
 if(skillsCampus){
- box(workshop,0,.075,0,117,.08,4.7,'#bfc7b7');
- box(workshop,0,.075,30.5,117,.08,4.7,'#bfc7b7');
- for(const x of [-44,0,44]){
-  box(workshop,x,.075,15.25,4.7,.08,31,'#bfc7b7');
-  box(workshop,x,.075,-2.5,4.7,.08,6,'#bfc7b7');
+ // Curved walkways connect the labs without tracing a rectangular perimeter.
+ function workshopPath(points,width=4.7){
+  const curve=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)));
+  const left=[],right=[];
+  for(let i=0;i<=36;i++){
+   const p=curve.getPoint(i/36),t=curve.getTangent(i/36),half=width/2;
+   left.push([p.x-t.z*half,p.z+t.x*half]);right.push([p.x+t.z*half,p.z-t.x*half]);
+  }
+  workshop.add(terrainPoly(left.concat(right.reverse()),.115,'#bfc7b7',3.7));
+ }
+ workshopPath([[-54,0],[-44,0],[-22,-4],[0,-2],[20,3],[44,1],[55,-2]]);
+ workshopPath([[-51,29],[-44,28],[-23,32],[0,30],[20,27],[44,30],[54,27]]);
+ for(const [x,offset] of [[-44,-4],[0,5],[44,4]]){
+  workshopPath([[x,-6],[x,x===0?-2:0],[x+offset,12],[x+offset,21],[x,x===-44?28:30]]);
  }
  for(const x of [-22,22])for(const z of [-17,17]){
   box(workshop,x,.22,z,8,.32,14,'#829b7e');
@@ -7101,6 +7111,42 @@ for(const a of [.69,1.15,2.03,2.53,3.87,4.34,5.15,5.78]){
  localBench(square,x*.87,z*.87,-a+Math.PI/2);
  solid(squareX+x,squareZ+z,1.7,1.7);
 }
+// Enclose the latest roads, districts, and exhibit footprints with a grass verge.
+function campusBoundary(points,verge=12){
+ const sorted=points.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ function half(list){
+  const edge=[];
+  for(const p of list){
+   while(edge.length>1&&cross(edge.at(-2),edge.at(-1),p)<=0)edge.pop();
+   edge.push(p);
+  }
+  return edge.slice(0,-1);
+ }
+ const hull=half(sorted).concat(half(sorted.reverse()));
+ // An offset hull rounds the corners while keeping the full verge outside the sites.
+ const padded=hull.flatMap(([x,z])=>Array.from({length:16},(_,i)=>{
+  const theta=i*Math.PI/8;
+  return [x+verge*Math.cos(theta),z+verge*Math.sin(theta)];
+ })).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ return half(padded).concat(half(padded.reverse()));
+}
+const campus=campusBoundary([
+ ...originalCampus,...districts.flatMap(d=>d.poly),...routes.flatMap(r=>r.points),
+ ...pond,...squareOutline,...stations.map(s=>[s.x,s.z]),
+ ...blockers.flatMap(({x,z,w,d,angle=0})=>[-1,1].flatMap(a=>[-1,1].map(b=>[
+  x+a*w/2*Math.cos(angle)+b*d/2*Math.sin(angle),
+  z-a*w/2*Math.sin(angle)+b*d/2*Math.cos(angle)
+ ])))
+]);
+Object.assign(bounds,{
+ xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),
+ xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),
+ zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),
+ zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)
+});
+terrainPoly(campus,-.025,C.grass,0);
+
 // Nature in the inter-district spaces, not a uniform border. Keep all paths and facilities clear.
 let seed=815;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 function clearLandscape(x,z,r=2.1){return pointIn(x,z,campus)&&!pointIn(x,z,pond)&&!routes.some(p=>p.points.some(([a,b])=>Math.hypot(x-a,z-b)<p.width/2+r))&&!stations.some(t=>Math.hypot(t.x-x,t.z-z)<12)&&!districts.some(d=>pointIn(x,z,d.poly))&&!pointIn(x,z,squareOutline)}
@@ -7187,12 +7233,11 @@ function frameSkills(s){
 function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');if(skillsCampus&&(s.skillLab||s.id==='skills')){const exhibit=document.createElement('div');$('details').prepend(exhibit);skillsCampus.render(exhibit,s.skillLab||'gazebo');if(s.skillLab)exhibit.nextElementSibling?.remove()}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.toggle('skills-detail',Boolean(s.skillLab||s.id==='skills'));$('dialog').classList.add('open');if(s.skillLab||s.id==='skills')frameSkills(s);$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
 function close(){const dialog=$('dialog');const skillPanel=dialog.classList.contains('open')&&dialog.classList.contains('skills-detail');dialog.classList.remove('open','skills-detail');if(skillPanel&&framedSkill)frameSkills(framedSkill)}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
-function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}$('stage').textContent='OPEN WORLD · CAMPUS MAP';$('nextLeg').hidden=true;}
+function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}}
 function advanceStage(){}
 $('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);if(s.id!=='skills')open(s)};$('travelList').append(b)}
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
-$('nextLeg').onclick=()=>{close();closeMap();$('travelList').classList.remove('open');if(stage===0)go(-17,28);else if(stage===1)go(-4,-39)};
 $('start').onclick=()=>{
  playing=true;
  document.body.classList.add('playing');
@@ -7214,7 +7259,7 @@ $('start').onclick=()=>{
  setZoom(referenceHalfHeight/narrowViewportScale(aspect));
  setTimeout(scheduleAssets,250);
 };
-$('home').onclick=()=>{playing=false;document.body.classList.remove('playing','map-open');close();keys.clear();resetStick();clearRoute();$('travelList').classList.remove('open')};$('interact').onclick=()=>open(nearest);
+$('interact').onclick=()=>open(nearest);
 refreshStage();
 const dirs={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'};
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('travelList').classList.remove('open');return}if(!playing||$('dialog').classList.contains('open'))return;let k=e.key.toLowerCase();if(dirs[k]){e.preventDefault();keys.add(dirs[k]);clearRoute()}if(k==='e'){e.preventDefault();open(nearest)}if(k==='q')angle-=Math.PI/8;if(k==='r')angle+=Math.PI/8});window.addEventListener('keyup',e=>keys.delete(dirs[e.key.toLowerCase()]));window.addEventListener('blur',()=>{keys.clear();resetStick()});
@@ -7225,9 +7270,7 @@ function moveStick(e){let r=stick.getBoundingClientRect(),dx=(e.clientX-r.left-r
 stick.addEventListener('pointerdown',e=>{if(stickId!==null)return;e.preventDefault();stickId=e.pointerId;stick.setPointerCapture(stickId);clearRoute();moveStick(e)});
 stick.addEventListener('pointermove',e=>{if(stickId===e.pointerId)moveStick(e)});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(event,e=>{if(stickId===e.pointerId)resetStick()});
-$('rotateL').onclick=()=>angle-=Math.PI/4;$('rotateR').onclick=()=>angle+=Math.PI/4;
 function setZoom(z){zoom=Math.max(10,Math.min(330,z));resize()}
-$('zoomIn').onclick=()=>setZoom(zoom-4);$('zoomOut').onclick=()=>setZoom(zoom+7);$('resetCam').onclick=()=>{if(framedSkill){frameSkills(framedSkill);return}overheadView();angle=defaultAngle;pan.set(0,0,0);setZoom(35)};
 function resize(){let w=innerWidth,h=innerHeight,aspect=w/h;let actual=zoom*narrowViewportScale(aspect);viewHalfHeight=actual;if(camera.isPerspectiveCamera){camera.aspect=aspect;camera.fov=T.MathUtils.radToDeg(2*Math.atan(actual/Math.hypot(cameraDistance,cameraHeight-cameraTargetY)))}else{camera.left=-actual*aspect;camera.right=actual*aspect;camera.top=actual;camera.bottom=-actual}camera.updateProjectionMatrix();renderer.setSize(w,h);updateCamera()}function resizeViewport(){if(framedSkill)frameSkills(framedSkill);else resize()}window.addEventListener('resize',resizeViewport);window.visualViewport?.addEventListener('resize',resizeViewport);
 function updateCamera(){let x=focus.x+pan.x,z=focus.z+pan.z;camera.position.set(x+Math.sin(angle)*cameraDistance,cameraHeight,z+Math.cos(angle)*cameraDistance);camera.lookAt(x,cameraTargetY,z);camera.updateMatrixWorld()}
 let ray=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3();
@@ -7256,7 +7299,7 @@ function drawMap(){
 }
 function move(dx,dz){if(framedSkill&&Math.hypot(player.x-framedSkill.x,player.z-framedSkill.z)>23)framedSkill=null;let x=player.x+dx,z=player.z+dz;if(walkable(x,z)){player.x=x;player.z=z}else{if(walkable(x,player.z))player.x=x;if(walkable(player.x,z))player.z=z;}if(Math.abs(dx)+Math.abs(dz)>.001){let a=Math.atan2(dx,dz);rover.rotation.y=a}}
 let last=performance.now(),lastHUD=0;
-function updateHUD(){for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;let seen=(!camera.isPerspectiveCamera||d<28)&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';$('mission').textContent=nearest?nearest.label:'Explore the research base';$('status').textContent=nearest?(touchMode()?'Tap Explore to open the exhibit.':'Press E to open the exhibit.'):route.length?'Navigating to destination…':'Explore any district. Drag to view the map.';drawMap()}
+function updateHUD(){for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;let seen=(!camera.isPerspectiveCamera||d<28)&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';drawMap()}
 function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
 $('count').textContent='0 / '+stations.length;resize();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
 
