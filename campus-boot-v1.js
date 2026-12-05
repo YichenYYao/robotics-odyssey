@@ -6562,7 +6562,7 @@ const [squareX,squareZ]=[-36,-98];
 const ringPoint=a=>[squareX+53*Math.cos(a),squareZ+47*Math.sin(a)];
 const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
-const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-183,-171],[-130,-168],[-91,-151],[-68,-127],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
+const campus=scaled([[-118,77],[-133,47],[-128,13],[-136,-23],[-159,-55],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 Object.assign(bounds,{xmin:Math.floor(Math.min(...campus.map(p=>p[0]))-12),xmax:Math.ceil(Math.max(...campus.map(p=>p[0]))+12),zmin:Math.floor(Math.min(...campus.map(p=>p[1]))-12),zmax:Math.ceil(Math.max(...campus.map(p=>p[1]))+12)});
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
@@ -7003,6 +7003,7 @@ curvedRoad([upperJunction,[-78,-193],[-50,-216],[-8,-220],[51,-208],[111,-187],[
 curvedRoad([eastMainJunction,[91,-77],hobbyEntrance],4.5);
 path(['eastFar','eastJ'],5);
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
+curvedRoad([[-254,-106],[-283,-143],[-305,-196],[-307,-246],[-282,-291],[-231,-310],[-177,-312],[-126,-294],[-96,-255],[-82,-218],[-78,-193]],5.7);
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
 for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
  const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
