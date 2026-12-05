@@ -6153,8 +6153,10 @@ function buildResearch(ctx) {
    txt(g,sub,0,wallH-1.4,-d/2+.65,Math.min(w-3,28),.65);
    collision(x,z,0,-d/2+.3,w,.8);
    for(const s of [-1,1])collision(x,z,s*(w/2-.35),-d/2+3,.5,6);
-   const [tx,tz]=local(x,z,0,d/2-1.2),[ax,az]=local(x,z,0,d/2-2.8);
-   const st=station(id,label,tx,tz,color,desc,entries,ax,az);st.stage=1;st.anchorHeight=1.5;st.researchView={x,z,w,d};
+   const [tx,tz]=local(x,z,0,d/2-1.2);
+   const labelDepth=id==='research-pursuit'?-d/2-19:d/2+(id==='lab'?17:12);
+   const [ax,az]=local(x,z,id==='coupled'?5:0,labelDepth);
+   const st=station(id,label,tx,tz,color,desc,entries,ax,az);st.stage=1;st.anchorHeight=.15;st.researchView={x,z,w,d};
    // Short pedestrian approach from the exhibit's own marked entrance.
    stripe(g,-w/2+1.5,d/2-1.25,.5,1.3,color);stripe(g,w/2-1.5,d/2-1.25,.5,1.3,color);
    return {g,st};
@@ -6640,7 +6642,7 @@ campusPaving(dmu,0,28.3,33.0,10.0);
 for(const side of [-1,1])campusPaving(dmu,side*15.0,21.8,5.0,8.8);
 for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4+j*5;tree(x,z,1.15);solid(x,z,.68,.68)}}
 const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,'My undergraduate years in Dalian, China. Pass the gold-lettered stone monument and explore the landmark library, twin brick towers, colonnade and Confucius courtyard, recreated in Blender from campus photographs.',[['Bachelor’s degree · 2023','Dalian Maritime University. Undergraduate study completed in 2023.'],['Campus landmarks','The original ring-shaped library, the new library (2022), and the Maritime Education Museum / Exhibition Hall, recreated as compact 3D interpretations.']],-15+5,13+31.6);
-dmuStation.anchorHeight=3.2;
+dmuStation.anchorHeight=.15;dmuStation.anchorZ+=12;
 const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
 moveDistrict(chunk,-15,13,-40,59,.199280059,0,1.45);
 chunk=beginDistrict();
@@ -6678,7 +6680,7 @@ box(gmuGateSite,0,1.52,0,11.6,3.04,1.25,'#a76548');signText(gmuGateSite,'GEORGE 
 solid(...gateG,22,6.2);blockers.at(-1).angle=.24;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
 const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
-gmuStation.stage=0;gmuStation.anchorHeight=2.2;
+gmuStation.stage=0;gmuStation.anchorHeight=.15;gmuStation.anchorX-=8;gmuStation.anchorZ+=15;
 const masonYichen=npc(scene,101.4,180.2,null,true,'mason');masonYichen.scale.setScalar(3.35);masonYichen.rotation.y=.24;
 // Research campus: six independently placed, interactive 3D exhibits.
 buildResearch({T,scene,C,group,box,ball,cyl,rod,ring,signText,desk,chair,agv,dog,humanoid,npc,station,solid,blockers,animated});
