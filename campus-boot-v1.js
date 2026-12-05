@@ -6617,7 +6617,7 @@ box(entry,0,7.18,0,19.4,1.65,2.0,'#365f61');box(entry,0,8.12,0,20.1,.32,2.3,'#e8
 const doorSign=document.createElement('canvas');doorSign.width=1024;doorSign.height=160;const dc=doorSign.getContext('2d');dc.fillStyle='#365f61';dc.fillRect(0,0,1024,160);dc.strokeStyle='#ccae72';dc.lineWidth=4;dc.strokeRect(6,6,1012,148);dc.textAlign='center';dc.textBaseline='middle';dc.fillStyle='#fff3d6';dc.font='bold 90px sans-serif';dc.fillText('ROBOTICS ODYSSEY',512,62,978);dc.font='bold 33px sans-serif';dc.fillText('WELCOME  ·  YICHEN YAO',512,127,960);
 const doorTex=new T.CanvasTexture(doorSign);doorTex.colorSpace=T.SRGBColorSpace;let board=new T.Mesh(new T.PlaneGeometry(18.65,1.58),new T.MeshBasicMaterial({map:doorTex,side:T.DoubleSide}));board.position.set(0,7.18,1.045);entry.add(board);
 for(const x of [-6.0,6.0]){let m=box(entry,x,.06,-.6,3.0,.10,5.4,'#d3d3c9');m.userData.groundLayer=4;flower(x*gateScale,30); }
-const greeter=npc(scene,16,40.5,null,true,'business');greeter.scale.setScalar(6.9);greeter.rotation.y=0;
+const greeter=npc(scene,-51,41,null,true,'business');greeter.scale.setScalar(20);greeter.rotation.y=.06;
 const waveArm=greeter.userData.arms[0];waveArm.rotation.z=-2.45;animated.push(t=>{waveArm.rotation.z=-2.37+.24*Math.sin(t*3.5);waveArm.rotation.x=.15*Math.sin(t*2.3)});
 ring(scene,0,.10,27,2.2,C.teal,.10);bench(-38,24);bench(38,24,Math.PI);tree(-39,29,1.45);tree(39,29,1.45);
 const companion=roverModel(scene,-7.7,37.5);companion.scale.setScalar(1.25);companion.position.y=.19;modelSlot('companion',companion);animated.push(t=>companion.rotation.y=Math.sin(t*.6)*.3);
