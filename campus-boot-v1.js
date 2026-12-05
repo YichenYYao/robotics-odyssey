@@ -6575,14 +6575,24 @@ const ringPoint=a=>[squareX+53*Math.cos(a),squareZ+47*Math.sin(a)];
 const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
+// Round the land boundary while retaining the concave gaps between districts.
+function roundedOutline(points){
+ for(let pass=0;pass<2;pass++){
+  points=points.flatMap(([x,z],i)=>{
+   const [nx,nz]=points[(i+1)%points.length];
+   return [[x+(nx-x)*.25,z+(nz-z)*.25],[x+(nx-x)*.75,z+(nz-z)*.75]];
+  });
+ }
+ return points;
+}
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:[
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:roundedOutline([
   [90,-3],[112,-12],[159,-15],[176,5],[198,8],[222,5],[246,-7],[282,-15],[305,-16],
   [315,17],[351,23],[390,25],[407,52],[411,89],[389,109],[350,113],[318,130],
   [319,164],[304,181],[273,192],[237,192],[222,174],[215,134],[219,102],[209,74],
   [180,60],[147,64],[105,68],[91,48],[86,25]
- ],worldLabel:[348,122]},
+ ]),worldLabel:[348,122]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[
   [-67,0],[-64,-20],[-51,-32],[-34,-31],[-22,-26],[-8,-33],[9,-34],[23,-27],[38,-33],[53,-31],[65,-22],[68,-7],
