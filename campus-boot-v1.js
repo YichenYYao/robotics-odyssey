@@ -6559,7 +6559,7 @@ if(id==='gmuBuilding'){
 for(let child of placeholder.children)child.visible=false;placeholder.add(model);if(id==='wellwitWarehouse')animateWarehouseFleet(model);if(id==='askmaeCenter'){const core=model.getObjectByName('AI_Core');if(core)animated.push(t=>{core.rotation.y=t*.13;core.position.y=3.2+Math.sin(t*1.4)*.12})}console.info('Loaded custom model:',id)},fail=e=>console.warn('Using procedural fallback for',id,e);
  enqueueAsset(id,async()=>{const gltf=conf.url.endsWith('.gz')?await loader.parseAsync(await compressedModel(conf.url),''):await loader.loadAsync(conf.url);apply(gltf)})}
 
-function station(id,label,x,z,color,desc,entries,anchorX=x,anchorZ=z){const s={id,label,x,z,color,desc,entries,anchorX,anchorZ};stations.push(s);let b=document.createElement('button');b.className='sign';b.textContent=label;b.onclick=()=>{if(Math.hypot(player.x-s.x,player.z-s.z)<4.5)open(s);else{go(s.x,s.z);pendingStation=route.length?s:null}};$('signs').append(b);s.marker=b;if(id!=='gate'){terminal(scene,x+.75,z-.45);ring(scene,x,.12,z,1.1,color,.055)}return s}
+function station(id,label,x,z,color,desc,entries,anchorX=x,anchorZ=z){const s={id,label,x,z,color,desc,entries,anchorX,anchorZ};stations.push(s);let b=document.createElement('button');b.className='sign';b.textContent=label;b.onclick=()=>{if(s.techLab){open(s);return}if(Math.hypot(player.x-s.x,player.z-s.z)<4.5)open(s);else{go(s.x,s.z);pendingStation=route.length?s:null}};$('signs').append(b);s.marker=b;if(id!=='gate'){terminal(scene,x+.75,z-.45);ring(scene,x,.12,z,1.1,color,.055)}return s}
 function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,c);box(g,0,h+.13,0,w+.35,.25,d+.35,C.roof);for(let i=0;i<Math.floor(w/1.7);i++)for(let j=0;j<Math.floor(h/1.6);j++){box(g,-w/2+.85+i*1.7,.95+j*1.6,d/2+.016,1.05,.9,.035,C.glass)}for(let i=0;i<Math.floor(d/1.7);i++)for(let j=0;j<Math.floor(h/1.6);j++)box(g,w/2+.02,.95+j*1.6,-d/2+.85+i*1.7,.035,.9,1.05,C.glass);box(g,0,.9,d/2+.05,1.5,1.8,.13,C.dark);if(style==='tower'){box(g,0,h+1,0,w*.45,1.8,d*.45,C.white);cyl(g,0,h+2.2,0,.09,1.2,C.dark)}return g}
 // An expansive, irregular campus. Coordinates use metres on an X/Z plane.
 // An asymmetric terrain coordinate system keeps roads and facility entrances coherent
@@ -6588,16 +6588,13 @@ const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
  {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[327,112]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
- {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[
-  [-67,0],[-64,-20],[-51,-32],[-34,-31],[-22,-26],[-8,-33],[9,-34],[23,-27],[38,-33],[53,-31],[65,-22],[68,-7],
-  [62,7],[67,19],[59,31],[44,37],[27,36],[13,33],[-2,39],[-18,37],[-32,33],[-45,38],[-59,33],[-66,20],[-62,10]
- ].map(([x,z])=>[skillX+1.52*(Math.cos(-.197)*x+Math.sin(-.197)*z),skillZ+1.52*(-Math.sin(-.197)*x+Math.cos(-.197)*z)]),worldLabel:[skillX,skillZ-12]},
+ {name:'ROBOTICS & AI',stage:2,color:'#adbf9c',map:'#617f50',poly:[],worldLabel:[skillX,skillZ]},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[57,-137],[66,-166],[53,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),worldLabel:hobbyPlot([23,-137])}
 ];
 function pointIn(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside}return inside}
 function terrainPoly(poly,y,color,layer=0){let shape=new T.Shape();poly.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();const g=new T.ShapeGeometry(shape);g.rotateX(-Math.PI/2);let m=new T.Mesh(g,mat(color));m.position.y=y;m.receiveShadow=true;m.userData.groundLayer=layer;scene.add(m);return m}
 terrainPoly([[-650,-650],[650,-650],[650,650],[-650,650]],-.06,'#8ba679',-1);
-for(const d of districts){const m=terrainPoly(d.poly,.002,d.color,1);m.userData.stage=d.stage;}
+for(const d of districts){if(!d.poly.length)continue;const m=terrainPoly(d.poly,.002,d.color,1);m.userData.stage=d.stage;}
 const pond=[[17,48],[36,61],[53,62],[70,62],[77,47],[74,30],[72,12],[65,-16],[57,-37],[37,-45],[15,-40],[0,-29],[-11,-15],[-13,4],[-9,17],[1,32]];
 terrainPoly(pond,.016,'#527f95',2);
 const [lakeX,lakeZ]=[32,10];const water=pond.map(([x,z])=>[lakeX+(x-lakeX)*.91,lakeZ+(z-lakeZ)*.91]);terrainPoly(water,.029,'#4089a6',3);
@@ -6752,58 +6749,6 @@ solid(16,-20+.5,4.9,4.9);solid(16-13.1,-20+13.65,12.2,.65);
 for(const [x,z] of [[-16.3,-9.1],[-9.5,-9.1],[-15,-3.2],[8.5,-9.5],[15.2,-9.5],[8.5,-4.1],[15.2,-4.1],[-16.2,8],[-10.7,8]])solid(16+x,-20+z,3.7,1.6);
 const askmaeStation=station('askmae','AskMAE.ai™',16,-4,C.violet,'An original human-centered AI innovation center inspired by AskMAE.ai’s public brand and demos. Visual exhibits use illustrative, synthetic data rather than proprietary company systems.',[['Intelligence Systems Engineer Intern · 2026','Contributed to human personality modeling and intelligent systems research, translating human-centered AI ideas into practical development.'],['Personality modeling lab','An illustrative profile display visualizes feature relationships and individual differences using synthetic data.'],['AI development & validation','Software workstations, a central symbolic intelligence core, model-testing desks and interaction exhibits.']],16,-20);
 moveDistrict(chunk,16,-20,-84.477,-31.193,-.234432,1,1.60,undefined,[-39,-13]);
-// Skills workshop.
-chunk=beginDistrict();
-const workshop=group(scene,16,0,-39);
-const skillsCampus=window.skillsCampus;
-if(skillsCampus){
- // Curved walkways connect the labs without tracing a rectangular perimeter.
- function workshopPath(points,width=4.7){
-  const curve=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)));
-  const left=[],right=[];
-  for(let i=0;i<=36;i++){
-   const p=curve.getPoint(i/36),t=curve.getTangent(i/36),half=width/2;
-   left.push([p.x-t.z*half,p.z+t.x*half]);right.push([p.x+t.z*half,p.z-t.x*half]);
-  }
-  workshop.add(terrainPoly(left.concat(right.reverse()),.115,'#bfc7b7',3.7));
- }
- workshopPath([[-54,0],[-44,0],[-22,-4],[0,-2],[20,3],[44,1],[55,-2]]);
- workshopPath([[-51,29],[-44,28],[-23,32],[0,30],[20,27],[44,30],[54,27]]);
- for(const [x,offset] of [[-44,-4],[0,5],[44,4]]){
-  workshopPath([[x,-6],[x,x===0?-2:0],[x+offset,12],[x+offset,21],[x,x===-44?28:30]]);
- }
- for(const x of [-22,22])for(const z of [-17,17]){
-  box(workshop,x,.22,z,8,.32,14,'#829b7e');
-  box(workshop,x,.45,z,7.5,.16,13.5,'#a8bf92');
- }
- skillsCampus.build({root:workshop,group,box,cyl,agv,animated,signText,loadModels(mounts){
-  assetQueue.unshift({id:'skillWorkshopModels',job:async()=>{
-   const url='./assets/skill-workshop-models.glb.gz?v=2';
-   const gltf=await new GLTFLoader().parseAsync(await compressedModel(url),'');
-   for(const [id,{host,fallback}] of mounts){
-    const exhibit=gltf.scene.getObjectByName('Skill_'+id);
-    if(!exhibit)continue;
-    exhibit.traverse(obj=>{if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true}});
-    host.add(exhibit);
-    fallback.visible=false;
-   }
-  }});
- }});
- for(const lab of skillsCampus.labs){
-  const exhibit=station('skill-'+lab.id,lab.name,16+lab.x,-39+lab.z+11.2,lab.color,lab.note,[],16+lab.x,-39+lab.z);
-  exhibit.anchorHeight=10;
-  exhibit.skillLab=lab.id;
-  exhibit.marker.classList.add('skill-sign');
- }
-}
-const workshopStation=station('skills','Skills Workshop',16,-6,C.sage,'Visit the robotics test stations or choose a skill below.',[['Engineering foundations','Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++ and ROS 2.']],16,-6);
-workshopStation.anchorHeight=4.5;
-moveDistrict(chunk,16,-39,-103,-102,.10,2,1.52,-.197,skillOffset);
-const skillsCenter=workshop.getWorldPosition(new T.Vector3());
-const skillsRight=workshop.localToWorld(new T.Vector3(1,0,0)).sub(skillsCenter);
-const skillsAzimuth=Math.atan2(-skillsRight.z,skillsRight.x)+.10;
-const skillsOverview={x:skillsCenter.x,z:skillsCenter.z,w:210,d:98};
-let framedSkill=null;
 // Hobbies: four balanced, separately modeled miniature venues.
 const recStart=beginDistrict();const rec=group(scene,0,0,-225);
 const gym=group(rec,-34,0,23);gym.scale.setScalar(2.4);const metal='#899da8', rubber='#394650', pad='#203449', sport='#d9744e';
@@ -7039,8 +6984,84 @@ path(['eastFar','eastJ'],5);
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
 curvedRoad([askmaeOuterBend,[-303,-169],[-311,-207],[-307,-246],[-282,-291],[-231,-310],[-177,-312],[-126,-294],[-96,-255],[-82,-218],[-78,-193]],5.7);
 routes.at(-1).omitStartCap=true;
+// Arrange labs against sampled roads and district clearances.
+const skillsCampus=window.skillsCampus, technicalCampus=window.technicalCampus;
+const technicalDistrict=districts.find(d=>d.name==='ROBOTICS & AI');
+const technicalPlots=technicalCampus.place({center:[skillX,skillZ],routes,districts:districts.filter(d=>d!==technicalDistrict),pointIn});
+const labPlots=[...technicalPlots.values()];
+const labBoundary=labPlots.flatMap(({x,z,lab})=>Array.from({length:12},(_,i)=>{
+ const a=i*Math.PI/6;return [x+(lab.radius+1)*Math.cos(a),z+(lab.radius+1)*Math.sin(a)];
+}));
+technicalDistrict.poly=campusBoundary(labBoundary,2);
+terrainPoly(technicalDistrict.poly,.002,technicalDistrict.color,1);
+
+for(const plot of labPlots){
+ const {lab,x,z,yaw,entry}=plot;
+ technicalCampus.buildPlot(plot,{scene,group,box,ball,cyl,rod,arm,agv,dog,animated});
+ const st=station(lab.id==='skills'?'skills':'skill-'+lab.id,lab.name,...entry,lab.color,lab.description,[],x,z);
+ Object.assign(st,{stage:2,skillLab:lab.id==='skills'?null:lab.id,techLab:lab,anchorHeight:4.5,labRadius:lab.radius});
+ st.marker.classList.add('skill-sign','tech-sign');
+ plot.station=st;
+ for(const side of [-1,1]){
+  const a=yaw+side*1.42,tx=x+Math.sin(a)*(lab.radius-1),tz=z+Math.cos(a)*(lab.radius-1);
+  tree(tx,tz,1.2+(side>0?.25:0));
+ }
+ bench(entry[0]+Math.cos(yaw)*2.5,entry[1]-Math.sin(yaw)*2.5,yaw);
+}
+const workshopStation=technicalPlots.get('skills').station;
+skillsCampus.build({root:group(scene),placements:technicalPlots,group,box,cyl,agv,animated,signText,loadModels(mounts){
+ assetQueue.unshift({id:'skillWorkshopModels',job:async()=>{
+  const gltf=await new GLTFLoader().parseAsync(await compressedModel('./assets/skill-workshop-models.glb.gz?v=2'),'');
+  for(const [id,{host,fallback}] of mounts){
+   const exhibit=gltf.scene.getObjectByName('Skill_'+id);
+   if(!exhibit)continue;
+   exhibit.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true}});
+   host.add(exhibit);fallback.visible=false;
+  }
+ }});
+}});
+function clearLabPath(a,b){
+ return labPlots.every(({x,z,lab})=>{
+  const dx=b[0]-a[0],dz=b[1]-a[1],length=dx*dx+dz*dz||1;
+  const q=T.MathUtils.clamp(((x-a[0])*dx+(z-a[1])*dz)/length,0,1);
+  return Math.hypot(x-a[0]-q*dx,z-a[1]-q*dz)>lab.radius+1;
+ });
+}
+function labPath(a,b){
+ const dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz)||1;
+ const curve=new T.CatmullRomCurve3([new T.Vector3(a[0],0,a[1]),
+  new T.Vector3((a[0]+b[0])/2-dz*.042,0,(a[1]+b[1])/2+dx*.042),new T.Vector3(b[0],0,b[1])]);
+ const left=[],right=[];
+ for(let i=0;i<=14;i++){
+  const p=curve.getPoint(i/14),t=curve.getTangent(i/14);
+  left.push([p.x-t.z*1.05,p.z+t.x*1.05]);right.unshift([p.x+t.z*1.05,p.z-t.x*1.05]);
+ }
+ if(n>2)terrainPoly(left.concat(right),.008,'#c9c3ab',2);
+}
+const linked=[workshopStation],unlinked=labPlots.map(p=>p.station).filter(s=>s!==workshopStation);
+while(unlinked.length){
+ let best=null;
+ for(const a of linked)for(const b of unlinked){
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+  if(d<88&&(!best||d<best.d)&&clearLabPath([a.x,a.z],[b.x,b.z]))best={a,b,d};
+ }
+ if(best){labPath([best.a.x,best.a.z],[best.b.x,best.b.z]);linked.push(best.b);unlinked.splice(unlinked.indexOf(best.b),1);}
+ else{
+  const s=unlinked.shift(),a=[s.x,s.z];
+  const candidates=routes.flatMap(r=>r.points).filter(b=>Math.hypot(b[0]-a[0],b[1]-a[1])<66).sort((p,q)=>Math.hypot(p[0]-a[0],p[1]-a[1])-Math.hypot(q[0]-a[0],q[1]-a[1]));
+  const road=candidates.find(b=>clearLabPath(a,b));
+  if(road)labPath(a,road);
+  linked.push(s);
+ }
+}
+const ux=technicalDistrict.poly.map(p=>p[0]),uz=technicalDistrict.poly.map(p=>p[1]);
+const skillsOverview={x:(Math.min(...ux)+Math.max(...ux))/2,z:(Math.min(...uz)+Math.max(...uz))/2,w:Math.max(...ux)-Math.min(...ux)+18,d:Math.max(...uz)-Math.min(...uz)+18};
+const skillsAzimuth=defaultAngle;
+let framedSkill=null,hoveredTech=null;
+function techAt(x,z){return labPlots.find(p=>Math.hypot(p.x-x,p.z-z)<p.lab.radius)?.station;}
+
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
-for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
+for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5]]){
  const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
  const dx=nearX-st.x,dz=nearZ-st.z,len=Math.hypot(dx,dz),end=Math.max(0,len-r.width/2);
  if(end>1){let p=box(scene,st.x+dx/len*end*.5,.08,st.z+dz/len*end*.5,5.1,.055,end+.4,'#d4d0c2');p.rotation.y=Math.atan2(dx,dz);p.castShadow=false;p.userData.groundLayer=3.75}
@@ -7179,12 +7200,12 @@ for(const [cx,cz,n,sx,sz] of [[-63,73,13,15,9],[19,70,15,27,12],[65,46,12,13,17]
 for(const r of routes.slice(0,8)){for(let i=5;i<r.points.length;i+=12){let a=r.points[i],b=r.points[i-1],dx=a[0]-b[0],dz=a[1]-b[1],n=Math.hypot(dx,dz)||1,x=a[0]-dz/n*(r.width/2+1.1),z=a[1]+dx/n*(r.width/2+1.1);if(!stations.some(s=>Math.hypot(s.x-x,s.z-z)<9)&&!routes.some(other=>other!==r&&other.points.some(([u,v])=>Math.hypot(x-u,z-v)<other.width/2+1.5))){lamp(x,z);if(i%3===2)bench(x-dz/n,z+dx/n,Math.atan2(dx,dz))}}}
 for(const [x,z] of scaled([[-12,14],[-10,4],[5,-3],[16,8],[12,23],[-4,26]])){if(clearLandscape(x,z)){tree(x,z,1.1);solid(x,z,.55,.55);ball(scene,x+1,.25,z-1,.6,.3,.5,'#a39b83')}}
 // District wayfinding signs on free-standing posts; separate from exhibit stations.
-for(const [label,x,z,color,level] of [['ACADEMIC DISTRICT',-8,74,C.sage,0],['RESEARCH DISTRICT',34,30,C.teal,1],['INDUSTRIAL DISTRICT',-40,32,C.yellow,1],['SKILLS WORKSHOP',-32,-58,C.blue,2]]){
+for(const [label,x,z,color,level] of [['ACADEMIC DISTRICT',-8,74,C.sage,0],['RESEARCH DISTRICT',34,30,C.teal,1],['INDUSTRIAL DISTRICT',-40,32,C.yellow,1]]){
  const [sx,sz]=sitePoint(x,z);const g=group(scene,sx,0,sz);g.userData.stage=level;for(let dx of [-2.6,2.6])cyl(g,dx,1.2,0,.11,2.4,C.dark);box(g,0,2.3,0,5.9,1.12,.2,color);signText(g,label,0,2.3,.12,5.7,.85)
 }
 // Ground labels use a transparent texture: readable as printed landscape markings.
 function districtMark(d){const [x,z]=d.worldLabel??sitePoint(...d.label);const c=document.createElement('canvas');c.width=1024;c.height=240;const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 106px sans-serif';ctx.fillStyle='#f8fcf2d9';ctx.strokeStyle='#334c43a8';ctx.lineWidth=4;ctx.strokeText(d.name,512,87,955);ctx.fillText(d.name,512,87,955);ctx.font='bold 38px sans-serif';ctx.fillStyle='#36564bba';ctx.fillText(d.subtitle,512,177,950);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(23,5.4),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:T.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x,.195,z);m.userData.groundLayer=7;m.renderOrder=800;scene.add(m)}
-for(const d of districts)districtMark(d);
+for(const d of districts)if(d!==technicalDistrict)districtMark(d);
 // Original stylized road-going robots, with replaceable GLB model slots.
 function patrolDog(color,style){const g=group(scene);box(g,0,.99,0,.77,.45,1.85,color);box(g,0,1.24,0,.65,.12,1.52,C.dark);box(g,0,.93,.98,.55,.42,.43,C.dark);ball(g,0,.99,1.2,.17,.14,.09,C.glass);const legs=[];for(const x of [-.38,.38])for(const z of [-.67,.67]){let l=group(g,x,.91,z);ball(l,0,0,0,.16,.16,.16,C.dark);rod(l,[0,0,0],[0,-.35,.16],.11,color);rod(l,[0,-.35,.16],[0,-.78,-.03],.075,C.dark);ball(l,0,-.78,-.03,.14,.08,.13,C.black);legs.push(l)}return {g,animate:t=>legs.forEach((l,i)=>l.rotation.x=Math.sin(t*8+(i%2===Math.floor(i/2)?0:Math.PI))*.36)}}
 function patrolHuman(color,accent){const g=group(scene);box(g,0,1.65,0,.63,.73,.36,color);ball(g,0,2.22,0,.30,.34,.28,color);ball(g,0,2.2,.24,.235,.17,.08,C.dark);box(g,0,1.23,0,.46,.28,.31,accent);let legs=[],arms=[];for(let q of [-1,1]){let l=group(g,q*.18,1.16,0);rod(l,[0,0,0],[0,-.55,0],.115,accent);rod(l,[0,-.55,0],[0,-1.03,.04],.095,color);box(l,0,-1.05,.12,.22,.14,.4,C.dark);legs.push(l);let a=group(g,q*.39,1.88,0);rod(a,[0,0,0],[q*.07,-.47,0],.115,color);rod(a,[q*.07,-.47,0],[q*.08,-.80,.08],.09,accent);ball(a,q*.08,-.80,.08,.09,.13,.09,C.dark);arms.push(a)}return {g,animate:t=>{legs.forEach((l,i)=>l.rotation.x=Math.sin(t*4+i*Math.PI)*.38);arms.forEach((a,i)=>a.rotation.x=-Math.sin(t*4+i*Math.PI)*.31)}}}
@@ -7241,7 +7262,7 @@ function frameSkills(s){
  const single=Boolean(s.skillLab);
  if(single){angle=skillsAzimuth;cameraHeight=145;cameraDistance=130}
  else{angle=defaultAngle;cameraHeight=112;cameraDistance=165}
- const v=single?{x:s.anchorX,z:s.anchorZ,w:48,d:35}:skillsOverview;
+ const v=single?{x:s.anchorX,z:s.anchorZ,w:s.labRadius*2+13,d:s.labRadius*2+9}:skillsOverview;
  const aspect=innerWidth/innerHeight, compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
  const panel=$('dialog').classList.contains('skills-detail')&&$('dialog').classList.contains('open');
  const width=panel&&!compact?1-Math.min(420,innerWidth-36)/innerWidth:single||compact?.91:.80;
@@ -7253,12 +7274,12 @@ function frameSkills(s){
  pan.set(v.x-focus.x+Math.cos(angle)*slide+Math.sin(angle)*lift,0,v.z-focus.z-Math.sin(angle)*slide+Math.cos(angle)*lift);
  setZoom(fitted/correction);
 }
-function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');if(skillsCampus&&(s.skillLab||s.id==='skills')){const exhibit=document.createElement('div');$('details').prepend(exhibit);skillsCampus.render(exhibit,s.skillLab||'gazebo');if(s.skillLab)exhibit.nextElementSibling?.remove()}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.toggle('skills-detail',Boolean(s.skillLab||s.id==='skills'));$('dialog').classList.add('open');if(s.skillLab||s.id==='skills')frameSkills(s);$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
+function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3><p>'+p+'</p></article>').join('');if(s.techLab){$('kicker').textContent='ROBOTICS & AI LABS';technicalCampus.render($('details'),s.techLab,(s.id==='skills'||technicalCampus.legacyIds.has(s.skillLab))?skillsCampus:null)}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.toggle('skills-detail',Boolean(s.skillLab||s.id==='skills'));$('dialog').classList.add('open');if(s.skillLab||s.id==='skills')frameSkills(s);$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
 function close(){const dialog=$('dialog');const skillPanel=dialog.classList.contains('open')&&dialog.classList.contains('skills-detail');dialog.classList.remove('open','skills-detail');if(skillPanel&&framedSkill)frameSkills(framedSkill)}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
 function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}}
 function advanceStage(){}
-$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);if(s.id!=='skills')open(s)};$('travelList').append(b)}
+$('close').onclick=close;for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);open(s)};$('travelList').append(b)}
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
 $('start').onclick=()=>{
@@ -7301,7 +7322,17 @@ function resize(){let w=innerWidth,h=innerHeight,aspect=w/h;let actual=zoom*narr
 function updateCamera(){let x=focus.x+pan.x,z=focus.z+pan.z;camera.position.set(x+Math.sin(angle)*cameraDistance,cameraHeight,z+Math.cos(angle)*cameraDistance);camera.lookAt(x,cameraTargetY,z);camera.updateMatrixWorld()}
 let ray=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane(new T.Vector3(0,1,0),0),hit=new T.Vector3();
 const canvas=renderer.domElement,pointers=new Map();let gesture=null,pinch=null;
-function tapGround(x,y){mouse.set(x/innerWidth*2-1,-y/innerHeight*2+1);ray.setFromCamera(mouse,camera);if(ray.ray.intersectPlane(plane,hit))go(hit.x,hit.z)}
+function groundAt(x,y){mouse.set(x/innerWidth*2-1,-y/innerHeight*2+1);ray.setFromCamera(mouse,camera);return ray.ray.intersectPlane(plane,hit)}
+function tapGround(x,y){
+ if(!groundAt(x,y))return;
+ const lab=techAt(hit.x,hit.z);
+ if(!lab){go(hit.x,hit.z);return}
+ open(lab);
+}
+canvas.addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse'&&!pointers.size&&playing)hoveredTech=groundAt(e.clientX,e.clientY)?techAt(hit.x,hit.z):null;
+});
+canvas.addEventListener('pointerleave',()=>{hoveredTech=null});
 function pair(){let [a,b]=[...pointers.values()];return {distance:Math.max(12,Math.hypot(a.x-b.x,a.y-b.y)),rotation:Math.atan2(b.y-a.y,b.x-a.x)}}
 canvas.addEventListener('pointerdown',e=>{if(!playing)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){gesture={id:e.pointerId,x:e.clientX,y:e.clientY,a:angle,drag:e.button===2,rotate:e.button===2,panX:pan.x,panZ:pan.z,noTap:e.button!==0};pinch=null}else if(pointers.size===2){pinch={...pair(),zoom,angle};if(gesture)gesture.noTap=true}});
 canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2&&pinch){let q=pair();angle=pinch.angle+(q.rotation-pinch.rotation);setZoom(pinch.zoom*pinch.distance/q.distance);return}if(!gesture||gesture.id!==e.pointerId)return;let d=Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y);if(d>8){gesture.noTap=true;gesture.drag=true}if(gesture.drag){if(gesture.rotate)angle=gesture.a+(gesture.x-e.clientX)*.009;else{let k=2*viewHalfHeight/innerHeight,dx=(e.clientX-gesture.x)*k,dz=(e.clientY-gesture.y)*k*Math.min(3.8,Math.hypot(cameraDistance,cameraHeight-cameraTargetY)/Math.max(15,cameraHeight-cameraTargetY));pan.x=T.MathUtils.clamp(gesture.panX-dx*Math.cos(angle)-dz*Math.sin(angle),-440,440);pan.z=T.MathUtils.clamp(gesture.panZ+dx*Math.sin(angle)-dz*Math.cos(angle),-440,440)}}});
@@ -7395,7 +7426,7 @@ function placeWelcomeSpeech(marker,x){
  const y=top-13;
  return Number.isFinite(y)&&y-height>=6?[x,y]:null;
 }
-function updateHUD(){const researchLabels=researchLabelPositions();for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;const aligned=s===gateStation?placeWelcomeSpeech(s.marker,x):researchLabels.get(s);if(aligned)[x,y]=aligned;let seen=(!(s.researchEnvelope||s===gateStation)||!!aligned)&&(!camera.isPerspectiveCamera||d<(s.researchEnvelope?65:28))&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';drawMap()}
+function updateHUD(){const researchLabels=researchLabelPositions();const nearbyTech=hoveredTech??labPlots.map(p=>p.station).find(s=>Math.hypot(player.x-s.x,player.z-s.z)<13);for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;const aligned=s===gateStation?placeWelcomeSpeech(s.marker,x):researchLabels.get(s);if(aligned)[x,y]=aligned;let seen=(!(s.researchEnvelope||s===gateStation)||!!aligned)&&(!camera.isPerspectiveCamera||d<(s.researchEnvelope?65:28))&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen&&(!s.techLab||s===nearbyTech)?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';drawMap()}
 function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
 $('count').textContent='0 / '+stations.length;resize();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
 

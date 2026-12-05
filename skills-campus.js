@@ -55,11 +55,13 @@ window.skillsCampus = (() => {
     const index=Math.min(formation.frames.length-1,Math.floor((performance.now()-formation.start)/(1000*formationStep)));
     return {index,...formation.frames[index]};
   }
-  function build({root,group,box,cyl,agv,animated,signText,loadModels}) {
+  function build({root,group,box,cyl,agv,animated,signText,loadModels,placements}) {
     const mounts=new Map();
     for (const lab of labs) {
-      const g=group(root,lab.x,0,lab.z), color=lab.color;
-      g.scale.setScalar(2.35);
+      const plot=placements?.get(lab.id);
+      const g=group(root,plot?.x??lab.x,0,plot?.z??lab.z), color=lab.color;
+      g.rotation.y=plot?.yaw??0;
+      g.scale.setScalar(plot?1.65:2.35);
       const fallback=group(g);
       mounts.set(lab.id,{host:g,fallback});
       const enabled=()=>states.get(lab.id)===true;
