@@ -7364,16 +7364,18 @@ function researchLabelPositions(){
  const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
  const positions=new Map();
  for(const e of envelopes){
-  const s=e.s,[x,,z]=project(new T.Vector3(s.anchorX,s.anchorHeight,s.anchorZ));
+  const s=e.s,[anchorX,,z]=project(new T.Vector3(s.anchorX,s.anchorHeight,s.anchorZ));
   const width=s.marker.offsetWidth||Math.ceil(s.marker.textContent.length*6.4+16),height=s.marker.offsetHeight||22;
-  if(z<=-1||z>=1||x<width/2+4||x>innerWidth-width/2-4)continue;
-  for(const gap of [5,11,18,26,35,45,57,71,87,105,126,150]){
+  if(z<=-1||z>=1||anchorX<0||anchorX>innerWidth)continue;
+  findPosition: for(const gap of [4,9,16,24,34,45])for(const offset of [0,-12,12,-24,24]){
+   const x=anchorX+offset;
+   if(x<width/2+4||x>innerWidth-width/2-4)continue;
    const y=e.bottom+height+gap,rect={left:x-width/2-2,right:x+width/2+2,top:y-height-1,bottom:y+1};
    if(rect.top<5||y>innerHeight-40||envelopes.some(other=>overlaps(rect,other))||placed.some(other=>overlaps(rect,other)))continue;
    if(pointIn(x,(rect.top+rect.bottom)/2,pondScreen)||
       pondScreen.some((p,i)=>crosses(rect,p,pondScreen[(i+1)%pondScreen.length]))||
       roadsOnScreen.some(({a,b,pad})=>crosses(rect,a,b,pad)))continue;
-   positions.set(s,[x,y]);placed.push(rect);break;
+   positions.set(s,[x,y]);placed.push(rect);break findPosition;
   }
  }
  return positions;
