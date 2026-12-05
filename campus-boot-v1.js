@@ -6577,7 +6577,7 @@ const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 const researchLayout={angle:.24,scale:1.67,sites:{
- lab:[271,29,43,34],pursuit:[134,26,40,32],coupled:[347,65,40,32],flocking:[271,126,40,44]
+ lab:[274,19,43,34],pursuit:[134,26,40,32],coupled:[347,65,40,32],flocking:[271,131,40,44]
 }};
 const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
  const {angle,scale}=researchLayout;
