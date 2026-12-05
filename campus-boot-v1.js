@@ -6466,7 +6466,7 @@ function rod(p,a,b,r,c){let va=new T.Vector3(...a),vb=new T.Vector3(...b),d=vb.c
 const blockers=[],animated=[],stations=[],bounds={xmin:-222,xmax:225,zmin:-321,zmax:195};
 function solid(x,z,w,d){blockers.push({x,z,w,d})}
 function plinth(p,x,z,w,d,color=C.floor){box(p,x,.05,z,w,.18,d,C.edge);box(p,x,.16,z,w-.15,.12,d-.15,color)}
-function signText(parent,text,x,y,z,w=5,h=1.2,fontSize=43){const ca=document.createElement('canvas');ca.width=768;ca.height=192;let c=ca.getContext('2d');c.fillStyle='#f5f1e5';c.fillRect(0,0,768,192);c.strokeStyle='#99ad9e';c.lineWidth=7;c.strokeRect(8,8,752,176);c.fillStyle='#51685d';c.textAlign='center';c.textBaseline='middle';c.font='bold '+fontSize+'px sans-serif';let lines=text.split('|');lines.forEach((t,i)=>c.fillText(t,384,96+(i-(lines.length-1)/2)*54,720));let tex=new T.CanvasTexture(ca);tex.colorSpace=T.SRGBColorSpace;let m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));m.position.set(x,y,z);parent.add(m);return m}
+function signText(parent,text,x,y,z,w=5,h=1.2){const ca=document.createElement('canvas');ca.width=768;ca.height=192;let c=ca.getContext('2d');c.fillStyle='#f5f1e5';c.fillRect(0,0,768,192);c.strokeStyle='#99ad9e';c.lineWidth=7;c.strokeRect(8,8,752,176);c.fillStyle='#51685d';c.textAlign='center';c.textBaseline='middle';c.font='bold 43px sans-serif';let lines=text.split('|');lines.forEach((t,i)=>c.fillText(t,384,96+(i-(lines.length-1)/2)*54,720));let tex=new T.CanvasTexture(ca);tex.colorSpace=T.SRGBColorSpace;let m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}));m.position.set(x,y,z);parent.add(m);return m}
 function tree(x,z,s=1){let g=group(scene,x,0,z);cyl(g,0,.75*s,0,.17*s,1.5*s,'#715239');ball(g,0,1.85*s,0,.95*s,1.15*s,.9*s,C.grass2);ball(g,.42*s,1.65*s,.1*s,.7*s,.72*s,.75*s,'#6d9a42');ball(g,-.48*s,1.7*s,-.05*s,.65*s,.8*s,.65*s,'#3f743d')}
 function lamp(x,z){let g=group(scene,x,0,z);cyl(g,0,1.45,0,.07,2.9,C.dark);ball(g,0,2.9,0,.22,.25,.22,C.white,true);cyl(g,0,.12,0,.3,.24,C.edge)}
 function bench(x,z,a=0){let g=group(scene,x,0,z);g.rotation.y=a;box(g,0,.55,0,2,.16,.62,C.yellow);box(g,0,.91,-.26,2,.48,.12,C.yellow);for(let q of[-.7,.7])box(g,q,.28,0,.12,.55,.5,C.dark)}
@@ -6553,10 +6553,9 @@ if(id==='gmuBuilding'){
   for(const child of gmuGateSite.children)child.visible=false;
   const holder=group(gmuGateSite);holder.scale.setScalar(.95);const origin=group(holder,-29,0,-26.5);
   for(const part of gateParts){part.traverse(o=>{if(o.isMesh)o.userData.authoredAsset="gmuGate"});origin.add(part);}
-  gmuGateSite.userData.alignGateName?.();
  }
 }
-for(let child of placeholder.children)child.visible=false;placeholder.add(model);placeholder.userData.alignGateName?.();if(id==='wellwitWarehouse')animateWarehouseFleet(model);if(id==='askmaeCenter'){const core=model.getObjectByName('AI_Core');if(core)animated.push(t=>{core.rotation.y=t*.13;core.position.y=3.2+Math.sin(t*1.4)*.12})}console.info('Loaded custom model:',id)},fail=e=>console.warn('Using procedural fallback for',id,e);
+for(let child of placeholder.children)child.visible=false;placeholder.add(model);if(id==='wellwitWarehouse')animateWarehouseFleet(model);if(id==='askmaeCenter'){const core=model.getObjectByName('AI_Core');if(core)animated.push(t=>{core.rotation.y=t*.13;core.position.y=3.2+Math.sin(t*1.4)*.12})}console.info('Loaded custom model:',id)},fail=e=>console.warn('Using procedural fallback for',id,e);
  enqueueAsset(id,async()=>{const gltf=conf.url.endsWith('.gz')?await loader.parseAsync(await compressedModel(conf.url),''):await loader.loadAsync(conf.url);apply(gltf)})}
 
 function station(id,label,x,z,color,desc,entries,anchorX=x,anchorZ=z){const s={id,label,x,z,color,desc,entries,anchorX,anchorZ};stations.push(s);let b=document.createElement('button');b.className='sign';b.textContent=label;b.onclick=()=>{if(Math.hypot(player.x-s.x,player.z-s.z)<4.5)open(s);else{go(s.x,s.z);pendingStation=route.length?s:null}};$('signs').append(b);s.marker=b;if(id!=='gate'){terminal(scene,x+.75,z-.45);ring(scene,x,.12,z,1.1,color,.055)}return s}
@@ -6684,40 +6683,20 @@ for(const [x,y] of [[2,-11],[12,-10],[21,-12],[6,-19],[18,-20]])gmuSolid(x,-y,4.
 // Mason Square is now a smaller side landmark; the engineering building takes center stage.
 moveDistrict(chunk,15,12,13,49,.023,0,.75);
 // Campus monuments are positioned inside their respective front courts, matching the annotated reference.
-function schoolGateName(site,name){
- // Keep the nameplate outside the replaceable model so it stays in both render paths.
- const board=group(scene,site.position.x,0,site.position.z);
- board.rotation.y=site.rotation.y;
- const w=57,h=7;
- box(board,0,0,0,w,h,.65,'#365f61');
- box(board,0,h/2,0,w+.3,.30,.8,'#e8e5da');
- box(board,0,-h/2,0,w+.3,.30,.8,'#c7b780');
- for(const x of [-w*.29,w*.29])box(board,x,-h/2-1,0,.35,2,.44,'#536e71');
- signText(board,name,0,0,.35,w-2,h-.4,105);
- function align(){
-  site.updateWorldMatrix(true,true);
-  const bounds=new T.Box3().setFromObject(site,true);
-  board.position.y=bounds.max.y+h/2+1.2;
- }
- align();
- site.userData.alignGateName=align;
-}
 const gateD=[-42.7655048,109.08531623],dmuGateSite=group(scene,...[gateD[0],0,gateD[1]]);
 dmuGateSite.rotation.y=.24;
 dmuGateSite.scale.set(1.55,1.65,1.30);
 campusPaving(dmuGateSite,0,0,30,3.5);
 box(dmuGateSite,0,1.2,0,19.5,2.4,1.4,'#c1c0b4');
 signText(dmuGateSite,'DALIAN MARITIME UNIVERSITY',0,1.3,.72,17,.9);
-schoolGateName(dmuGateSite,'DALIAN MARITIME UNIVERSITY');
 modelSlot('dmuGate',dmuGateSite);
 solid(...gateD,44.95,3.25);blockers.at(-1).angle=.24;
-const gateG=[119.11662445,176.22919723],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
+const gateG=[122.273,181.332],gmuGateSite=group(scene,...[gateG[0],0,gateG[1]]);
 // The authored sign has an intrinsic -0.314 rad yaw; compensate to face the default camera.
 gmuGateSite.rotation.y=.554;
 gmuGateSite.scale.set(1.65,1.65,1.25);
 campusPaving(gmuGateSite,0,0,22,6.2);
 box(gmuGateSite,0,1.52,0,11.6,3.04,1.25,'#a76548');signText(gmuGateSite,'GEORGE MASON UNIVERSITY',0,1.6,.66,10.5,1);
-schoolGateName(gmuGateSite,'GEORGE MASON UNIVERSITY');
 solid(...gateG,36.3,7.75);blockers.at(-1).angle=.554;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
 const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
