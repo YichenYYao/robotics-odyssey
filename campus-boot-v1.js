@@ -7202,13 +7202,13 @@ $('start').onclick=()=>{
  clearRoute();
  player.set(spawnPoint[0],roverGroundHeight,spawnPoint[1]);
  rover.rotation.y=0;
- cameraHeight=205;
+ cameraHeight=167;
  cameraTargetY=8;
- pan.set(-5,0,-114);
+ pan.set(-5,0,-137);
  focus.set(player.x,0,player.z-10);
  const aspect=innerWidth/innerHeight;
  const compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
- const referenceHalfHeight=Math.max(430/(2*aspect*(compact?.94:.93)),130);
+ const referenceHalfHeight=Math.max(430/(2*aspect*(compact?.94:.93)),135);
  setZoom(referenceHalfHeight/narrowViewportScale(aspect));
  setTimeout(scheduleAssets,250);
 };
