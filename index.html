@@ -72,8 +72,8 @@ button:active{transform:scale(.97)}
  .prompt{bottom:calc(76px + var(--sab))}
 }
 @media (min-width:761px) and (pointer:fine){.minimap{width:258px}.minimap canvas{width:232px;height:auto;aspect-ratio:384/304}.travel-list{width:258px;top:273px}}#game canvas{cursor:grab}#game canvas:active{cursor:grabbing}#map{cursor:grab}#map:active{cursor:grabbing}/* Dialog anchored to the actual welcome character rather than the gate. */
-.sign.welcome-speech{transform:translate(-22%,-100%);max-width:234px;white-space:normal;text-align:left;line-height:1.35;padding:10px 14px;border:1px solid #a3b5a7;background:#fffcf1f5;color:#37544b;font-size:13px;font-weight:700;border-radius:15px;filter:drop-shadow(0 3px 5px #2e443229)}
-.sign.welcome-speech:after{width:12px;height:12px;left:22%;bottom:-7px;transform:translateX(-50%) rotate(45deg);border-right:1px solid #a3b5a7;border-bottom:1px solid #a3b5a7;border-radius:1px;background:#fffcf1}
+.sign.welcome-speech{transform:translate(-85%,-100%);max-width:234px;white-space:normal;text-align:left;line-height:1.35;padding:10px 14px;border:1px solid #a3b5a7;background:#fffcf1f5;color:#37544b;font-size:13px;font-weight:700;border-radius:15px;filter:drop-shadow(0 3px 5px #2e443229)}
+.sign.welcome-speech:after{width:12px;height:12px;left:85%;bottom:-7px;transform:translateX(-50%) rotate(45deg);border-right:1px solid #a3b5a7;border-bottom:1px solid #a3b5a7;border-radius:1px;background:#fffcf1}
 .sign.welcome-speech.active,.sign.welcome-speech.visited{background:#fffcf1;color:#37544b}
 @media(max-width:700px){.sign.welcome-speech{font-size:11px;max-width:145px;padding:7px 9px;transform:translate(-40%,-100%)}.sign.welcome-speech:after{left:40%}}
 .hobby-sign{font-size:13px!important;background:#f7f4ea!important;border:1px solid #a8bcb2!important;color:#31574d!important;white-space:nowrap;pointer-events:auto;}
@@ -98,5 +98,5 @@ setTimeout(()=>{if(!window.worldReady)document.getElementById('loader').textCont
 setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startup is taking too long'})},30000);
 </script>
 <script defer src="./skills-campus.js?v=5"></script>
-<script defer src="./campus-boot-v1.js?v=welcome-avatar" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
+<script defer src="./campus-boot-v1.js?v=clear-building-labels" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
 </body></html>
