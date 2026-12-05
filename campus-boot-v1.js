@@ -6576,9 +6576,9 @@ function terrainPoly(poly,y,color,layer=0){let shape=new T.Shape();poly.forEach(
 terrainPoly([[-650,-650],[650,-650],[650,650],[-650,650]],-.06,'#8ba679',-1);
 terrainPoly(campus,-.025,C.grass,0);
 for(const d of districts){const m=terrainPoly(d.poly,.002,d.color,1);m.userData.stage=d.stage;}
-const pond=scaled([[-5,23],[3,26],[11,23],[19,20],[23,11],[19,4],[23,-4],[14,-11],[5,-12],[-2,-8],[-10,-4],[-12,5],[-10,15]]);
+const pond=[[17,48],[36,61],[53,62],[70,62],[77,47],[74,30],[72,12],[65,-16],[57,-37],[37,-45],[15,-40],[0,-29],[-11,-15],[-13,4],[-9,17],[1,32]];
 terrainPoly(pond,.016,'#527f95',2);
-const [lakeX,lakeZ]=sitePoint(5,7);const water=pond.map(([x,z])=>[lakeX+(x-lakeX)*.91,lakeZ+(z-lakeZ)*.91]);terrainPoly(water,.029,'#4089a6',3);
+const [lakeX,lakeZ]=[32,10];const water=pond.map(([x,z])=>[lakeX+(x-lakeX)*.91,lakeZ+(z-lakeZ)*.91]);terrainPoly(water,.029,'#4089a6',3);
 const routes=[];
 function curvedRoad(points,width=4,kind='road'){
  let curve=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)));let count=Math.max(12,Math.ceil(curve.getLength()/1.55)),sample=curve.getPoints(count).map(v=>[v.x,v.z]);routes.push({points:sample,width:Math.max(width,3.3),kind});
@@ -6989,24 +6989,20 @@ for(const st of hobbySigns){st.x=parkX+st.x*hobbyScale;st.z=parkOffset+st.z*hobb
 const roadNodes={entry:[3,86.5],eduTop:[3,65],eduBottom:[0,43],westJ:[-17,30],center:[-19,-37],lower:[-7,-57],parkApproach:[71,-88],westFar:[-121.87,1.55],eastFar:[103,-12],westAcademic:[-40,27],eastAcademic:[26,35],eastJ:[102,-28]};
 const path=(points,width=5)=>curvedRoad(scaled(points.map(p=>typeof p==='string'?roadNodes[p]:p)),width,'road');
 curvedRoad([...scaled([roadNodes.entry,roadNodes.eduTop,roadNodes.eduBottom,roadNodes.westJ,[-19,12],[-22,-8],[-24,-23]]),[-52,-46],ringPoint(Math.PI/2)],6.5);
-path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45]],4.8);
+path(['eduTop',[-8,77],[-26,86],[-48,87],[-70,69],[-72,45],[-59,32],'westAcademic'],4.8);
 path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
 path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
-const skillRoadPoint=([x,z])=>[skillX+Math.cos(-.197)*x+Math.sin(-.197)*z,skillZ-Math.sin(-.197)*x+Math.cos(-.197)*z];
-const skillRing=[[-101,-46],[-91,-64],[-42,-66],[35,-65],[87,-61],[99,-43],[100,25],[91,54],[48,61],[-36,61],[-85,54],[-101,35]];
-const westIndustry=[-252,-77];
-curvedRoad([sitePoint(-72,45),[-149,25],[-184,11],[-219,-16],westIndustry,[-278,-123],skillRoadPoint(skillRing[11])],5.8);
-curvedRoad([westIndustry,[-222,-80],[-179,-84],[-132,-87],ringPoint(Math.PI)],5.5);
-curvedRoad([...skillRing,skillRing[0]].map(skillRoadPoint),5.6);
-// The southeast road follows the green edge of the central square.
-curvedRoad([ringPoint(0),[45,-86],[95,-65],sitePoint(85,-44),sitePoint(...roadNodes.eastJ)],6);
-const parkFront=hobbyPlot([0,-125.2]),parkRear=hobbyPlot([-15,-198]);
-curvedRoad([skillRoadPoint(skillRing[5]),[-51,-199],[8,-190],hobbyPlot([-15,-198])],5.5);
-curvedRoad([parkFront,...[[-25,-130],[-51,-133],[-68,-151],[-66,-176],[-48,-194]].map(hobbyPlot),parkRear],4.6);
-curvedRoad([parkRear,...[[25,-200],[51,-192],[65,-172],[62,-145],[46,-132],[23,-129]].map(hobbyPlot),parkFront],4.6);
+const westIndustry=[-240,-78],skillAccess=[-171,-147],upperJunction=[-88,-153];
+const eastMainJunction=[95,-65],eastResearch=sitePoint(...roadNodes.eastJ);
+const hobbyEntrance=[parkX+1,parkZ+36];
+curvedRoad([sitePoint(-72,45),[-147,27],[-182,9],[-217,-24],westIndustry,[-254,-106],[-242,-139],[-211,-150],skillAccess],5.8);
+curvedRoad([westIndustry,[-214,-83],[-176,-88],[-132,-94],ringPoint(Math.PI)],5.5);
+curvedRoad([skillAccess,[-143,-142],[-116,-143],upperJunction,ringPoint(-Math.PI*.71)],5.5);
+curvedRoad([ringPoint(0),[46,-87],eastMainJunction,sitePoint(85,-44),eastResearch],6);
+curvedRoad([upperJunction,[-78,-193],[-50,-216],[-8,-220],[51,-208],[111,-187],[162,-162],[194,-126],[207,-83],[204,-43],eastResearch],5.8);
+curvedRoad([eastMainJunction,[91,-77],hobbyEntrance],4.5);
 path(['eastFar','eastJ'],5);
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
-curvedRoad([parkFront,[108,-74],[128,-56],sitePoint(85,-44)],5.4);
 // Pedestrian approaches meet the curb of existing academic roads; never run through a building footprint.
 for(const [st,routeId] of [[dmuStation,1],[gmuStation,2],[wellwitStation,4],[askmaeStation,5],[workshopStation,6]]){
  const r=routes[routeId];const [nearX,nearZ]=r.points.reduce((best,p)=>Math.hypot(p[0]-st.x,p[1]-st.z)<Math.hypot(best[0]-st.x,best[1]-st.z)?p:best,r.points[0]);
@@ -7049,7 +7045,7 @@ function localBench(parent,x,z,a){let g=group(parent,x,0,z);g.rotation.y=a;box(g
 function localTree(parent,x,z,h=1.6){cyl(parent,x,.6*h,z,.13*h,h*1.2,'#715239');ball(parent,x,h*1.45,z,.83*h,1.02*h,.75*h,'#557d49');ball(parent,x+.45*h,h*1.38,z,.62*h,.7*h,.60*h,'#70984e')}
 function siteLabel(g,label,x,z,w=8){box(g,x,1.18,z,w,.83,.15,C.dark);signText(g,label,x,1.18,z+.09,w-.15,.72);for(let q of [-1,1])cyl(g,x+q*(w/2-.3),.56,z,.06,1.1,C.dark)}
 // Low-profile lakeside dock, lily pads, shoreline stones and a moving fountain.
-const [shoreX,shoreZ]=sitePoint(22,10),[deckX,deckZ]=sitePoint(25,10);
+const [shoreX,shoreZ]=[75,43],[deckX,deckZ]=[78,43];
 let shoreDeck=group(scene,deckX,.12,deckZ);shoreDeck.rotation.y=Math.atan2(shoreX-deckX,shoreZ-deckZ)-Math.PI/2;
 box(shoreDeck,0,.2,0,6.5,.34,3.8,'#ab9375');for(let i=0;i<10;i++)box(shoreDeck,-2.95+i*.65,.39,0,.60,.05,3.6,'#c6ab84');for(let x of [-3,3])for(let z of [-1.7,1.7])rod(shoreDeck,[x,.37,z],[x,1.36,z],.07,C.dark);for(let z of [-1.7,1.7])rod(shoreDeck,[-3,1.25,z],[3,1.25,z],.04,C.dark);localBench(shoreDeck,0,.5,0);siteLabel(shoreDeck,'LAKE VIEW',0,2.4,5.5);
 for(let i=0;i<pond.length;i++){let [x,z]=pond[i],dx=x-lakeX,dz=z-lakeZ,n=Math.hypot(dx,dz);for(let j=0;j<3;j++){let t=i*3+j,px=x+dx/n*(.40+j*.3)+Math.sin(t*3.1)*.8,pz=z+dz/n*(.40+j*.3)+Math.cos(t*2.6)*.8;ball(scene,px,.23,pz,.35+.17*(j%2),.26,.34,'#8a9084');for(let q=0;q<3;q++)rod(scene,[px+.13*q,.12,pz],[px+.2*q,.65+q*.13,pz+.03],.025,'#6d8652')}}
@@ -7138,11 +7134,11 @@ const roadFleet=[
  [spot,4,.22,2.7,.85],[cartRobot('#e6b73f'),4,.10,3.5,-.9],[forkRobot('#cc9050'),4,.51,3.1,-.9],[deliveryRobot('#e4e8df'),4,.82,3.8,.9],[mobileManipulator('#528a9b'),4,.63,2.8,.9],
  [atlas,5,.43,2.4,-.75],[wheeledHumanoid('#f4f4e8','#b55c4b'),5,.18,3.0,.75],[inspectionRobot('#86a0bb'),5,.78,3.2,.75],
  [forkRobot(C.yellow),6,.36,2.6,-.65],[deliveryRobot('#5b987c'),6,.71,3.1,.65],[patrolDog('#b8c4cc'),7,.25,2.7,-.66],[mobileManipulator('#e5b23f'),7,.73,2.9,.66],
- [smallRover(),8,.38,2.5,-.9],[wheeledHumanoid('#e4e8e4','#436b7d'),8,.64,2.8,.9],[deliveryRobot('#efb854'),9,.18,3.6,-.72],[patrolDog('#d7e3e1'),9,.54,2.5,.72],[smallRover(),9,.80,2.2,-.72]
+ [smallRover(),8,.38,2.5,-.9],[wheeledHumanoid('#e4e8e4','#436b7d'),8,.64,2.8,.9],[deliveryRobot('#efb854'),8,.18,3.6,-.72],[patrolDog('#d7e3e1'),8,.54,2.5,.72],[smallRover(),8,.80,2.2,-.72]
 ];
 roadFleet.push([patrolDog('#ccd5d8'),10,.22,2.8,.8],[cartRobot('#69a2ab'),10,.65,3.5,-.9]);
 for(let [obj,routeId,phase,speed,lane] of roadFleet){obj.g.scale.setScalar(1.25);patrol(obj,routes[routeId],phase,speed,lane*1.12,.22)}
-for(let [id,phase,speed,alt] of [[0,.09,6.4,5.4],[0,.57,5.6,7.0],[4,.35,5.8,4.8],[5,.77,5.2,6.2],[9,.53,4.8,5.8]]){let fly=drone(scene,0,0);fly.scale.setScalar(1.25);patrol({g:fly},routes[id],phase,speed,0,alt+.4)}
+for(let [id,phase,speed,alt] of [[0,.09,6.4,5.4],[0,.57,5.6,7.0],[4,.35,5.8,4.8],[5,.77,5.2,6.2],[8,.53,4.8,5.8]]){let fly=drone(scene,0,0);fly.scale.setScalar(1.25);patrol({g:fly},routes[id],phase,speed,0,alt+.4)}
 // Avatar and pathfinding. All world coordinates use x/z; movement is camera-relative.
 const spawnPoint=sitePoint(3.2,85.5);const rover=roverModel(scene,...spawnPoint);rover.scale.setScalar(1.55);rover.position.y=.24;focus.set(spawnPoint[0],0,spawnPoint[1]-10);modelSlot('player',rover);const player=rover.position;
 const keys=new Set(), visited=new Set();const touchMode=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=760;let joystick={x:0,z:0};let route=[],routeTarget=null,nearest=null,visible=false,pendingStation=null;
