@@ -6554,7 +6554,7 @@ function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,
 function geoWarp(x,z){const k=T.MathUtils.smoothstep(z,-125,-90),xx=x+19*(1-k)+k*(12*Math.sin((z+27)/38)+.14*z+8*Math.sin(x/36)*Math.cos(z/64)),zz=z-4*(1-k)+k*(.21*x+10*Math.sin((x+23)/47)+5*Math.sin(z/35)*Math.sin(x/58));return [xx,zz]}
 function sitePoint(x,z){return geoWarp(x,z).map(v=>v*S)}
 const [oldParkX,oldParkZ]=sitePoint(57,-109);
-const parkX=oldParkX-19,parkZ=oldParkZ+70;
+const parkX=oldParkX-19,parkZ=oldParkZ+59;
 const skillOffset=[31,28];
 const shiftSkills=([x,z])=>[x+skillOffset[0],z+skillOffset[1]];
 const [skillX,skillZ]=shiftSkills(sitePoint(-103,-102));
@@ -6967,8 +6967,8 @@ const hobbyStation=station('hobbies','Hobbies',-1,-181,C.blue,'Beyond robotics, 
 const hobbySigns=[
  ['Hiking',-34,17,-252],
  ['Skiing',24,14,-265],
- ['Fitness',-34,4,-186],
- ['Swimming',24,3.4,-184]
+ ['Fitness',-34,16,-202],
+ ['Swimming',24,6,-188]
 ].map(([name,x,y,z])=>{const el=document.createElement('button');el.className='sign hobby-sign';el.textContent=name;el.onclick=()=>open(hobbyStation);$('signs').append(el);return {el,x,y,z}});
 // Translate the entire recreation park (including obstacles and station) as one rigid site.
 const hobbyScale=.85;
@@ -6994,14 +6994,12 @@ path(['eduTop',[15,83],[42,90],[72,77],[75,50],[57,34],'eastAcademic'],4.8);
 path(['eduBottom','eastAcademic',[47,26],[57,20],[66,20],[77,9],[84,-3],[91,-3],'eastFar'],5);
 const westIndustry=[-270,-72],askmaeOuterBend=[-282,-140],skillAccess=[-171,-147],upperJunction=[-88,-153];
 const eastMainJunction=[95,-65],eastResearch=sitePoint(...roadNodes.eastJ);
-const hobbyEntrance=[parkX+1,parkZ+36];
 curvedRoad([sitePoint(-72,45),[-147,27],[-183,8],[-230,-27],westIndustry,[-286,-106],askmaeOuterBend,[-253,-155],[-213,-154],skillAccess],5.8);
 curvedRoad([westIndustry,[-247,-74],[-220,-79],[-179,-85],[-132,-93],ringPoint(Math.PI)],5.5);
 routes.at(-1).omitStartCap=true;
 curvedRoad([skillAccess,[-143,-142],[-116,-143],upperJunction,ringPoint(-Math.PI*.71)],5.5);
-curvedRoad([ringPoint(0),[46,-87],eastMainJunction,sitePoint(85,-44),eastResearch],6);
+curvedRoad([ringPoint(0),[43,-86],[66,-76],eastMainJunction,sitePoint(85,-44),eastResearch],6);
 curvedRoad([upperJunction,[-78,-193],[-50,-216],[-8,-220],[51,-208],[111,-187],[162,-162],[194,-126],[207,-83],[204,-43],eastResearch],5.8);
-curvedRoad([eastMainJunction,[91,-77],hobbyEntrance],4.5);
 path(['eastFar','eastJ'],5);
 routes.push({points:Array.from({length:193},(_,i)=>ringPoint(i*Math.PI/96)),width:10,kind:'road'});
 curvedRoad([askmaeOuterBend,[-303,-169],[-311,-207],[-307,-246],[-282,-291],[-231,-310],[-177,-312],[-126,-294],[-96,-255],[-82,-218],[-78,-193]],5.7);
@@ -7253,7 +7251,7 @@ function drawMap(){
 }
 function move(dx,dz){if(framedSkill&&Math.hypot(player.x-framedSkill.x,player.z-framedSkill.z)>23)framedSkill=null;let x=player.x+dx,z=player.z+dz;if(walkable(x,z)){player.x=x;player.z=z}else{if(walkable(x,player.z))player.x=x;if(walkable(player.x,z))player.z=z;}if(Math.abs(dx)+Math.abs(dz)>.001){let a=Math.atan2(dx,dz);rover.rotation.y=a}}
 let last=performance.now(),lastHUD=0;
-function updateHUD(){for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=zoom<100&&(!camera.isPerspectiveCamera||d<65)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;let seen=(!camera.isPerspectiveCamera||d<28)&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';$('mission').textContent=nearest?nearest.label:'Explore the research base';$('status').textContent=nearest?(touchMode()?'Tap Explore to open the exhibit.':'Press E to open the exhibit.'):route.length?'Navigating to destination…':'Explore any district. Drag to view the map.';drawMap()}
+function updateHUD(){for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;let seen=(!camera.isPerspectiveCamera||d<28)&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';$('mission').textContent=nearest?nearest.label:'Explore the research base';$('status').textContent=nearest?(touchMode()?'Tap Explore to open the exhibit.':'Press E to open the exhibit.'):route.length?'Navigating to destination…':'Explore any district. Drag to view the map.';drawMap()}
 function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
 $('count').textContent='0 / '+stations.length;resize();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
 
