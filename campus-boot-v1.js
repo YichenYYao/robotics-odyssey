@@ -6155,7 +6155,7 @@ function buildResearch(ctx) {
    collision(x,z,0,-d/2+.3,w,.8);
    for(const s of [-1,1])collision(x,z,s*(w/2-.35),-d/2+3,.5,6);
    const [tx,tz]=local(x,z,0,d/2-1.2);
-   const [ax,az]=local(x,z,0,-d/2);
+   const [ax,az]=local(x,z,0,d/2);
    const st=station(id,label,tx,tz,color,desc,entries,ax,az);
    st.stage=1;
    st.marker.classList.add('research-sign');
@@ -6577,7 +6577,7 @@ const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 const researchLayout={angle:.24,scale:1.67,sites:{
- lab:[271,29,43,34],pursuit:[134,26,40,32],coupled:[362,68,40,32],flocking:[268,139,40,44]
+ lab:[344,-1,43,34],pursuit:[257,20,40,32],coupled:[369,102,40,32],flocking:[282,123,40,44]
 }};
 const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
  const {angle,scale}=researchLayout;
@@ -6586,7 +6586,7 @@ const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
 });
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[348,122]},
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[319,59]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
  {name:'SKILLS',subtitle:'ENGINEERING WORKSHOP',stage:2,color:'#aac09d',map:'#617f50',poly:[
   [-67,0],[-64,-20],[-51,-32],[-34,-31],[-22,-26],[-8,-33],[9,-34],[23,-27],[38,-33],[53,-31],[65,-22],[68,-7],
@@ -7274,7 +7274,7 @@ $('start').onclick=()=>{
  rover.rotation.y=0;
  cameraHeight=167;
  cameraTargetY=8;
- pan.set(36,0,-137);
+ pan.set(56,0,-137);
  focus.set(player.x,0,player.z-10);
  const aspect=innerWidth/innerHeight;
  const compact=matchMedia('(max-width:760px),(pointer:coarse)').matches;
@@ -7368,7 +7368,7 @@ function researchLabelPositions(){
   const width=s.marker.offsetWidth||Math.ceil(s.marker.textContent.length*6.4+16),height=s.marker.offsetHeight||22;
   if(z<=-1||z>=1||x<width/2+4||x>innerWidth-width/2-4)continue;
   for(const gap of [5,11,18,26,35,45,57,71,87,105,126,150]){
-   const y=e.top-gap,rect={left:x-width/2-2,right:x+width/2+2,top:y-height-1,bottom:y+1};
+   const y=e.bottom+height+gap,rect={left:x-width/2-2,right:x+width/2+2,top:y-height-1,bottom:y+1};
    if(rect.top<5||y>innerHeight-40||envelopes.some(other=>overlaps(rect,other))||placed.some(other=>overlaps(rect,other)))continue;
    if(pointIn(x,(rect.top+rect.bottom)/2,pondScreen)||
       pondScreen.some((p,i)=>crosses(rect,p,pondScreen[(i+1)%pondScreen.length]))||
