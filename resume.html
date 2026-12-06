@@ -6,28 +6,51 @@
 <meta name="description" content="Yichen Yao — robotics field engineering, multi-agent systems research, and selected work.">
 <title>Yichen Yao — Portfolio</title>
 <style>
-:root{color-scheme:light;--paper:#f7f5ef;--ink:#242d29;--muted:#515c55;--accent:#21594b;--line:#d0d7cf}
+:root{color-scheme:light;--paper:#fbf6e9;--ink:#292b24;--muted:#50584c;--accent:#285949;--line:#cbc8b5;--clay:#a4452d}
 *{box-sizing:border-box}
+html{scroll-padding-top:1rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
 a{color:var(--accent);text-underline-offset:.24em}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.wrap{width:min(100% - 3rem,54rem);margin:auto}
-header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.5rem;padding-block:1.4rem;border-bottom:1px solid var(--line)}
-header a,footer a{font-size:.91rem}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(100% - 2.5rem,61rem);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.5rem;padding-block:1.35rem}
+header{border-bottom:1px solid var(--line)}
+header a,footer a{font-size:.92rem}
 nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
-.intro{padding-block:clamp(3rem,9vw,6rem) 3rem}
-h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08}
-h1{font-size:clamp(3.3rem,9vw,6rem);letter-spacing:-.06em;margin:0 0 1.1rem}
-h2{font-size:2.15rem;margin:0}
-h3{font-size:1rem;margin:0}
+.intro{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(11rem,16rem);align-items:center;gap:1.5rem;padding-block:clamp(3.2rem,8vw,6.7rem)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(3.35rem,7.4vw,6.2rem);letter-spacing:-.073em;margin:0 0 1.45rem}
+h2{font-size:clamp(2.3rem,5vw,3.45rem);letter-spacing:-.052em;margin:0}
+h3{font-size:1.04rem;margin:0}
 p{margin:.35rem 0 0}
-.intro p{max-width:39rem;font-size:1.17rem}
+.intro p{max-width:34rem;font-size:clamp(1.04rem,2vw,1.2rem)}
 .intro p+p{margin-top:.8rem}
-section{border-top:1px solid var(--line);padding-block:2rem 2.4rem;display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.1rem 2rem}
-section article+article{margin-top:1.3rem}
+#rover{width:100%;height:auto;aspect-ratio:4/3}
+#rover[hidden]{display:none}
+.journey{position:relative;padding-left:clamp(1.45rem,4vw,3.1rem)}
+.track{position:absolute;inset:0 auto 2rem 4px;width:2px;background:var(--line);border-radius:100%;transform:rotate(.22deg)}
+.track span{display:block;width:100%;height:100%;background:var(--clay);transform:scaleY(var(--travel,0));transform-origin:top}
+section{position:relative;border-top:1px solid var(--line);padding-block:2.3rem 3.3rem;display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr);gap:1.4rem 2rem}
+section::before{content:"";position:absolute;left:calc(-1 * clamp(1.45rem,4vw,3.1rem));top:2.8rem;width:10px;height:10px;border:2px solid var(--clay);border-radius:50%;background:var(--paper)}
+article{padding:.1rem 0 .9rem}
+article+article{border-top:1px solid var(--line);padding-top:1rem}
 .meta{color:var(--muted);font-size:.9rem}
-footer{border-top:1px solid var(--line);border-bottom:0;margin-bottom:1rem}
-@media(max-width:640px){.wrap{width:calc(100% - 2rem)} section{grid-template-columns:1fr}}
+article a{display:inline-block;transition:transform .2s ease}
+article a:hover{transform:translateX(.2rem)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1.2rem 0}
+.interest-card{background:#e5ebdf;border:1px solid #a3b2a3;border-radius:.35rem;padding:.75rem;min-width:0}
+.interest-card:nth-child(2){background:#f4e4c8;border-color:#c5ac7d}
+.interest-card:nth-child(3){background:#e4eaf0;border-color:#a3b3c4}
+.interest-card summary{cursor:pointer;font-weight:650}
+.interest-card p{font-size:.88rem;line-height:1.45}
+.interest-card[open]{transform:translateY(-.18rem)}
+.interest-card{transition:transform .2s ease}
+footer{border-top:1px solid var(--line);margin-bottom:1rem}
+canvas{display:block}
+@media(max-width:650px){.intro{grid-template-columns:1fr;gap:.6rem}.intro canvas{width:min(47%,10rem);justify-self:end}section{grid-template-columns:1fr}}
+@media(max-width:440px){.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.track span{transform:none}}
+@media print{header,footer,canvas,.track{display:none!important}.wrap{width:100%}.journey{padding-left:0}section::before{display:none}section{break-inside:avoid;padding-block:1rem}}
 </style>
 </head>
 <body>
@@ -43,10 +66,15 @@ footer{border-top:1px solid var(--line);border-bottom:0;margin-bottom:1rem}
 </header>
 <main>
   <div class="intro">
+    <div>
     <h1>Hi, I’m Yichen Yao.</h1>
     <p>I’m an Electrical and Computer Engineering Ph.D. student at George Mason University. I study how robots and other autonomous agents make decisions together under uncertainty.</p>
     <p>I’ve worked on those questions in research and on the warehouse floor, where I helped get mobile robots mapped, tested, and ready to operate.</p>
+    </div>
+    <canvas id="rover" width="320" height="240" aria-hidden="true" hidden></canvas>
   </div>
+  <div class="journey">
+  <div class="track" aria-hidden="true"><span></span></div>
   <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Work</h2>
     <div>
@@ -94,12 +122,102 @@ footer{border-top:1px solid var(--line);border-bottom:0;margin-bottom:1rem}
   <section id="interests" aria-labelledby="interests-title">
     <h2 id="interests-title">Interests</h2>
     <div>
-      <p>Away from the lab, I enjoy swimming, hiking, and skiing. You can find all three in the recreation district of my 3D campus.</p>
+      <p>Away from the lab, I like getting outside and spending time in the water.</p>
+      <div class="cards">
+        <details class="interest-card"><summary>Swimming</summary><p>Visit the lap pool in the recreation district.</p></details>
+        <details class="interest-card"><summary>Hiking</summary><p>Follow the wooded trail up to the summit overlook.</p></details>
+        <details class="interest-card"><summary>Skiing</summary><p>Find the groomed runs and chairlift on the ski mountain.</p></details>
+      </div>
       <p><a href="./index.html#start">Explore Robotics Odyssey →</a></p>
     </div>
   </section>
+  </div>
 </main>
 <footer><a href="https://github.com/YichenYYao">GitHub ↗</a><a href="./index.html#start">Back to the 3D campus →</a></footer>
 </div>
+<script>
+const canvas = document.querySelector('#rover');
+const pen = canvas.getContext('2d');
+const track = document.querySelector('.track');
+const journey = document.querySelector('.journey');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let queued = false;
+
+function drawRover(x = 0, y = 0) {
+  pen.clearRect(0, 0, 320, 240);
+  pen.lineWidth = 2.6;
+  pen.lineCap = 'round';
+  pen.lineJoin = 'round';
+  pen.strokeStyle = '#a4452d';
+  pen.beginPath();
+  pen.moveTo(18, 205);
+  pen.bezierCurveTo(71, 215, 77, 166, 133, 183);
+  pen.bezierCurveTo(189, 201, 241, 210, 299, 162);
+  pen.stroke();
+
+  pen.strokeStyle = '#285949';
+  pen.fillStyle = '#e5ebdf';
+  pen.beginPath();
+  pen.moveTo(84, 129);
+  pen.lineTo(102, 99);
+  pen.lineTo(209, 96);
+  pen.lineTo(239, 123);
+  pen.lineTo(230, 154);
+  pen.lineTo(94, 154);
+  pen.closePath();
+  pen.fill();
+  pen.stroke();
+  for (const wheel of [111, 209]) {
+    pen.beginPath();
+    pen.arc(wheel, 157, 18, 0, 2 * Math.PI);
+    pen.fill();
+    pen.stroke();
+    pen.beginPath();
+    pen.arc(wheel, 157, 6, 0, 2 * Math.PI);
+    pen.stroke();
+  }
+  pen.beginPath();
+  pen.moveTo(148, 98);
+  pen.lineTo(153, 59);
+  pen.lineTo(168, 49);
+  pen.stroke();
+  pen.beginPath();
+  pen.roundRect(144, 35, 68, 29, 12);
+  pen.fill();
+  pen.stroke();
+  pen.fillStyle = '#285949';
+  for (const lens of [165, 190]) {
+    pen.beginPath();
+    pen.arc(lens + x, 49 + y, 4, 0, 2 * Math.PI);
+    pen.fill();
+  }
+}
+function updateTrack() {
+  queued = false;
+  const bounds = journey.getBoundingClientRect();
+  const progress = (innerHeight * .52 - bounds.top) / bounds.height;
+  track.style.setProperty('--travel', Math.max(0, Math.min(1, progress)));
+}
+function scheduleTrack() {
+  if (!queued) {
+    queued = true;
+    requestAnimationFrame(updateTrack);
+  }
+}
+if (pen) {
+  canvas.hidden = false;
+  drawRover();
+  canvas.addEventListener('pointermove', (event) => {
+    if (reduced.matches || event.pointerType !== 'mouse') return;
+    const bounds = canvas.getBoundingClientRect();
+    drawRover((event.clientX - bounds.left) / bounds.width * 8 - 4,
+      (event.clientY - bounds.top) / bounds.height * 6 - 3);
+  });
+  canvas.addEventListener('pointerleave', () => drawRover());
+}
+addEventListener('scroll', scheduleTrack, { passive: true });
+addEventListener('resize', scheduleTrack);
+updateTrack();
+</script>
 </body>
 </html>
