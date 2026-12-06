@@ -128,7 +128,7 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     <ul class="experience-bullets">
       <li><strong>Objective.</strong> Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. For example, one robot sees that the main route is blocked, while another sees that a detour is open. The model must combine both observations to decide whether the team can still reach its destination.</li>
       <li><strong>Method.</strong> Sample multimodal observations in NVIDIA Isaac Sim, generate questions that require evidence from multiple robots, and fine-tune Qwen with LoRA variants. Use distributed event memory to retain what each robot observed and when.</li>
-      <li><strong>Progress.</strong> Generated 1,500 multimodal episodes across 30+ scene configurations. Evaluation focuses on whether the model can answer questions that require combining observations across robots, using single-robot inputs and base Qwen as baselines.</li>
+      <li><strong>Progress.</strong> Built a simulation dataset with questions that require combining observations from different robots. The dataset supports testing whether the fine-tuned model can draw conclusions that a single robot’s observations cannot support.</li>
     </ul>
   </article>
 </template>
@@ -144,7 +144,7 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     <ul class="experience-bullets">
       <li><strong>Problem.</strong> Formulated a two-attacker, one-defender reach–avoid game in which the defender uses Bayesian beliefs to infer which attacker carries the hidden key.</li>
       <li><strong>Method.</strong> Run an MCCFR-based solver offline at sampled game states to estimate action-probability priors conditioned on positions and beliefs. Train a neural network to predict those priors at new states in the region, then use them to guide online Monte Carlo tree search for action selection.</li>
-      <li><strong>Results.</strong> Generated 10,000 solver-policy samples. On held-out states, the learned prior achieved a KL divergence of 0.3422 and matched the solver’s top-ranked action in 55.33% of cases.</li>
+      <li><strong>Results.</strong> The learned policy approximates the offline solver’s action preferences on previously unseen states and provides a starting point for online tree search.</li>
     </ul>
   </article>
 </template>
