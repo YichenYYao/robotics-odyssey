@@ -54,11 +54,49 @@ footer{border-top:1px solid var(--line);margin-bottom:1rem}
 @media(max-width:440px){.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 @media print{header,footer,.portrait,.ink-route{display:none!important}.wrap{width:100%}.journey{padding-left:0}section::before{display:none}section{break-inside:avoid;padding-block:1rem}}
+
+:root{color-scheme:dark;--paper:#16191d;--ink:#f3ebdc;--muted:#b6bdb9;--accent:#a9e0ce;--line:#363d41;--clay:#94c9bd}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.wrap{width:min(100% - 3rem,66rem)}
+header{position:absolute;inset:0 0 auto;z-index:1;border:0;padding-block:1.5rem}
+header nav a{color:var(--muted)}
+header a,footer a{text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+.intro{min-height:94svh;grid-template-columns:minmax(12rem,24rem) minmax(0,27rem);justify-content:center;gap:clamp(2.7rem,8vw,7rem);padding-block:7rem 6rem}
+.intro-copy{grid-column:2;grid-row:1}
+.intro .portrait{grid-column:1;grid-row:1;width:min(100%,23rem);justify-self:center;align-self:center}
+h1,h2{font-family:ui-rounded,"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;line-height:1.02}
+h1{font-size:clamp(2.95rem,6.3vw,5.35rem);font-weight:730;letter-spacing:-.073em;margin:0 0 1.55rem}
+h2{font-weight:620;letter-spacing:-.063em}
+.intro p{max-width:29ch;color:var(--muted);font-size:clamp(1rem,1.7vw,1.17rem);line-height:1.65}
+.portrait path{stroke-width:2.2}
+.ink-route path{stroke-width:1.65}
+.ink-route .ink-entry{opacity:.76}
+.hello-robot{display:block;width:clamp(4.6rem,9vw,6.9rem);height:auto;margin:0 0 .8rem -.55rem;color:var(--ink);overflow:visible}
+.hello-robot path,.hello-robot ellipse,.hello-robot circle{fill:none;stroke:currentColor;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}
+.hello-robot .robot-ground{opacity:.28;stroke-width:1.5}
+.robot-body{transform-box:fill-box;transform-origin:50% 92%;animation:robot-sway 3.9s ease-in-out infinite}
+.robot-eyes{transform-box:fill-box;transform-origin:center;animation:robot-blink 5.4s infinite}
+.hello-robot .robot-pupils circle{fill:currentColor;stroke:none}
+.robot-pupils{transform:translate(var(--look-x,0px),var(--look-y,0px));transition:transform .13s ease-out}
+@keyframes robot-sway{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-3px) rotate(7deg)}}
+@keyframes robot-blink{0%,36%,42%,74%,80%,100%{transform:scaleY(1)}39%,77%{transform:scaleY(.10)}}
+.interest-card:nth-child(n){background:#1d2225;border-color:var(--line)}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 2rem)}
+  header{gap:.42rem 1rem;padding-block:1rem}
+  .intro{grid-template-columns:1fr;align-content:center;gap:2rem;padding-block:8.2rem 4.2rem;min-height:95svh}
+  .intro .portrait{grid-column:1;grid-row:1;width:min(56%,15rem);justify-self:start;margin-left:1rem}
+  .intro-copy{grid-column:1;grid-row:2;margin-left:clamp(.8rem,6vw,2rem)}
+  .intro p{max-width:36ch}
+}
+@media(prefers-reduced-motion:reduce){.robot-body,.robot-eyes{animation:none}}
+@media print{:root{color-scheme:light;--paper:#fff;--ink:#111;--muted:#333;--accent:#15463a;--line:#bbb}.hello-robot{display:none}.intro{display:block;min-height:0;padding:0 0 1rem}.interest-card:nth-child(n){background:#fff}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<svg class="ink-route" aria-hidden="true"><path/><circle class="ink-tip" r="3.5" hidden/></svg>
+<svg class="ink-route" aria-hidden="true"><path class="ink-entry"/><path class="ink-exit"/><circle class="ink-tip" r="3.5" hidden/></svg>
 <header>
   <a href="./index.html#start">← Robotics Odyssey</a>
   <nav aria-label="Portfolio sections">
@@ -70,14 +108,28 @@ footer{border-top:1px solid var(--line);margin-bottom:1rem}
 </header>
 <main>
   <div class="intro">
-    <div>
-    <h1>Hi, I’m Yichen Yao.</h1>
-    <p>I’m an Electrical and Computer Engineering Ph.D. student at George Mason University. I study how robots and other autonomous agents make decisions together under uncertainty.</p>
-    <p>I’ve worked on those questions in research and on the warehouse floor, where I helped get mobile robots mapped, tested, and ready to operate.</p>
+    <div class="intro-copy">
+    <svg class="hello-robot" viewBox="0 0 112 100" aria-hidden="true">
+      <path class="robot-ground" d="M29 92 Q55 95 83 91"/>
+      <g class="robot-body">
+        <path d="M55 27 Q54 17 60 11 M33 76 L28 87 M77 76 L82 86 M26 46 Q16 44 17 57 M84 46 Q95 43 98 34"/>
+        <circle cx="62" cy="8" r="3.5"/>
+        <path d="M43 28 Q34 29 29 35 Q24 42 26 59 Q27 74 42 77 Q57 79 73 76 Q86 73 86 59 L85 44 Q83 30 69 28 Q56 26 43 28Z"/>
+        <g class="robot-eyes">
+          <ellipse cx="44" cy="51" rx="8" ry="11"/>
+          <ellipse cx="67" cy="50" rx="8" ry="11"/>
+          <g class="robot-pupils"><circle cx="45" cy="52" r="2.4"/><circle cx="68" cy="51" r="2.4"/></g>
+        </g>
+        <path d="M52 66 Q56 68 61 65"/>
+      </g>
+    </svg>
+    <h1>Hi, I’m Yichen.</h1>
+    <p>I study how robots make decisions together and help get them working in the field.</p>
+    <p>I’m an ECE Ph.D. student at George Mason University.</p>
     </div>
     <svg class="portrait" viewBox="0 0 300 282" role="img" aria-labelledby="portrait-title">
       <title id="portrait-title">Line portrait of Yichen Yao</title>
-      <g><path d="M36 274 C47 255 53 238 77 226 Q99 215 124 205 L127 174 C110 162 97 143 93 124 Q82 127 77 112 Q70 92 81 91 C72 70 75 48 89 33 Q108 14 132 17 C148 3 174 5 197 17 Q227 33 232 59 Q236 76 229 97 C240 93 239 111 232 121 Q227 128 221 125 C216 151 203 166 185 176 L188 204 Q217 216 237 226 Q261 237 272 260"/>
+      <g><path d="M132 17 Q108 14 89 33 C75 48 72 70 81 91 Q70 92 77 112 Q82 127 93 124 C97 143 110 162 127 174 L124 205 Q99 215 77 226 C53 238 47 255 36 274 M132 17 C148 3 174 5 197 17 Q227 33 232 59 Q236 76 229 97 C240 93 239 111 232 121 Q227 128 221 125 C216 151 203 166 185 176 L188 204 Q217 216 237 226 Q261 237 272 260"/>
       <path d="M81 91 Q84 105 94 109 Q92 88 103 64 Q111 48 129 39 Q123 61 134 79 Q138 60 139 49 Q146 72 157 88 Q155 69 153 55 Q166 76 175 81 Q171 63 168 53 Q185 67 196 88 Q206 101 221 102 L229 97"/>
       <path d="M92 70 Q99 45 118 35 M101 31 Q118 22 138 24 M146 23 Q180 20 207 52 M161 30 Q186 40 202 67"/>
       <path d="M91 101 L104 105 C106 97 119 94 132 96 C144 98 148 107 144 118 C140 132 128 138 117 133 C107 129 103 116 104 105 M144 104 Q151 99 160 103 C163 94 178 91 190 93 C204 94 211 103 208 114 C205 127 196 133 185 132 C172 131 162 119 160 103 M208 101 L225 96"/>
@@ -153,7 +205,8 @@ footer{border-top:1px solid var(--line);margin-bottom:1rem}
 const page = document.querySelector('.wrap');
 const portrait = document.querySelector('.portrait');
 const strokes = [...portrait.querySelectorAll('path')];
-const route = document.querySelector('.ink-route path');
+const entry = document.querySelector('.ink-entry');
+const route = document.querySelector('.ink-exit');
 const portraitTip = portrait.querySelector('circle');
 const routeTip = document.querySelector('.ink-route circle');
 const sections = [...document.querySelectorAll('.journey section')];
@@ -186,6 +239,11 @@ function measure() {
   const bounds = page.getBoundingClientRect();
   const image = portrait.getBoundingClientRect();
   const imageScale = image.width / 300;
+  const hairX = image.left - bounds.left + 132 * imageScale;
+  const hairY = image.top - bounds.top + 17 * imageScale;
+  const entryX = Math.max(8, hairX - Math.min(68, hairX * .45));
+  entry.setAttribute('d', 'M ' + entryX + ' -2 C ' + (entryX - 12) + ' ' + (hairY * .49) +
+    ', ' + (hairX + 28) + ' ' + (hairY * .72) + ', ' + hairX + ' ' + hairY);
   const x = image.left - bounds.left + 291 * imageScale;
   const y = image.top - bounds.top + 277 * imageScale;
   const markers = sections.map(section => section.getBoundingClientRect().top - bounds.top + 50);
@@ -211,7 +269,7 @@ function measure() {
 function render() {
   const still = reducedMotion.matches;
   const progress = Math.max(0, Math.min(1, scroll / portraitEnd));
-  let distance = portraitLength * (still ? 1 : .48 + .52 * progress);
+  let distance = portraitLength * (still ? 1 : .67 + .33 * progress);
   portraitTip.setAttribute('hidden', '');
   routeTip.setAttribute('hidden', '');
   strokes.forEach((stroke, index) => {
@@ -250,6 +308,20 @@ addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', layout);
 reducedMotion.addEventListener('change', layout);
 layout();
+
+const robot = document.querySelector('.hello-robot');
+let lookFrame = 0;
+addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+  cancelAnimationFrame(lookFrame);
+  lookFrame = requestAnimationFrame(() => {
+    const bounds = robot.getBoundingClientRect();
+    const x = (event.clientX - bounds.left - bounds.width / 2) / 75;
+    const y = (event.clientY - bounds.top - bounds.height / 2) / 75;
+    robot.style.setProperty('--look-x', Math.max(-3, Math.min(3, x)) + 'px');
+    robot.style.setProperty('--look-y', Math.max(-3, Math.min(3, y)) + 'px');
+  });
+}, { passive: true });
 </script>
 </body>
 </html>
