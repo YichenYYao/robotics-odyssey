@@ -7434,7 +7434,7 @@ function researchLabelPositions(){
   const s=e.s,[anchorX,,z]=project(new T.Vector3(s.anchorX,s.anchorHeight,s.anchorZ));
   const width=s.marker.offsetWidth||Math.ceil(s.marker.textContent.length*6.4+16),height=s.marker.offsetHeight||22;
   if(z<=-1||z>=1||anchorX<0||anchorX>innerWidth)continue;
-  findPosition: for(const gap of [4,9,16,24,34,45])for(const offset of [0,-12,12,-24,24]){
+  findPosition: for(const gap of [2,4,9,16,24,34,45])for(const offset of [0,-12,12,-24,24,-36,36,-42,42]){
    const x=anchorX+offset;
    if(x<width/2+4||x>innerWidth-width/2-4)continue;
    const y=e.bottom+height+gap,rect={left:x-width/2-2,right:x+width/2+2,top:y-height-1,bottom:y+1};
