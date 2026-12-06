@@ -93,11 +93,22 @@ h2{font-weight:620;letter-spacing:-.063em}
 }
 @media(prefers-reduced-motion:reduce){.robot-body,.robot-eyes{animation:none}}
 @media print{:root{color-scheme:light;--paper:#fff;--ink:#111;--muted:#333;--accent:#15463a;--line:#bbb}.hello-robot{display:none}.intro{display:block;min-height:0;padding:0 0 1rem}.interest-card:nth-child(n){background:#fff}}
+
+.ink-tip rect{fill:var(--accent);stroke:none}
+.ink-tip path{fill:none;stroke:var(--paper);stroke-width:1;stroke-linecap:round}
+.ink-tip[hidden]{display:none}
+.portrait-lines path{stroke-width:2.1}
+.ink-route .ink-entry{opacity:.92}
+@media(max-width:650px){
+ .intro{align-content:start;gap:2.55rem;padding-top:7.1rem;padding-bottom:3.4rem}
+ .intro-copy{grid-row:1}
+ .intro .portrait{grid-row:2;width:min(78%,18rem);justify-self:center;margin-left:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<svg class="ink-route" aria-hidden="true"><path class="ink-entry"/><path class="ink-exit"/><circle class="ink-tip" r="3.5" hidden/></svg>
+<svg class="ink-route" aria-hidden="true"><path class="ink-entry"/><path class="ink-exit"/><g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g></svg>
 <header>
   <a href="./index.html#start">← Robotics Odyssey</a>
   <nav aria-label="Portfolio sections">
@@ -129,16 +140,15 @@ h2{font-weight:620;letter-spacing:-.063em}
     <p>I’m an ECE Ph.D. student at George Mason University.</p>
     </div>
     <svg class="portrait" viewBox="0 0 300 282" role="img" aria-labelledby="portrait-title">
-      <title id="portrait-title">Line portrait of Yichen Yao</title>
-      <g><path d="M132 17 Q108 14 89 33 C75 48 72 70 81 91 Q70 92 77 112 Q82 127 93 124 C97 143 110 162 127 174 L124 205 Q99 215 77 226 C53 238 47 255 36 274 M132 17 C148 3 174 5 197 17 Q227 33 232 59 Q236 76 229 97 C240 93 239 111 232 121 Q227 128 221 125 C216 151 203 166 185 176 L188 204 Q217 216 237 226 Q261 237 272 260"/>
-      <path d="M81 91 Q84 105 94 109 Q92 88 103 64 Q111 48 129 39 Q123 61 134 79 Q138 60 139 49 Q146 72 157 88 Q155 69 153 55 Q166 76 175 81 Q171 63 168 53 Q185 67 196 88 Q206 101 221 102 L229 97"/>
-      <path d="M92 70 Q99 45 118 35 M101 31 Q118 22 138 24 M146 23 Q180 20 207 52 M161 30 Q186 40 202 67"/>
-      <path d="M91 101 L104 105 C106 97 119 94 132 96 C144 98 148 107 144 118 C140 132 128 138 117 133 C107 129 103 116 104 105 M144 104 Q151 99 160 103 C163 94 178 91 190 93 C204 94 211 103 208 114 C205 127 196 133 185 132 C172 131 162 119 160 103 M208 101 L225 96"/>
-      <path d="M111 91 Q124 85 137 90 M168 88 Q181 82 195 86 M114 109 Q124 104 134 108 M172 106 Q181 101 192 105 M124 107 l1 2 M181 104 l1 2 M151 111 Q150 125 145 132 Q150 137 158 133 M135 147 Q143 147 152 145 Q160 145 169 145 M140 152 Q152 157 163 151"/>
-      <path d="M124 205 Q128 221 151 235 Q174 224 188 204 M124 204 L110 207 L99 240 L127 231 L151 249 L175 230 L202 240 L196 208 M146 246 L155 246 L164 273 M145 248 L141 273 M112 213 L78 228 L83 240 L104 230 M197 216 L232 230 L226 241 L201 231"/>
-      <path d="M272 260 Q280 270 291 277"/></g>
-      <circle class="ink-tip" r="3.5" hidden/>
-    </svg>
+<title id="portrait-title">Yichen Yao in three-quarter profile</title>
+<g class="portrait-lines"><path d="M225 71 C224 83 225 96 231 109 C235 120 244 126 254 135 Q259 141 251 145 L240 148 Q237 152 240 157 Q243 161 237 164 Q241 169 235 174 C235 189 221 197 207 196 Q180 194 161 177 Q146 165 140 149"/>
+<path d="M140 149 C128 156 117 146 114 133 Q109 119 119 115 Q129 113 137 126 C133 110 146 98 147 82 Q149 61 167 54 Q164 68 176 81 Q178 68 180 60 Q186 77 197 83 Q195 70 194 64 Q208 70 225 71 C233 56 219 41 202 32 Q191 16 164 25 C145 18 111 30 99 53 C83 73 96 105 114 124"/>
+<path d="M113 70 Q117 46 147 35 M125 82 Q132 55 154 44 M159 34 Q187 30 205 47"/>
+<path d="M126 114 Q156 113 179 108 C184 97 198 94 210 96 Q227 97 227 108 C226 122 215 132 201 131 C184 130 178 119 179 108 M227 106 Q231 103 234 105 M191 108 Q201 101 214 104 M204 103 l1 3 M220 161 Q229 161 236 159"/>
+<path d="M145 155 C150 177 147 193 141 209 C126 222 111 227 89 238 Q62 252 49 270 M204 196 Q196 215 211 231 L224 256 Q243 268 252 277 M141 209 Q163 239 194 256 L224 277 M132 216 Q156 250 188 270 M211 231 Q202 250 194 256"/>
+<path d="M49 270 Q42 277 31 280"/></g>
+<g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g>
+</svg>
   </div>
   <div class="journey">
   
@@ -205,17 +215,20 @@ h2{font-weight:620;letter-spacing:-.063em}
 <script>
 const page = document.querySelector('.wrap');
 const portrait = document.querySelector('.portrait');
-const strokes = [...portrait.querySelectorAll('path')];
+const strokes = [...portrait.querySelectorAll('.portrait-lines path')];
 const entry = document.querySelector('.ink-entry');
 const route = document.querySelector('.ink-exit');
-const portraitTip = portrait.querySelector('circle');
-const routeTip = document.querySelector('.ink-route circle');
+const portraitTip = portrait.querySelector('.ink-tip');
+const routeTip = document.querySelector('.ink-route .ink-tip');
 const sections = [...document.querySelectorAll('.journey section')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const lengths = strokes.map(stroke => stroke.getTotalLength());
 const portraitLength = lengths.reduce((sum, length) => sum + length, 0);
 
+let entryLength = 0;
 let routeLength = 0;
+let opening = 0;
+let openingStart;
 let portraitEnd = 1;
 let routeEnd = 1;
 let scroll = window.scrollY;
@@ -231,8 +244,9 @@ function drawStroke(path, length, distance) {
 
 function placeTip(tip, path, distance) {
   const point = path.getPointAtLength(distance);
-  tip.setAttribute('cx', point.x);
-  tip.setAttribute('cy', point.y);
+  const ahead = path.getPointAtLength(Math.min(path.getTotalLength(), distance + 2));
+  const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
+  tip.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + angle + ')');
   tip.removeAttribute('hidden');
 }
 
@@ -240,13 +254,27 @@ function measure() {
   const bounds = page.getBoundingClientRect();
   const image = portrait.getBoundingClientRect();
   const imageScale = image.width / 300;
-  const hairX = image.left - bounds.left + 132 * imageScale;
-  const hairY = image.top - bounds.top + 17 * imageScale;
-  const entryX = Math.max(8, hairX - Math.min(68, hairX * .45));
-  entry.setAttribute('d', 'M ' + entryX + ' -2 C ' + (entryX - 12) + ' ' + (hairY * .49) +
-    ', ' + (hairX + 28) + ' ' + (hairY * .72) + ', ' + hairX + ' ' + hairY);
-  const x = image.left - bounds.left + 291 * imageScale;
-  const y = image.top - bounds.top + 277 * imageScale;
+  const foreheadX = image.left - bounds.left + 225 * imageScale;
+  const foreheadY = image.top - bounds.top + 71 * imageScale;
+  const heading = document.querySelector('h1').getBoundingClientRect();
+  const titleX = heading.left - bounds.left;
+  const underline = heading.bottom - bounds.top + 10;
+  const right = bounds.width - 3;
+  const mobile = matchMedia('(max-width: 650px)').matches;
+  const bendY = mobile ? image.top - bounds.top - 18 : underline;
+  const curve = mobile
+    ? 'C ' + (right + 14) + ' 78, ' + right + ' ' + (underline - 25) + ', ' + (right - 42) + ' ' + underline +
+      ' C ' + (right - 99) + ' ' + (underline + 14) + ', ' + titleX + ' ' + underline + ', ' + (titleX - 7) + ' ' + (underline + 8) +
+      ' C -7 ' + (underline + 29) + ', -5 ' + bendY + ', 38 ' + bendY +
+      ' C ' + (foreheadX + 162) + ' ' + (bendY - 17) + ', ' + (foreheadX + 83) + ' ' + (foreheadY + 10) + ', ' + foreheadX + ' ' + foreheadY
+    : 'C ' + (right + 53) + ' ' + (underline * .51) + ', ' + (right + 51) + ' ' + underline + ', ' + (right - 43) + ' ' + (underline + 1) +
+      ' C ' + (right - 111) + ' ' + (underline + 11) + ', ' + (titleX + 29) + ' ' + (underline - 6) + ', ' + (titleX - 9) + ' ' + (underline + 4) +
+      ' C ' + (foreheadX + 105) + ' ' + (underline + 18) + ', ' + (foreheadX + 70) + ' ' + (foreheadY - 26) + ', ' + foreheadX + ' ' + foreheadY;
+  entry.setAttribute('d', 'M ' + right + ' 0 ' + curve);
+  entryLength = entry.getTotalLength();
+
+  const x = image.left - bounds.left + 31 * imageScale;
+  const y = image.top - bounds.top + 280 * imageScale;
   const markers = sections.map(section => section.getBoundingClientRect().top - bounds.top + 50);
   const firstStop = markers[0];
   const end = sections.at(-1).getBoundingClientRect().bottom - bounds.top - 18;
@@ -270,9 +298,13 @@ function measure() {
 function render() {
   const still = reducedMotion.matches;
   const progress = Math.max(0, Math.min(1, scroll / portraitEnd));
-  let distance = portraitLength * (still ? 1 : .82 + .18 * progress);
+  const distanceThroughHero = (entryLength + portraitLength) *
+    (still ? 1 : opening * (.94 + .06 * progress));
+  let distance = distanceThroughHero - entryLength;
   portraitTip.setAttribute('hidden', '');
   routeTip.setAttribute('hidden', '');
+  const entryDrawn = drawStroke(entry, entryLength, distanceThroughHero);
+  if (!still && entryDrawn > 0 && entryDrawn < entryLength) placeTip(routeTip, entry, entryDrawn);
   strokes.forEach((stroke, index) => {
     const length = lengths[index];
     const drawn = drawStroke(stroke, length, distance);
@@ -289,10 +321,13 @@ function animate(time) {
   const elapsed = previousTime ? time - previousTime : 16;
   previousTime = time;
   const target = window.scrollY;
+  openingStart ??= time;
+  const played = Math.min(1, (time - openingStart) / 2250);
+  opening = target > 30 || reducedMotion.matches ? 1 : Math.max(opening, played * played * (3 - 2 * played));
   scroll += (target - scroll) * (1 - Math.exp(-elapsed / 85));
   if (Math.abs(target - scroll) < .3 || reducedMotion.matches) scroll = target;
   render();
-  frame = scroll === target ? 0 : requestAnimationFrame(animate);
+  frame = scroll === target && opening === 1 ? 0 : requestAnimationFrame(animate);
   if (!frame) previousTime = 0;
 }
 
@@ -309,6 +344,7 @@ addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', layout);
 reducedMotion.addEventListener('change', layout);
 layout();
+schedule();
 
 const robot = document.querySelector('.hello-robot');
 let lookFrame = 0;
