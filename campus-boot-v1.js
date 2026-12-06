@@ -6577,7 +6577,7 @@ const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 const researchLayout={angle:.24,scale:1.67,sites:{
- lab:[274,19,43,34],pursuit:[134,26,40,32],coupled:[347,65,40,32],flocking:[271,131,40,44]
+ lab:[262,19,43,34],pursuit:[134,26,40,32],coupled:[335,65,40,32],flocking:[259,131,40,44]
 }};
 const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
  const {angle,scale}=researchLayout;
@@ -6586,7 +6586,7 @@ const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
 });
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[327,112]},
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[315,112]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
  {name:'ROBOTICS & AI',stage:2,color:'#adbf9c',map:'#617f50',poly:[],worldLabel:[skillX,skillZ]},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[57,-137],[66,-166],[53,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),worldLabel:hobbyPlot([23,-137])}
@@ -7248,7 +7248,37 @@ let routeLine=null;const destination=ring(scene,0,.22,0,.72,'#258c99',.08);desti
 function drawRoute(){destination.visible=route.length>0;if(route.length){let d=route.at(-1);destination.position.set(d[0],.22,d[1])}if(routeLine){scene.remove(routeLine);routeLine.geometry.dispose();routeLine.material.dispose();routeLine=null}if(route.length){routeLine=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(player.x,.15,player.z),...route.map(([x,z])=>new T.Vector3(x,.15,z))]),new T.LineDashedMaterial({color:'#526e65',dashSize:.45,gapSize:.22}));routeLine.computeLineDistances();scene.add(routeLine)}}
 function clearRoute(){route=[];pendingStation=null;drawRoute()}
 function smoothPath(path){let out=[],start=[player.x,player.z],i=0;function lineClear(a,b){let dist=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(dist/.32));for(let k=1;k<=n;k++)if(!walkable(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n))return false;return true}while(i<path.length){let j=i;for(let k=i+1;k<path.length&&k<i+48;k++){if(!lineClear(start,path[k]))break;j=k}out.push(path[j]);start=path[j];i=j+1}return out}
-function go(x,z){pan.set(0,0,0);pendingStation=null;route=smoothPath(findPath(x,z));routeTarget=route.length?route.at(-1):null;drawRoute()}
+const manualSpeed=20,routeSeconds=4.5;
+let routeSpeed=manualSpeed;
+function go(x,z){
+ pan.set(0,0,0);pendingStation=null;
+ route=smoothPath(findPath(x,z));
+ routeTarget=route.length?route.at(-1):null;
+ let prev=[player.x,player.z],length=0;
+ for(const point of route){length+=Math.hypot(point[0]-prev[0],point[1]-prev[1]);prev=point}
+ routeSpeed=Math.max(manualSpeed,length/routeSeconds);
+ drawRoute();
+}
+function advanceRoute(distance){
+ let changed=false;
+ while(route.length&&distance>0){
+  const [x,z]=route[0],dx=x-player.x,dz=z-player.z,len=Math.hypot(dx,dz);
+  if(len>1e-6){
+   const step=Math.min(distance,len);
+   const px=player.x+dx*step/len,pz=player.z+dz*step/len;
+   if(!walkable(px,pz)){clearRoute();return}
+   player.x=px;player.z=pz;rover.rotation.y=Math.atan2(dx,dz);
+   distance-=step;
+   if(step<len)break;
+  }
+  route.shift();changed=true;
+ }
+ if(changed)drawRoute();
+ if(!route.length&&pendingStation){
+  const s=pendingStation;pendingStation=null;
+  if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s);
+ }
+}
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
 function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(Math.max(32,v.w*.58))}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
@@ -7455,7 +7485,7 @@ function technicalLabelPositions(){
  return positions;
 }
 function updateHUD(){const researchLabels=researchLabelPositions();const techLabels=technicalLabelPositions();for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;const aligned=s.techLab?techLabels.get(s):s===gateStation?placeWelcomeSpeech(s.marker,x):researchLabels.get(s);if(aligned)[x,y]=aligned;let seen=(!(s.techLab||s.researchEnvelope||s===gateStation)||!!aligned)&&(!camera.isPerspectiveCamera||d<(s.researchEnvelope?65:28))&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';drawMap()}
-function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}let dt=Math.min(.12,(now-last)/1000);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;move(vx*dt*8,vz*dt*8)}else if(route.length){let [x,z]=route[0],a=x-player.x,b=z-player.z,d=Math.hypot(a,b);if(d<.15){route.shift();drawRoute();if(!route.length&&pendingStation){let s=pendingStation;pendingStation=null;if(Math.hypot(player.x-s.x,player.z-s.z)<5)open(s)}}else{let step=Math.min(d,dt*8);move(a/d*step,b/d*step)}}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
+function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}const elapsed=(now-last)/1000,dt=Math.min(.12,elapsed);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;const steps=Math.max(1,Math.ceil(dt*manualSpeed/.55));for(let i=0;i<steps;i++)move(vx*dt*manualSpeed/steps,vz*dt*manualSpeed/steps)}else if(route.length){advanceRoute(elapsed*routeSpeed)}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
 $('count').textContent='0 / '+stations.length;resize();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
 
 
