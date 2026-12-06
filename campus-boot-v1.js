@@ -6166,7 +6166,8 @@ function buildResearch(ctx) {
    st.researchView={x,z,w:w*scale,d:d*scale};
    st.researchEnvelope=[-w/2,w/2].flatMap(u=>[-d/2,d/2].flatMap(v=>{
     const [px,pz]=local(x,z,u,v);
-    return [0,(wallH+.5)*scale].map(y=>new T.Vector3(px,y,pz));
+    const top=v<0?(wallH+.5)*scale:1.5*scale;
+    return [0,top].map(y=>new T.Vector3(px,y,pz));
    }));
    // Short pedestrian approach from the exhibit's own marked entrance.
    stripe(g,-w/2+1.5,d/2-1.25,.5,1.3,color);stripe(g,w/2-1.5,d/2-1.25,.5,1.3,color);
