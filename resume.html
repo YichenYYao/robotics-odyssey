@@ -25,15 +25,17 @@ h3{font-size:1.04rem;margin:0}
 p{margin:.35rem 0 0}
 .intro p{max-width:34rem;font-size:clamp(1.04rem,2vw,1.2rem)}
 .intro p+p{margin-top:.8rem}
-.portrait{width:100%;height:auto;overflow:visible;color:var(--accent)}
-.portrait path{animation:draw-portrait var(--draw) ease-in-out var(--delay) both}
-.portrait-tail{stroke:var(--clay)}
-@keyframes draw-portrait{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.portrait{display:block;width:100%;height:auto;overflow:visible;color:var(--accent)}
+.portrait path,.ink-route path{fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+.portrait path:last-child,.ink-route{color:var(--clay)}
+.ink-route{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
+.ink-tip{fill:var(--clay);stroke:var(--paper);stroke-width:1.3}
+.ink-tip[hidden]{display:none}
+.wrap{position:relative}
+@media(prefers-reduced-motion:reduce){.ink-tip{display:none}}
 .journey{position:relative;padding-left:clamp(1.45rem,4vw,3.1rem)}
-.track{position:absolute;inset:0 auto 2rem 4px;width:2px;background:var(--line);border-radius:100%;transform:rotate(.22deg)}
-.track span{display:block;width:100%;height:100%;background:var(--clay);transform:scaleY(var(--travel,0));transform-origin:top}
 section{position:relative;border-top:1px solid var(--line);padding-block:2.3rem 3.3rem;display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr);gap:1.4rem 2rem}
-section::before{content:"";position:absolute;left:calc(-1 * clamp(1.45rem,4vw,3.1rem));top:2.8rem;width:10px;height:10px;border:2px solid var(--clay);border-radius:50%;background:var(--paper)}
+section::before{content:"";position:absolute;left:calc(-1 * clamp(1.45rem,4vw,3.1rem));top:2.8rem;width:10px;height:10px;border:1px solid var(--clay);border-radius:50%;background:transparent}
 article{padding:.1rem 0 .9rem}
 article+article{border-top:1px solid var(--line);padding-top:1rem}
 .meta{color:var(--muted);font-size:.9rem}
@@ -50,12 +52,13 @@ article a:hover{transform:translateX(.2rem)}
 footer{border-top:1px solid var(--line);margin-bottom:1rem}
 @media(max-width:650px){.intro{grid-template-columns:1fr;gap:.6rem}.intro .portrait{width:min(62%,13rem);justify-self:center}section{grid-template-columns:1fr}}
 @media(max-width:440px){.cards{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.track span{transform:none}.portrait path{animation:none}}
-@media print{header,footer,.portrait,.track{display:none!important}.wrap{width:100%}.journey{padding-left:0}section::before{display:none}section{break-inside:avoid;padding-block:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media print{header,footer,.portrait,.ink-route{display:none!important}.wrap{width:100%}.journey{padding-left:0}section::before{display:none}section{break-inside:avoid;padding-block:1rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<svg class="ink-route" aria-hidden="true"><path/><circle class="ink-tip" r="3.5" hidden/></svg>
 <header>
   <a href="./index.html#start">← Robotics Odyssey</a>
   <nav aria-label="Portfolio sections">
@@ -72,20 +75,20 @@ footer{border-top:1px solid var(--line);margin-bottom:1rem}
     <p>I’m an Electrical and Computer Engineering Ph.D. student at George Mason University. I study how robots and other autonomous agents make decisions together under uncertainty.</p>
     <p>I’ve worked on those questions in research and on the warehouse floor, where I helped get mobile robots mapped, tested, and ready to operate.</p>
     </div>
-    <svg class="portrait" viewBox="0 0 300 270" role="img" aria-labelledby="portrait-title">
-      <title id="portrait-title">Line-drawn portrait of Yichen Yao, based on his campus avatar</title>
-      <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-        <path pathLength="1" style="--delay:0ms;--draw:1250ms" d="M33 247 C49 240 56 220 74 207 C86 198 107 193 123 183 L125 166 C109 157 101 146 97 132 C89 137 82 129 81 118 C80 109 86 105 92 109 C87 96 85 83 89 69 C83 51 97 31 123 24 C144 12 177 16 196 32 C210 36 222 50 222 69 Q224 91 211 109 C217 105 223 109 222 119 C221 128 216 135 208 131 C203 148 194 160 178 169 L179 184 C194 193 215 198 229 208 C244 219 251 233 264 240"/>
-        <path pathLength="1" style="--delay:620ms;--draw:880ms" d="M92 109 Q96 95 97 80 Q108 70 119 54 Q137 66 157 68 Q176 70 187 61 Q198 68 203 82 L211 109 M102 61 Q111 41 136 35 M128 49 Q155 50 173 38 M188 42 Q204 49 208 63"/>
-        <path pathLength="1" style="--delay:1180ms;--draw:780ms" d="M94 106 L104 102 M104 102 Q106 96 120 96 L136 96 Q145 96 146 104 L145 115 Q144 124 134 125 L117 125 Q106 125 104 114 Z M146 105 Q151 102 156 105 M156 104 Q157 96 166 96 L184 96 Q196 96 198 103 L197 115 Q195 124 185 125 L169 125 Q159 125 157 117 Z M198 103 L210 107"/>
-        <path pathLength="1" style="--delay:1730ms;--draw:620ms" d="M119 109 Q125 106 131 109 M172 109 Q178 106 184 109 M152 112 Q150 121 147 128 Q151 131 157 129 M133 141 Q150 153 167 140"/>
-        <path pathLength="1" style="--delay:2080ms;--draw:730ms" d="M123 183 Q131 197 150 202 Q169 197 179 184 M112 190 Q124 208 150 214 Q177 207 189 190 M79 220 L72 242 M220 220 L228 242"/>
-      </g>
-      <path class="portrait-tail" pathLength="1" style="--delay:2500ms;--draw:560ms" d="M264 240 Q276 248 278 258" fill="none" stroke-width="2.7" stroke-linecap="round"/>
+    <svg class="portrait" viewBox="0 0 300 282" role="img" aria-labelledby="portrait-title">
+      <title id="portrait-title">Line portrait of Yichen Yao</title>
+      <g><path d="M36 274 C47 255 53 238 77 226 Q99 215 124 205 L127 174 C110 162 97 143 93 124 Q82 127 77 112 Q70 92 81 91 C72 70 75 48 89 33 Q108 14 132 17 C148 3 174 5 197 17 Q227 33 232 59 Q236 76 229 97 C240 93 239 111 232 121 Q227 128 221 125 C216 151 203 166 185 176 L188 204 Q217 216 237 226 Q261 237 272 260"/>
+      <path d="M81 91 Q84 105 94 109 Q92 88 103 64 Q111 48 129 39 Q123 61 134 79 Q138 60 139 49 Q146 72 157 88 Q155 69 153 55 Q166 76 175 81 Q171 63 168 53 Q185 67 196 88 Q206 101 221 102 L229 97"/>
+      <path d="M92 70 Q99 45 118 35 M101 31 Q118 22 138 24 M146 23 Q180 20 207 52 M161 30 Q186 40 202 67"/>
+      <path d="M91 101 L104 105 C106 97 119 94 132 96 C144 98 148 107 144 118 C140 132 128 138 117 133 C107 129 103 116 104 105 M144 104 Q151 99 160 103 C163 94 178 91 190 93 C204 94 211 103 208 114 C205 127 196 133 185 132 C172 131 162 119 160 103 M208 101 L225 96"/>
+      <path d="M111 91 Q124 85 137 90 M168 88 Q181 82 195 86 M114 109 Q124 104 134 108 M172 106 Q181 101 192 105 M124 107 l1 2 M181 104 l1 2 M151 111 Q150 125 145 132 Q150 137 158 133 M135 147 Q143 147 152 145 Q160 145 169 145 M140 152 Q152 157 163 151"/>
+      <path d="M124 205 Q128 221 151 235 Q174 224 188 204 M124 204 L110 207 L99 240 L127 231 L151 249 L175 230 L202 240 L196 208 M146 246 L155 246 L164 273 M145 248 L141 273 M112 213 L78 228 L83 240 L104 230 M197 216 L232 230 L226 241 L201 231"/>
+      <path d="M272 260 Q280 270 291 277"/></g>
+      <circle class="ink-tip" r="3.5" hidden/>
     </svg>
   </div>
   <div class="journey">
-  <div class="track" aria-hidden="true"><span></span></div>
+  
   <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Work</h2>
     <div>
@@ -147,25 +150,106 @@ footer{border-top:1px solid var(--line);margin-bottom:1rem}
 <footer><a href="https://github.com/YichenYYao">GitHub ↗</a><a href="./index.html#start">Back to the 3D campus →</a></footer>
 </div>
 <script>
-const track = document.querySelector('.track');
-const journey = document.querySelector('.journey');
-let queued = false;
+const page = document.querySelector('.wrap');
+const portrait = document.querySelector('.portrait');
+const strokes = [...portrait.querySelectorAll('path')];
+const route = document.querySelector('.ink-route path');
+const portraitTip = portrait.querySelector('circle');
+const routeTip = document.querySelector('.ink-route circle');
+const sections = [...document.querySelectorAll('.journey section')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const lengths = strokes.map(stroke => stroke.getTotalLength());
+const portraitLength = lengths.reduce((sum, length) => sum + length, 0);
 
-function updateTrack() {
-  queued = false;
-  const bounds = journey.getBoundingClientRect();
-  const progress = (innerHeight * .52 - bounds.top) / bounds.height;
-  track.style.setProperty('--travel', Math.max(0, Math.min(1, progress)));
+let routeLength = 0;
+let portraitEnd = 1;
+let routeEnd = 1;
+let scroll = window.scrollY;
+let frame = 0;
+let previousTime = 0;
+
+function drawStroke(path, length, distance) {
+  const visible = Math.min(length, Math.max(0, distance));
+  path.style.strokeDasharray = length + ' ' + (length + 1);
+  path.style.strokeDashoffset = length - visible;
+  return visible;
 }
-function scheduleTrack() {
-  if (!queued) {
-    queued = true;
-    requestAnimationFrame(updateTrack);
+
+function placeTip(tip, path, distance) {
+  const point = path.getPointAtLength(distance);
+  tip.setAttribute('cx', point.x);
+  tip.setAttribute('cy', point.y);
+  tip.removeAttribute('hidden');
+}
+
+function measure() {
+  const bounds = page.getBoundingClientRect();
+  const image = portrait.getBoundingClientRect();
+  const imageScale = image.width / 300;
+  const x = image.left - bounds.left + 291 * imageScale;
+  const y = image.top - bounds.top + 277 * imageScale;
+  const markers = sections.map(section => section.getBoundingClientRect().top - bounds.top + 50);
+  const firstStop = markers[0];
+  const end = sections.at(-1).getBoundingClientRect().bottom - bounds.top - 18;
+  const turn = Math.max(y + 16, firstStop - 18);
+  const commands = [
+    'M ' + x + ' ' + y,
+    'C ' + x + ' ' + turn + ', 5 ' + (turn - 14) + ', 5 ' + firstStop
+  ];
+  let last = firstStop;
+  for (const stop of [...markers.slice(1), end]) {
+    const halfway = (last + stop) / 2;
+    commands.push('C 3 ' + halfway + ', 8 ' + halfway + ', 5 ' + stop);
+    last = stop;
   }
+  route.setAttribute('d', commands.join(' '));
+  routeLength = route.getTotalLength();
+  portraitEnd = Math.max(100, Math.min(245, image.top + window.scrollY + image.height * .7));
+  routeEnd = Math.max(portraitEnd + 1, document.documentElement.scrollHeight - innerHeight);
 }
-addEventListener('scroll', scheduleTrack, { passive: true });
-addEventListener('resize', scheduleTrack);
-updateTrack();
+
+function render() {
+  const still = reducedMotion.matches;
+  const progress = Math.max(0, Math.min(1, scroll / portraitEnd));
+  let distance = portraitLength * (still ? 1 : .48 + .52 * progress);
+  portraitTip.setAttribute('hidden', '');
+  routeTip.setAttribute('hidden', '');
+  strokes.forEach((stroke, index) => {
+    const length = lengths[index];
+    const drawn = drawStroke(stroke, length, distance);
+    if (!still && distance > 0 && distance < length) placeTip(portraitTip, stroke, drawn);
+    distance -= length;
+  });
+
+  const routeProgress = (scroll - portraitEnd) / (routeEnd - portraitEnd);
+  const drawn = drawStroke(route, routeLength, routeLength * (still ? 1 : routeProgress));
+  if (!still && drawn > 0 && drawn < routeLength) placeTip(routeTip, route, drawn);
+}
+
+function animate(time) {
+  const elapsed = previousTime ? time - previousTime : 16;
+  previousTime = time;
+  const target = window.scrollY;
+  scroll += (target - scroll) * (1 - Math.exp(-elapsed / 85));
+  if (Math.abs(target - scroll) < .3 || reducedMotion.matches) scroll = target;
+  render();
+  frame = scroll === target ? 0 : requestAnimationFrame(animate);
+  if (!frame) previousTime = 0;
+}
+
+function schedule() {
+  if (!frame) frame = requestAnimationFrame(animate);
+}
+
+function layout() {
+  measure();
+  render();
+}
+
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', layout);
+reducedMotion.addEventListener('change', layout);
+layout();
 </script>
 </body>
 </html>
