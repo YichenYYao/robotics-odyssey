@@ -96,7 +96,7 @@ button:not(.sign):active{transform:scale(.97)}
 .meet-identity{display:flex;align-items:center;gap:13px;margin-bottom:13px}.meet-identity img{display:block;flex:0 0 auto;width:76px;height:76px;object-fit:cover;border-radius:16px;border:1px solid #d9d8cd}.meet-identity h3{margin-bottom:4px}.meet-identity p{font-size:14px}
 .dialog .mico-link{color:#175ca8}
 .dialog .company-title-link{color:#175ca8;text-underline-offset:.15em}
-.field-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.65rem;margin-top:1rem}.field-gallery figure{min-width:0;margin:0}.field-gallery img{display:block;width:100%;height:auto;border-radius:8px}.field-gallery figcaption{margin-top:.35em;color:#5d6d64;font-size:.85em}
+.field-media-heading{margin:1rem 0 .55rem;font-size:.95rem}.field-media-heading+.field-media{margin-top:0}.field-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.65rem;margin-top:1rem}.field-gallery figure{min-width:0;margin:0}.field-gallery img{display:block;width:100%;height:auto;border-radius:8px}
 .field-media{margin:1em 0 0}.field-media video{display:block;width:100%;height:auto;border-radius:8px;background:#27302e}.field-media figcaption{margin-top:.4em;color:#5d6d64;font-size:.85em}.experience-bullets{margin:0;padding-left:1.2em;color:#5d6d64;line-height:1.55}.experience-bullets li+li{margin-top:.5em}
 </style>
 
@@ -117,17 +117,17 @@ setTimeout(()=>{if(!window.worldReady)document.getElementById('loader').textCont
 setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startup is taking too long'})},30000);
 </script>
 <template id="wellwit-media">
+  <h4 class="field-media-heading">Field Test Video and Photos</h4>
   <figure class="field-media">
     <video controls muted playsinline preload="none" width="560" height="360" poster="./assets/wellwit-field-tests-poster.jpg" aria-label="WellWit mobile robot commissioning and field checks">
       <source src="./assets/wellwit-field-tests-v2.mp4" type="video/mp4">
       <track kind="captions" label="English" srclang="en" src="./assets/wellwit-field-tests.vtt">
     </video>
-    <figcaption>Field validation after configuring a mission. I checked route tracking and turning clearance, inspected fork-to-pallet alignment and transfer-station clearance, then verified travel with the pallet. These excerpts show checks from multiple test runs.</figcaption>
   </figure>
   <div class="field-gallery" aria-label="Field commissioning photos">
-    <figure><img src="./assets/wellwit-commissioning-redacted.jpg" alt="Mobile robot and service laptop during on-site setup" width="480" height="480" loading="lazy"><figcaption>On-site setup</figcaption></figure>
-    <figure><img src="./assets/wellwit-transfer.jpg" alt="Pallet beside the marked transfer station" width="480" height="480" loading="lazy"><figcaption>Transfer-station clearance</figcaption></figure>
-    <figure><img src="./assets/wellwit-loaded-travel.jpg" alt="Robot traveling with a blue pallet" width="480" height="480" loading="lazy"><figcaption>Loaded travel</figcaption></figure>
+    <figure><img src="./assets/wellwit-commissioning-redacted.jpg" alt="Mobile robot and service laptop during on-site setup" width="480" height="480" loading="lazy"></figure>
+    <figure><img src="./assets/wellwit-transfer.jpg" alt="Pallet beside the marked transfer station" width="480" height="480" loading="lazy"></figure>
+    <figure><img src="./assets/wellwit-loaded-travel.jpg" alt="Robot traveling with a blue pallet" width="480" height="480" loading="lazy"></figure>
   </div>
 </template>
 <template id="meet-profile">
