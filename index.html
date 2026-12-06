@@ -96,7 +96,7 @@ button:not(.sign):active{transform:scale(.97)}
 .meet-identity{display:flex;align-items:center;gap:13px;margin-bottom:13px}.meet-identity img{display:block;flex:0 0 auto;width:76px;height:76px;object-fit:cover;border-radius:16px;border:1px solid #d9d8cd}.meet-identity h3{margin-bottom:4px}.meet-identity p{font-size:14px}
 .dialog .mico-link{color:#175ca8}
 .dialog .company-title-link{color:#175ca8;text-underline-offset:.15em}
-.experience-bullets{margin:0;padding-left:1.2em;color:#5d6d64;line-height:1.55}.experience-bullets li+li{margin-top:.5em}
+.field-media{margin:1em 0 0}.field-media video{display:block;width:100%;height:auto;border-radius:8px;background:#27302e}.field-media figcaption{margin-top:.4em;color:#5d6d64;font-size:.85em}.experience-bullets{margin:0;padding-left:1.2em;color:#5d6d64;line-height:1.55}.experience-bullets li+li{margin-top:.5em}
 </style>
 
 </head><body>
@@ -115,6 +115,12 @@ window.addEventListener('error',function(e){if(!window.worldReady&&e.message)win
 setTimeout(()=>{if(!window.worldReady)document.getElementById('loader').textContent='Preparing the 3D campus…'},8000);
 setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startup is taking too long'})},30000);
 </script>
+<template id="wellwit-media"><figure class="field-media">
+  <video controls muted playsinline preload="none" width="320" height="144" poster="./assets/wellwit-deployment.jpg" aria-label="Warehouse robot and pallet during a field test">
+    <source src="./assets/wellwit-deployment.mp4" type="video/mp4">
+  </video>
+  <figcaption>Field testing a warehouse robot with a pallet.</figcaption>
+</figure></template>
 <template id="meet-profile">
   <div class="meet-profile">
     <section><h3>Robotics &amp; AI Campus</h3><p>Explore my education, research, internships, technical skills, and hobbies across the campus.</p></section>
@@ -139,5 +145,5 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
 </template>
 <script defer src="./skills-campus.js?v=7"></script>
 <script defer src="./technical-campus.js?v=2"></script>
-<script defer src="./campus-boot-v1.js?v=askmae-experience-3" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
+<script defer src="./campus-boot-v1.js?v=wellwit-experience-1" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
 </body></html>
