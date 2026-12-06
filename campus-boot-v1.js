@@ -6666,8 +6666,9 @@ campusPaving(dmu,0,28.3,33.0,10.0);
 for(const side of [-1,1])campusPaving(dmu,side*15.0,21.8,5.0,8.8);
 for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4+j*5;tree(x,z,1.15);solid(x,z,.68,.68)}}
 const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,
- 'I completed my B.Eng. in Automation at Dalian Maritime University in Dalian, China, from September 2019 to July 2023.',
- [['Relevant coursework','C/C++ Programming, Automatic Control Theory, MATLAB Programming, Optimal Control (MPC), Motion Control Systems, Embedded Systems (Ubuntu/Linux), Robotics Fundamentals (ROS), Intelligent Control, and Process Control Systems.'],
+ 'I began my undergraduate studies in Dalian, China.',
+ [['Bachelor’s Degree · 2019–2023','Bachelor of Engineering (B.Eng.) in Automation at Dalian Maritime University.'],
+  ['Relevant Coursework','C/C++ Programming, Automatic Control Theory, MATLAB Programming, Optimal Control (MPC), Motion Control Systems, Embedded Systems (Ubuntu/Linux), Robotics Fundamentals (ROS), Intelligent Control, and Process Control Systems.'],
   ['Award','Fujian Chamber of Commerce Scholarship (2020).']],-15+5,13+31.6);
 dmuStation.anchorHeight=.15;dmuStation.anchorZ+=12;
 const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
