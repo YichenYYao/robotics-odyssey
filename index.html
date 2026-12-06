@@ -126,10 +126,9 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     </ul>
     <p class="research-meta">National Science Foundation (NSF)</p>
     <ul class="experience-bullets">
-      <li>Built a scalable synthetic data pipeline in NVIDIA Isaac Sim for procedurally generated Infinigen homes, warehouses, and urban streets with multimodal sensor streams.</li>
-      <li>Designed event-driven scenarios for blocked areas, moved objects, revisited places, and occlusions. Generated 1,500 episodes across 30+ scene configurations with automatic question–answer labels for regions, objects, and places.</li>
-      <li>Developing a multimodal perception model that fine-tunes an open vision–language model with LoRA and adds an event-memory module for long-horizon spatial and temporal reasoning.</li>
-      <li>Implemented a batch scheduler that estimates peak GPU memory per scene and runs episode generation in parallel on a shared multi-GPU workstation.</li>
+      <li><strong>Objective.</strong> Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. For example, one robot sees that the main route is blocked, while another sees that a detour is open. The model must combine both observations to decide whether the team can still reach its destination.</li>
+      <li><strong>Method.</strong> Sample multimodal observations in NVIDIA Isaac Sim, generate questions that require evidence from multiple robots, and fine-tune Qwen with LoRA variants. Use distributed event memory to retain what each robot observed and when.</li>
+      <li><strong>Progress.</strong> Generated 1,500 multimodal episodes across 30+ scene configurations. Evaluation focuses on whether the model can answer questions that require combining observations across robots, using single-robot inputs and base Qwen as baselines.</li>
     </ul>
   </article>
 </template>
@@ -143,9 +142,9 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     </ul>
     <p class="research-meta">Army Research Laboratory (ARL)</p>
     <ul class="experience-bullets">
-      <li>Formulated a two-attacker, one-defender reach–avoid game in which the defender uses Bayesian beliefs to infer which attacker carries the hidden key.</li>
-      <li>Developed Bayesian Monte Carlo counterfactual regret minimization (MCCFR), combining belief updates with sampling-based exploration to learn policies without enumerating the full game tree.</li>
-      <li>Applied the approach to multi-step pursuit–evasion with combinatorial action spaces, reducing the computation required for policy learning.</li>
+      <li><strong>Problem.</strong> Formulated a two-attacker, one-defender reach–avoid game in which the defender uses Bayesian beliefs to infer which attacker carries the hidden key.</li>
+      <li><strong>Method.</strong> Run an MCCFR-based solver offline at sampled game states to estimate action-probability priors conditioned on positions and beliefs. Train a neural network to predict those priors at new states in the region, then use them to guide online Monte Carlo tree search for action selection.</li>
+      <li><strong>Results.</strong> Generated 10,000 solver-policy samples. On held-out states, the learned prior achieved a KL divergence of 0.3422 and matched the solver’s top-ranked action in 55.33% of cases.</li>
     </ul>
   </article>
 </template>
