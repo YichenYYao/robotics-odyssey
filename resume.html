@@ -145,6 +145,13 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
  .journey h2{margin-bottom:1.1rem}
 }
 @media print{.journey{width:100%}.journey section{margin-bottom:1.5rem}.entries{border-color:#bbb}}
+
+.portrait{color:#c7d7cf}
+.portrait-lines path{stroke-width:1.95}
+.portrait-lines path:nth-child(2),.portrait-lines path:nth-child(4){stroke-width:2.2}
+.portrait-lines .ink-detail{stroke-width:1.43;opacity:.86}
+.portrait .portrait-wash path{fill:#e8b967;fill-opacity:.2;stroke:none}
+.portrait-wash{opacity:var(--wash,1)}
 </style>
 </head>
 <body>
@@ -181,13 +188,19 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
     <p>I’m an ECE Ph.D. student at George Mason University.</p>
     </div>
     <svg class="portrait" viewBox="0 0 300 282" role="img" aria-labelledby="portrait-title">
-<title id="portrait-title">Yichen Yao in three-quarter profile</title>
-<g class="portrait-lines"><path d="M225 71 C224 83 225 96 231 109 C235 120 244 126 254 135 Q259 141 251 145 L240 148 Q237 152 240 157 Q243 161 237 164 Q241 169 235 174 C235 189 221 197 207 196 Q180 194 161 177 Q146 165 140 149"/>
-<path d="M140 149 C128 156 117 146 114 133 Q109 119 119 115 Q129 113 137 126 C133 110 146 98 147 82 Q149 61 167 54 Q164 68 176 81 Q178 68 180 60 Q186 77 197 83 Q195 70 194 64 Q208 70 225 71 C233 56 219 41 202 32 Q191 16 164 25 C145 18 111 30 99 53 C83 73 96 105 114 124"/>
-<path d="M113 70 Q117 46 147 35 M125 82 Q132 55 154 44 M159 34 Q187 30 205 47"/>
-<path d="M126 114 Q156 113 179 108 C184 97 198 94 210 96 Q227 97 227 108 C226 122 215 132 201 131 C184 130 178 119 179 108 M227 106 Q231 103 234 105 M191 108 Q201 101 214 104 M204 103 l1 3 M220 161 Q229 161 236 159"/>
-<path d="M145 155 C150 177 147 193 141 209 C126 222 111 227 89 238 Q62 252 49 270 M204 196 Q196 215 211 231 L224 256 Q243 268 252 277 M141 209 Q163 239 194 256 L224 277 M132 216 Q156 250 188 270 M211 231 Q202 250 194 256"/>
-<path d="M49 270 Q42 277 31 280"/></g>
+<title id="portrait-title">Illustrated portrait of Yichen Yao</title>
+<g class="portrait-wash" aria-hidden="true">
+  <path d="M153 25 C179 16 206 27 218 47 Q223 56 223 67 C209 54 190 56 166 44 Q148 34 133 37Z"/>
+  <path d="M110 156 Q113 176 137 193 Q150 205 172 209 Q156 219 142 208 Q118 193 110 174Z"/>
+  <path d="M130 213 Q153 230 185 211 Q179 229 156 246 L125 222Z"/>
+</g>
+<g class="portrait-lines"><path d="M229 92 C233 79 227 63 220 52 Q229 56 237 52 C226 47 220 37 208 29 C194 17 174 14 155 20 C138 14 121 22 108 33 C95 36 83 45 79 61 Q75 77 82 95 C80 109 88 124 98 133"/>
+<path d="M98 133 C92 123 92 105 99 93 Q102 102 107 106 Q104 91 114 78 C118 90 130 98 144 102 C135 93 129 84 129 73 C142 88 158 96 178 99 Q164 88 158 77 C175 89 198 97 213 94 Q208 88 204 81 Q217 89 229 92"/>
+<path d="M100 132 C97 124 89 124 88 134 C87 145 95 157 106 158 C112 176 123 193 143 205 C158 215 172 216 190 207 C206 198 220 182 224 166 Q225 160 225 152 C233 149 234 145 228 140 Q224 132 222 120 Q222 107 225 96"/>
+<path d="M97 132 L113 130 C115 121 124 117 135 117 L151 116 C162 116 171 121 171 130 C171 147 162 158 144 160 C127 162 116 153 113 138 Q112 134 113 130 M171 130 Q178 124 186 129 M186 129 Q186 118 200 115 L211 113 Q222 113 225 122 Q229 134 222 145 Q215 153 202 151 Q191 149 186 129"/>
+<path class="ink-detail" d="M120 112 Q137 106 151 110 M191 109 Q202 104 212 106 M124 133 Q139 125 154 131 M194 128 Q202 121 215 124 M137 130 q-3 5 2 6 q5 0 4 -6 M202 125 q-2 5 2 5 q4 0 3 -5 M178 136 Q178 147 182 153 Q186 156 192 153 M167 172 Q178 173 189 169 Q195 168 200 169 M175 179 Q184 182 192 178 M94 135 Q101 134 105 147"/>
+<path class="ink-detail" d="M100 73 Q106 49 127 39 M112 64 Q122 43 143 36 M136 40 Q158 36 179 48 M152 31 Q183 26 206 44 M159 56 Q181 72 202 75 M92 89 Q91 78 98 67 M140 191 l8 6 M148 200 l7 6 M157 205 l6 5 M168 217 l6 7 M175 215 l6 8 M182 213 l7 8 M189 211 l6 6"/>
+<path d="M130 196 Q131 211 122 222 L156 249 L181 231 Q185 224 188 208 M122 222 Q115 222 108 232 L116 256 L156 249 L172 269 L195 245 L203 226 Q198 222 193 222 M203 226 Q237 236 264 260 M155 250 L169 256 L172 269 L164 281 M173 268 L179 281 M108 232 C86 242 66 246 49 260 Q36 271 31 280"/></g>
 <g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g>
 </svg>
   </div>
@@ -293,8 +306,8 @@ function measure() {
   const bounds = page.getBoundingClientRect();
   const image = portrait.getBoundingClientRect();
   const imageScale = image.width / 300;
-  const foreheadX = image.left - bounds.left + 225 * imageScale;
-  const foreheadY = image.top - bounds.top + 71 * imageScale;
+  const foreheadX = image.left - bounds.left + 229 * imageScale;
+  const foreheadY = image.top - bounds.top + 92 * imageScale;
   const heading = document.querySelector('h1').getBoundingClientRect();
   const titleX = heading.left - bounds.left;
   const underline = heading.bottom - bounds.top + 10;
@@ -345,6 +358,8 @@ function render() {
   const distanceThroughHero = (entryLength + portraitLength) *
     (still ? 1 : opening * (.94 + .06 * progress));
   let distance = distanceThroughHero - entryLength;
+  const wash = (distance / portraitLength - .64) / .30;
+  portrait.style.setProperty('--wash', Math.max(0, Math.min(1, wash)));
   portraitTip.setAttribute('hidden', '');
   routeTip.setAttribute('hidden', '');
   const entryDrawn = drawStroke(entry, entryLength, distanceThroughHero);
