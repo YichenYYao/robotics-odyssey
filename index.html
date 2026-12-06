@@ -126,9 +126,9 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     </ul>
     <p class="research-meta">National Science Foundation (NSF)</p>
     <ul class="experience-bullets">
-      <li>Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. In a disaster-response scenario, one robot sees a clear hallway. Later, a second robot hears a structural collapse and pinpoints its location without seeing the hallway. Combining the earlier sighting with the later acoustic evidence lets the team infer that the hallway is now likely blocked.</li>
-      <li>Use NVIDIA Isaac Sim to sample multimodal observations and generate questions that require evidence from multiple robots. Fine-tune Qwen with LoRA variants and use distributed event memory to track what each robot observed and when.</li>
-      <li>The project brings observations from different robots into a shared reasoning context, making it possible to answer team-level questions that depend on evidence spread across multiple viewpoints.</li>
+      <li>A Qwen-based vision–language model for multi-robot teams reasons across partial observations collected at different times and through different sensors. The model combines evidence from multiple robots to infer changes in the environment and answer questions that require information beyond any single robot’s view.</li>
+      <li>Distributed causal memory records what each robot observed, when it observed it, and which events may have changed the environment. As new evidence arrives, the model uses temporal and causal relationships to determine which earlier observations still apply and which parts of the team’s understanding need to be revised.</li>
+      <li>NVIDIA Isaac Sim generates multimodal observations and question–answer pairs that require evidence from multiple robots. LoRA variants adapt Qwen to reason over these observations and the retrieved causal memory.</li>
     </ul>
   </article>
 </template>
