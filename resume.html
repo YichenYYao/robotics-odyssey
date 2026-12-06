@@ -152,6 +152,13 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
 .portrait-lines .ink-detail{stroke-width:1.43;opacity:.86}
 .portrait .portrait-wash path{fill:#e8b967;fill-opacity:.2;stroke:none}
 .portrait-wash{opacity:var(--wash,1)}
+
+@media(min-width:651px){
+ .intro{grid-template-columns:minmax(0,25rem) minmax(12rem,21rem)}
+ .intro-copy{grid-column:1}
+ .intro .portrait{grid-column:2}
+}
+.intro .portrait{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -188,7 +195,7 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
     <p>I’m an ECE Ph.D. student at George Mason University.</p>
     </div>
     <svg class="portrait" viewBox="0 0 300 282" role="img" aria-labelledby="portrait-title">
-<title id="portrait-title">Illustrated portrait of Yichen Yao</title>
+<title id="portrait-title">Illustrated portrait of Yichen Yao looking toward the greeting</title>
 <g class="portrait-wash" aria-hidden="true">
   <path d="M153 25 C179 16 206 27 218 47 Q223 56 223 67 C209 54 190 56 166 44 Q148 34 133 37Z"/>
   <path d="M110 156 Q113 176 137 193 Q150 205 172 209 Q156 219 142 208 Q118 193 110 174Z"/>
@@ -196,9 +203,9 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
 </g>
 <g class="portrait-lines"><path d="M229 92 C233 79 227 63 220 52 Q229 56 237 52 C226 47 220 37 208 29 C194 17 174 14 155 20 C138 14 121 22 108 33 C95 36 83 45 79 61 Q75 77 82 95 C80 109 88 124 98 133"/>
 <path d="M98 133 C92 123 92 105 99 93 Q102 102 107 106 Q104 91 114 78 C118 90 130 98 144 102 C135 93 129 84 129 73 C142 88 158 96 178 99 Q164 88 158 77 C175 89 198 97 213 94 Q208 88 204 81 Q217 89 229 92"/>
-<path d="M100 132 C97 124 89 124 88 134 C87 145 95 157 106 158 C112 176 123 193 143 205 C158 215 172 216 190 207 C206 198 220 182 224 166 Q225 160 225 152 C233 149 234 145 228 140 Q224 132 222 120 Q222 107 225 96"/>
+<path d="M100 132 C97 124 89 124 88 134 C87 145 95 157 106 158 C112 176 123 192 143 204 C157 213 169 215 182 210 C203 201 218 185 224 166 Q225 160 225 152 C233 149 234 145 228 140 Q224 132 222 120 Q222 107 225 96"/>
 <path d="M97 132 L113 130 C115 121 124 117 135 117 L151 116 C162 116 171 121 171 130 C171 147 162 158 144 160 C127 162 116 153 113 138 Q112 134 113 130 M171 130 Q178 124 186 129 M186 129 Q186 118 200 115 L211 113 Q222 113 225 122 Q229 134 222 145 Q215 153 202 151 Q191 149 186 129"/>
-<path class="ink-detail" d="M120 112 Q137 106 151 110 M191 109 Q202 104 212 106 M124 133 Q139 125 154 131 M194 128 Q202 121 215 124 M137 130 q-3 5 2 6 q5 0 4 -6 M202 125 q-2 5 2 5 q4 0 3 -5 M178 136 Q178 147 182 153 Q186 156 192 153 M167 172 Q178 173 189 169 Q195 168 200 169 M175 179 Q184 182 192 178 M94 135 Q101 134 105 147"/>
+<path class="ink-detail" d="M120 112 Q137 106 151 110 M191 109 Q202 104 212 106 M124 133 Q137 127 154 131 M194 128 Q202 121 215 124 M137 130 q-3 5 2 6 q5 0 4 -6 M202 125 q-2 5 2 5 q4 0 3 -5 M178 136 Q178 147 182 153 Q186 156 192 153 M167 172 Q178 173 189 169 Q195 168 200 169 M175 179 Q184 182 192 178 M94 135 Q101 134 105 147"/>
 <path class="ink-detail" d="M100 73 Q106 49 127 39 M112 64 Q122 43 143 36 M136 40 Q158 36 179 48 M152 31 Q183 26 206 44 M159 56 Q181 72 202 75 M92 89 Q91 78 98 67 M140 191 l8 6 M148 200 l7 6 M157 205 l6 5 M168 217 l6 7 M175 215 l6 8 M182 213 l7 8 M189 211 l6 6"/>
 <path d="M130 196 Q131 211 122 222 L156 249 L181 231 Q185 224 188 208 M122 222 Q115 222 108 232 L116 256 L156 249 L172 269 L195 245 L203 226 Q198 222 193 222 M203 226 Q237 236 264 260 M155 250 L169 256 L172 269 L164 281 M173 268 L179 281 M108 232 C86 242 66 246 49 260 Q36 271 31 280"/></g>
 <g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g>
@@ -306,26 +313,31 @@ function measure() {
   const bounds = page.getBoundingClientRect();
   const image = portrait.getBoundingClientRect();
   const imageScale = image.width / 300;
-  const foreheadX = image.left - bounds.left + 229 * imageScale;
+  const foreheadX = image.left - bounds.left + (300 - 229) * imageScale;
   const foreheadY = image.top - bounds.top + 92 * imageScale;
   const heading = document.querySelector('h1').getBoundingClientRect();
+  const copy = document.querySelector('.intro-copy').getBoundingClientRect();
   const titleX = heading.left - bounds.left;
-  const underline = heading.bottom - bounds.top + 10;
-  const right = bounds.width - 3;
+  const underline = heading.bottom - bounds.top + 12;
   const mobile = matchMedia('(max-width: 650px)').matches;
-  const bendY = mobile ? image.top - bounds.top - 18 : underline;
-  const curve = mobile
-    ? 'C ' + (right + 14) + ' 78, ' + right + ' ' + (underline - 25) + ', ' + (right - 42) + ' ' + underline +
-      ' C ' + (right - 99) + ' ' + (underline + 14) + ', ' + titleX + ' ' + underline + ', ' + (titleX - 7) + ' ' + (underline + 8) +
-      ' C -7 ' + (underline + 29) + ', -5 ' + bendY + ', 38 ' + bendY +
-      ' C ' + (foreheadX + 162) + ' ' + (bendY - 17) + ', ' + (foreheadX + 83) + ' ' + (foreheadY + 10) + ', ' + foreheadX + ' ' + foreheadY
-    : 'C ' + (right + 53) + ' ' + (underline * .51) + ', ' + (right + 51) + ' ' + underline + ', ' + (right - 43) + ' ' + (underline + 1) +
-      ' C ' + (right - 111) + ' ' + (underline + 11) + ', ' + (titleX + 29) + ' ' + (underline - 6) + ', ' + (titleX - 9) + ' ' + (underline + 4) +
-      ' C ' + (foreheadX + 105) + ' ' + (underline + 18) + ', ' + (foreheadX + 70) + ' ' + (foreheadY - 26) + ', ' + foreheadX + ' ' + foreheadY;
-  entry.setAttribute('d', 'M ' + right + ' 0 ' + curve);
+  const entryX = Math.max(2, titleX - (mobile ? 7 : 60));
+  const sweepX = mobile ? bounds.width - 12 : Math.min(foreheadX - 65, heading.right - bounds.left);
+  const belowCopy = copy.bottom - bounds.top + 16;
+  const approach = mobile
+    ? ' C ' + (sweepX + 17) + ' ' + (underline + 15) + ', ' + (sweepX + 16) + ' ' + belowCopy +
+      ', ' + (sweepX - 23) + ' ' + belowCopy +
+      ' C ' + (foreheadX - 115) + ' ' + (belowCopy - 15) + ', ' + (foreheadX - 76) + ' ' + (foreheadY + 12) +
+      ', ' + foreheadX + ' ' + foreheadY
+    : ' C ' + (sweepX + 30) + ' ' + (underline + 5) + ', ' + (foreheadX - 57) + ' ' + (foreheadY - 11) +
+      ', ' + foreheadX + ' ' + foreheadY;
+  entry.setAttribute('d',
+    'M ' + entryX + ' 0 C ' + (entryX - 19) + ' ' + (underline * .47) + ', ' +
+    (entryX - 31) + ' ' + (underline - 5) + ', ' + (titleX + 1) + ' ' + underline +
+    ' C ' + (titleX + 70) + ' ' + (underline - 4) + ', ' + (sweepX - 48) + ' ' + (underline + 7) +
+    ', ' + sweepX + ' ' + underline + approach);
   entryLength = entry.getTotalLength();
 
-  const x = image.left - bounds.left + 31 * imageScale;
+  const x = image.left - bounds.left + (300 - 31) * imageScale;
   const y = image.top - bounds.top + 280 * imageScale;
   const readingEdge = sections[0].getBoundingClientRect().left - bounds.left;
   const marginX = Math.max(5, readingEdge - 30);
