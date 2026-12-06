@@ -126,7 +126,7 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     </ul>
     <p class="research-meta">National Science Foundation (NSF)</p>
     <ul class="experience-bullets">
-      <li>Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. For example, one robot sees that the main route is blocked, while another sees that a detour is open. The model must combine both observations to decide whether the team can still reach its destination.</li>
+      <li>Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. In a disaster-response scenario, one robot sees a clear hallway. Later, a second robot hears a structural collapse and pinpoints its location without seeing the hallway. Combining the earlier sighting with the later acoustic evidence lets the team infer that the hallway is now likely blocked.</li>
       <li>Use NVIDIA Isaac Sim to sample multimodal observations and generate questions that require evidence from multiple robots. Fine-tune Qwen with LoRA variants and use distributed event memory to track what each robot observed and when.</li>
       <li>The project brings observations from different robots into a shared reasoning context, making it possible to answer team-level questions that depend on evidence spread across multiple viewpoints.</li>
     </ul>
