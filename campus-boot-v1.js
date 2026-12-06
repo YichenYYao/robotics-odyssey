@@ -6714,7 +6714,7 @@ const gmuStation=station('gmu','George Mason University',106.46870331,183.442385
  [
   ['Ph.D. · 2023–Present','Ph.D. student in Electrical and Computer Engineering at George Mason University. I joined the <a class="mico-link" href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noopener">MICO Lab</a> under the supervision of Dr. Xuan Wang. My research focuses on multi-agent systems, decision-making under uncertainty, distributed control, and optimization.'],
   ['Graduate Teaching Assistant · Fall 2024–Spring 2025','ECE 101 · Introduction to Electrical and Computer Engineering<br>ECE 321 · Continuous-Time Signals and Systems<br>ECE 421 · Classical Systems and Control Theory'],
-  ['Graduate Research Assistant · Fall 2025–Spring 2026','I contributed to Dr. Xuan Wang’s <a href="https://mason.gmu.edu/~xwang64/news.html" target="_blank" rel="noopener">TBAM research project</a>, which studies how teams of autonomous agents coordinate decisions using game theory and learning.'],
+  ['Graduate Research Assistant · Fall 2025–Spring 2026','I contributed to <a href="https://mason.gmu.edu/~xwang64/index.html#:~:text=Tactical%20Team%20Behavior%20with%20Hierarchical%20Decision%20Making%20using%20Game%20Theory%20and%20Learning" target="_blank" rel="noopener">Tactical Team Behavior with Hierarchical Decision Making using Game Theory and Learning</a> (TBAM), an Army Research Lab (ARL)-funded project by Dr. Xuan Wang in collaboration with Dr. Daigo Shishika and Dr. Xuesu Xiao.'],
   ['Graduate Teaching Assistant · Fall 2026–Spring 2027','ECE 101 · Introduction to Electrical and Computer Engineering<br>ECE 330 · Circuit Theory']
  ],103.5,185);
 gmuStation.stage=0;gmuStation.anchorHeight=.15;gmuStation.anchorX-=19;gmuStation.anchorZ+=9;
