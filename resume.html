@@ -104,6 +104,47 @@ h2{font-weight:620;letter-spacing:-.063em}
  .intro-copy{grid-row:1}
  .intro .portrait{grid-row:2;width:min(78%,18rem);justify-self:center;margin-left:0}
 }
+
+/* The introduction and the reading column use different measures. */
+:root{--paper:#181a1f;--ink:#f6efdf;--muted:#c0c4c4;--accent:#ace0d4;--line:#42464c;--clay:#8ccac0}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-weight:400}
+header{max-width:57rem;margin:auto}
+header nav{gap:clamp(.7rem,2vw,1.4rem)}
+header a,header nav a{font-size:.83rem}
+.intro{grid-template-columns:minmax(12rem,21rem) minmax(0,25rem);gap:clamp(2.4rem,7vw,6rem)}
+.intro h1{font-size:clamp(2.8rem,5.7vw,4.15rem);letter-spacing:-.065em;font-weight:760;margin-bottom:1.9rem}
+.intro p{max-width:30ch;line-height:1.6}
+.hello-robot{width:clamp(4.75rem,8vw,6rem);margin-bottom:.72rem}
+.journey{width:min(100% - 3.5rem,44rem);padding:0;margin:0 auto}
+.journey section{display:block;border:0;padding:0;margin:0 0 clamp(5rem,10vw,9rem);scroll-margin-top:2rem}
+.journey section::before{content:none}
+.journey h2{font-size:clamp(1.95rem,4vw,2.85rem);font-weight:710;letter-spacing:-.058em;margin:0 0 1.45rem}
+.entries{border-block:1px solid var(--line)}
+.entry,.entry+.entry{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr);gap:.35rem 1.7rem;margin:0;padding:1.3rem .15rem}
+.entry h3{font-size:1.05rem;font-weight:650;line-height:1.35}
+.entry h3 a{color:var(--ink);text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:var(--line)}
+.entry h3 a:hover{color:var(--accent);text-decoration-color:currentColor;transform:none}
+.entry p{font-size:.96rem;line-height:1.6;margin:0;color:var(--muted)}
+.entry .meta{font-size:.8rem;line-height:1.45;margin-top:.28rem}
+.entry .entry-link{display:inline-block;font-size:.85rem;margin-top:.52rem}
+#interests{text-align:center}
+#interests h2{margin-bottom:.72rem}
+#interests .interest-intro{color:var(--muted);margin:auto;max-width:34ch}
+.interest-list{padding:0;list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem 1.25rem;margin:1.1rem 0 1.35rem}
+.interest-list li+li::before{content:"";display:inline-block;width:.23em;height:.23em;margin-right:1.25rem;vertical-align:.24em;border-radius:50%;background:var(--accent)}
+.campus-link{display:inline-block;font-size:.9rem}
+footer{border:0;display:block;text-align:center;padding:0 0 clamp(4rem,10vw,8rem);margin:auto}
+footer h2{font-size:clamp(1.8rem,3.6vw,2.45rem);font-weight:700;margin:0 0 1rem}
+footer a{display:inline-block;margin:.2rem .4rem;padding:.43rem .9rem;border:1px solid var(--line);border-radius:999px}
+footer a:hover{border-color:var(--accent);text-decoration:none}
+@media(max-width:650px){
+ .intro{grid-template-columns:1fr;gap:2.1rem;min-height:93svh}
+ .intro h1{margin-bottom:1.5rem}
+ .journey{width:calc(100% - 1.75rem);margin-right:0}
+ .entry,.entry+.entry{grid-template-columns:1fr;gap:.42rem;padding-block:1rem}
+ .journey h2{margin-bottom:1.1rem}
+}
+@media print{.journey{width:100%}.journey section{margin-bottom:1.5rem}.entries{border-color:#bbb}}
 </style>
 </head>
 <body>
@@ -154,63 +195,61 @@ h2{font-weight:620;letter-spacing:-.063em}
   
   <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Work</h2>
-    <div>
-      <article>
-        <h3>WellWit Robotics</h3>
-        <p class="meta">Field Robotics Engineer Intern · Jul–Aug 2026 · Atlanta</p>
-        <p>Helped commission AMRs and AGVs in warehouse operations. Created and validated SLAM maps, configured waypoints and missions, and tested localization, navigation, and pallet handling. Troubleshot LiDAR and controller issues and documented findings for engineering follow-up.</p>
-        <p><a href="https://github.com/YichenYYao/robotics-portfolio">Field engineering portfolio ↗</a></p>
+    <div class="entries">
+      <article class="entry">
+        <div><h3>WellWit Robotics</h3><p class="meta">Field Robotics Engineer Intern · Jul–Aug 2026 · Atlanta</p></div>
+        <div><p>Helped commission AMRs and AGVs in warehouse operations. Created and validated SLAM maps, configured waypoints and missions, and tested localization, navigation, and pallet handling. Troubleshot LiDAR and controller issues and documented findings for engineering follow-up.</p>
+        <p><a class="entry-link" href="https://github.com/YichenYYao/robotics-portfolio">Field engineering portfolio ↗</a></p></div>
       </article>
-      <article>
-        <h3><a href="https://askmae.ai/">AskMAE.ai ↗</a></h3>
-        <p class="meta">Intelligence Systems Engineer Intern · May–Aug 2026</p>
-        <p>Helped design a user profile that updates over time using questionnaire responses, conversation, and behavioral observations. Delivered the initial technical report for internal review.</p>
+      <article class="entry">
+        <div><h3><a href="https://askmae.ai/">AskMAE.ai ↗</a></h3><p class="meta">Intelligence Systems Engineer Intern · May–Aug 2026</p></div>
+        <div><p>Helped design a user profile that updates over time using questionnaire responses, conversation, and behavioral observations. Delivered the initial technical report for internal review.</p></div>
       </article>
-      <article>
-        <h3>George Mason University</h3>
-        <p class="meta">Graduate Teaching Assistant · Fall 2024–Spring 2025 and Fall 2026</p>
-        <p>Supported courses in introductory ECE, continuous-time signals and systems, classical control, and circuit theory.</p>
+      <article class="entry">
+        <div><h3>George Mason University</h3><p class="meta">Graduate Teaching Assistant · Fall 2024–Spring 2025 and Fall 2026</p></div>
+        <div><p>Supported courses in introductory ECE, continuous-time signals and systems, classical control, and circuit theory.</p></div>
       </article>
     </div>
   </section>
   <section id="research" aria-labelledby="research-title">
     <h2 id="research-title">Research</h2>
-    <div>
-      <article>
-        <h3><a href="https://mason.gmu.edu/~xwang64/index.html">MICO Lab · George Mason University ↗</a></h3>
-        <p class="meta">Ph.D. in Electrical and Computer Engineering · 2023–present</p>
-        <p>With Dr. Xuan Wang, I study multi-agent systems, distributed control and optimization, and decision-making under uncertainty. My research interests include pursuit–evasion, reinforcement learning, and human–autonomy teaming.</p>
+    <div class="entries">
+      <article class="entry">
+        <div><h3><a href="https://mason.gmu.edu/~xwang64/index.html">MICO Lab · George Mason University ↗</a></h3><p class="meta">Ph.D. in Electrical and Computer Engineering · 2023–present</p></div>
+        <div><p>With Dr. Xuan Wang, I study multi-agent systems, distributed control and optimization, and decision-making under uncertainty. My research interests include pursuit–evasion, reinforcement learning, and human–autonomy teaming.</p></div>
       </article>
-      <article>
-        <h3><a href="https://mason.gmu.edu/~xwang64/index.html#:~:text=Tactical%20Team%20Behavior">Tactical Team Behavior (TBAM) ↗</a></h3>
-        <p class="meta">Graduate Research Assistant · Fall 2025–Spring 2026</p>
-        <p>Contributed to a project on hierarchical team decision-making using game theory and learning.</p>
+      <article class="entry">
+        <div><h3><a href="https://mason.gmu.edu/~xwang64/index.html#:~:text=Tactical%20Team%20Behavior">Tactical Team Behavior (TBAM) ↗</a></h3><p class="meta">Graduate Research Assistant · Fall 2025–Spring 2026</p></div>
+        <div><p>Contributed to a project on hierarchical team decision-making using game theory and learning.</p></div>
       </article>
     </div>
   </section>
   <section id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title">Skills</h2>
-    <div>
-      <article><h3>Field robotics</h3><p>AMR and AGV commissioning, SLAM mapping, localization and navigation testing, LiDAR troubleshooting.</p></article>
-      <article><h3>Control and simulation</h3><p>Multi-agent coordination, distributed control, ROS 2 and Gazebo, MuJoCo, Isaac Sim, CARLA, and MATLAB.</p></article>
-      <article><h3>Machine learning</h3><p>Reinforcement learning and model adaptation with PyTorch and LoRA.</p></article>
+    <div class="entries">
+      <article class="entry">
+        <div><h3>Field robotics</h3></div>
+        <div><p>AMR and AGV commissioning, SLAM mapping, localization and navigation testing, LiDAR troubleshooting.</p></div>
+      </article>
+      <article class="entry">
+        <div><h3>Control and simulation</h3></div>
+        <div><p>Multi-agent coordination, distributed control, ROS 2 and Gazebo, MuJoCo, Isaac Sim, CARLA, and MATLAB.</p></div>
+      </article>
+      <article class="entry">
+        <div><h3>Machine learning</h3></div>
+        <div><p>Reinforcement learning and model adaptation with PyTorch and LoRA.</p></div>
+      </article>
     </div>
   </section>
   <section id="interests" aria-labelledby="interests-title">
-    <h2 id="interests-title">Interests</h2>
-    <div>
-      <p>Away from the lab, I like getting outside and spending time in the water.</p>
-      <div class="cards">
-        <details class="interest-card"><summary>Swimming</summary><p>Visit the lap pool in the recreation district.</p></details>
-        <details class="interest-card"><summary>Hiking</summary><p>Follow the wooded trail up to the summit overlook.</p></details>
-        <details class="interest-card"><summary>Skiing</summary><p>Find the groomed runs and chairlift on the ski mountain.</p></details>
-      </div>
-      <p><a href="./index.html#start">Explore Robotics Odyssey →</a></p>
-    </div>
+    <h2 id="interests-title">Outside the lab</h2>
+    <p class="interest-intro">I like getting outside and spending time in the water.</p>
+    <ul class="interest-list"><li>Swimming</li><li>Hiking</li><li>Skiing</li></ul>
+    <a class="campus-link" href="./index.html#start">Explore Robotics Odyssey →</a>
   </section>
   </div>
 </main>
-<footer><a href="https://github.com/YichenYYao">GitHub ↗</a><a href="./index.html#start">Back to the 3D campus →</a></footer>
+<footer><h2>Find me online</h2><a href="https://github.com/YichenYYao">GitHub ↗</a><a href="./index.html#start">Back to the 3D campus →</a></footer>
 </div>
 <script>
 const page = document.querySelector('.wrap');
@@ -275,18 +314,23 @@ function measure() {
 
   const x = image.left - bounds.left + 31 * imageScale;
   const y = image.top - bounds.top + 280 * imageScale;
-  const markers = sections.map(section => section.getBoundingClientRect().top - bounds.top + 50);
+  const readingEdge = sections[0].getBoundingClientRect().left - bounds.left;
+  const marginX = Math.max(5, readingEdge - 30);
+  const markers = sections.map(section => section.getBoundingClientRect().top - bounds.top + 9);
   const firstStop = markers[0];
-  const end = sections.at(-1).getBoundingClientRect().bottom - bounds.top - 18;
+  const footer = document.querySelector('footer').getBoundingClientRect();
+  const end = footer.top - bounds.top + 22;
   const turn = Math.max(y + 16, firstStop - 18);
   const commands = [
     'M ' + x + ' ' + y,
-    'C ' + x + ' ' + turn + ', 5 ' + (turn - 14) + ', 5 ' + firstStop
+    'C ' + x + ' ' + turn + ', ' + (marginX - 13) + ' ' + (turn - 14) + ', ' + marginX + ' ' + firstStop
   ];
   let last = firstStop;
   for (const stop of [...markers.slice(1), end]) {
     const halfway = (last + stop) / 2;
-    commands.push('C 3 ' + halfway + ', 8 ' + halfway + ', 5 ' + stop);
+    const swing = last === markers[1] ? -18 : 12;
+    commands.push('C ' + (marginX + swing) + ' ' + halfway + ', ' +
+      (marginX - swing) + ' ' + halfway + ', ' + marginX + ' ' + stop);
     last = stop;
   }
   route.setAttribute('d', commands.join(' '));
