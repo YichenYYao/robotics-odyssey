@@ -25,8 +25,10 @@ h3{font-size:1.04rem;margin:0}
 p{margin:.35rem 0 0}
 .intro p{max-width:34rem;font-size:clamp(1.04rem,2vw,1.2rem)}
 .intro p+p{margin-top:.8rem}
-#rover{width:100%;height:auto;aspect-ratio:4/3}
-#rover[hidden]{display:none}
+.portrait{width:100%;height:auto;overflow:visible;color:var(--accent)}
+.portrait path{animation:draw-portrait var(--draw) ease-in-out var(--delay) both}
+.portrait-tail{stroke:var(--clay)}
+@keyframes draw-portrait{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 .journey{position:relative;padding-left:clamp(1.45rem,4vw,3.1rem)}
 .track{position:absolute;inset:0 auto 2rem 4px;width:2px;background:var(--line);border-radius:100%;transform:rotate(.22deg)}
 .track span{display:block;width:100%;height:100%;background:var(--clay);transform:scaleY(var(--travel,0));transform-origin:top}
@@ -46,11 +48,10 @@ article a:hover{transform:translateX(.2rem)}
 .interest-card[open]{transform:translateY(-.18rem)}
 .interest-card{transition:transform .2s ease}
 footer{border-top:1px solid var(--line);margin-bottom:1rem}
-canvas{display:block}
-@media(max-width:650px){.intro{grid-template-columns:1fr;gap:.6rem}.intro canvas{width:min(47%,10rem);justify-self:end}section{grid-template-columns:1fr}}
+@media(max-width:650px){.intro{grid-template-columns:1fr;gap:.6rem}.intro .portrait{width:min(62%,13rem);justify-self:center}section{grid-template-columns:1fr}}
 @media(max-width:440px){.cards{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.track span{transform:none}}
-@media print{header,footer,canvas,.track{display:none!important}.wrap{width:100%}.journey{padding-left:0}section::before{display:none}section{break-inside:avoid;padding-block:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.track span{transform:none}.portrait path{animation:none}}
+@media print{header,footer,.portrait,.track{display:none!important}.wrap{width:100%}.journey{padding-left:0}section::before{display:none}section{break-inside:avoid;padding-block:1rem}}
 </style>
 </head>
 <body>
@@ -71,7 +72,17 @@ canvas{display:block}
     <p>I’m an Electrical and Computer Engineering Ph.D. student at George Mason University. I study how robots and other autonomous agents make decisions together under uncertainty.</p>
     <p>I’ve worked on those questions in research and on the warehouse floor, where I helped get mobile robots mapped, tested, and ready to operate.</p>
     </div>
-    <canvas id="rover" width="320" height="240" aria-hidden="true" hidden></canvas>
+    <svg class="portrait" viewBox="0 0 300 270" role="img" aria-labelledby="portrait-title">
+      <title id="portrait-title">Line-drawn portrait of Yichen Yao, based on his campus avatar</title>
+      <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" style="--delay:0ms;--draw:1250ms" d="M33 247 C49 240 56 220 74 207 C86 198 107 193 123 183 L125 166 C109 157 101 146 97 132 C89 137 82 129 81 118 C80 109 86 105 92 109 C87 96 85 83 89 69 C83 51 97 31 123 24 C144 12 177 16 196 32 C210 36 222 50 222 69 Q224 91 211 109 C217 105 223 109 222 119 C221 128 216 135 208 131 C203 148 194 160 178 169 L179 184 C194 193 215 198 229 208 C244 219 251 233 264 240"/>
+        <path pathLength="1" style="--delay:620ms;--draw:880ms" d="M92 109 Q96 95 97 80 Q108 70 119 54 Q137 66 157 68 Q176 70 187 61 Q198 68 203 82 L211 109 M102 61 Q111 41 136 35 M128 49 Q155 50 173 38 M188 42 Q204 49 208 63"/>
+        <path pathLength="1" style="--delay:1180ms;--draw:780ms" d="M94 106 L104 102 M104 102 Q106 96 120 96 L136 96 Q145 96 146 104 L145 115 Q144 124 134 125 L117 125 Q106 125 104 114 Z M146 105 Q151 102 156 105 M156 104 Q157 96 166 96 L184 96 Q196 96 198 103 L197 115 Q195 124 185 125 L169 125 Q159 125 157 117 Z M198 103 L210 107"/>
+        <path pathLength="1" style="--delay:1730ms;--draw:620ms" d="M119 109 Q125 106 131 109 M172 109 Q178 106 184 109 M152 112 Q150 121 147 128 Q151 131 157 129 M133 141 Q150 153 167 140"/>
+        <path pathLength="1" style="--delay:2080ms;--draw:730ms" d="M123 183 Q131 197 150 202 Q169 197 179 184 M112 190 Q124 208 150 214 Q177 207 189 190 M79 220 L72 242 M220 220 L228 242"/>
+      </g>
+      <path class="portrait-tail" pathLength="1" style="--delay:2500ms;--draw:560ms" d="M264 240 Q276 248 278 258" fill="none" stroke-width="2.7" stroke-linecap="round"/>
+    </svg>
   </div>
   <div class="journey">
   <div class="track" aria-hidden="true"><span></span></div>
@@ -136,62 +147,10 @@ canvas{display:block}
 <footer><a href="https://github.com/YichenYYao">GitHub ↗</a><a href="./index.html#start">Back to the 3D campus →</a></footer>
 </div>
 <script>
-const canvas = document.querySelector('#rover');
-const pen = canvas.getContext('2d');
 const track = document.querySelector('.track');
 const journey = document.querySelector('.journey');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let queued = false;
 
-function drawRover(x = 0, y = 0) {
-  pen.clearRect(0, 0, 320, 240);
-  pen.lineWidth = 2.6;
-  pen.lineCap = 'round';
-  pen.lineJoin = 'round';
-  pen.strokeStyle = '#a4452d';
-  pen.beginPath();
-  pen.moveTo(18, 205);
-  pen.bezierCurveTo(71, 215, 77, 166, 133, 183);
-  pen.bezierCurveTo(189, 201, 241, 210, 299, 162);
-  pen.stroke();
-
-  pen.strokeStyle = '#285949';
-  pen.fillStyle = '#e5ebdf';
-  pen.beginPath();
-  pen.moveTo(84, 129);
-  pen.lineTo(102, 99);
-  pen.lineTo(209, 96);
-  pen.lineTo(239, 123);
-  pen.lineTo(230, 154);
-  pen.lineTo(94, 154);
-  pen.closePath();
-  pen.fill();
-  pen.stroke();
-  for (const wheel of [111, 209]) {
-    pen.beginPath();
-    pen.arc(wheel, 157, 18, 0, 2 * Math.PI);
-    pen.fill();
-    pen.stroke();
-    pen.beginPath();
-    pen.arc(wheel, 157, 6, 0, 2 * Math.PI);
-    pen.stroke();
-  }
-  pen.beginPath();
-  pen.moveTo(148, 98);
-  pen.lineTo(153, 59);
-  pen.lineTo(168, 49);
-  pen.stroke();
-  pen.beginPath();
-  pen.roundRect(144, 35, 68, 29, 12);
-  pen.fill();
-  pen.stroke();
-  pen.fillStyle = '#285949';
-  for (const lens of [165, 190]) {
-    pen.beginPath();
-    pen.arc(lens + x, 49 + y, 4, 0, 2 * Math.PI);
-    pen.fill();
-  }
-}
 function updateTrack() {
   queued = false;
   const bounds = journey.getBoundingClientRect();
@@ -203,17 +162,6 @@ function scheduleTrack() {
     queued = true;
     requestAnimationFrame(updateTrack);
   }
-}
-if (pen) {
-  canvas.hidden = false;
-  drawRover();
-  canvas.addEventListener('pointermove', (event) => {
-    if (reduced.matches || event.pointerType !== 'mouse') return;
-    const bounds = canvas.getBoundingClientRect();
-    drawRover((event.clientX - bounds.left) / bounds.width * 8 - 4,
-      (event.clientY - bounds.top) / bounds.height * 6 - 3);
-  });
-  canvas.addEventListener('pointerleave', () => drawRover());
 }
 addEventListener('scroll', scheduleTrack, { passive: true });
 addEventListener('resize', scheduleTrack);
