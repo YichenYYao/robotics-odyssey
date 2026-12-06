@@ -126,9 +126,9 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     </ul>
     <p class="research-meta">National Science Foundation (NSF)</p>
     <ul class="experience-bullets">
-      <li><strong>Objective.</strong> Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. For example, one robot sees that the main route is blocked, while another sees that a detour is open. The model must combine both observations to decide whether the team can still reach its destination.</li>
-      <li><strong>Method.</strong> Sample multimodal observations in NVIDIA Isaac Sim, generate questions that require evidence from multiple robots, and fine-tune Qwen with LoRA variants. Use distributed event memory to retain what each robot observed and when.</li>
-      <li><strong>Results.</strong> The project brings observations from different robots into a shared reasoning context, making it possible to answer team-level questions that depend on evidence spread across multiple viewpoints.</li>
+      <li>Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. For example, one robot sees that the main route is blocked, while another sees that a detour is open. The model must combine both observations to decide whether the team can still reach its destination.</li>
+      <li>Use NVIDIA Isaac Sim to sample multimodal observations and generate questions that require evidence from multiple robots. Fine-tune Qwen with LoRA variants and use distributed event memory to track what each robot observed and when.</li>
+      <li>The project brings observations from different robots into a shared reasoning context, making it possible to answer team-level questions that depend on evidence spread across multiple viewpoints.</li>
     </ul>
   </article>
 </template>
@@ -143,7 +143,7 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     <p class="research-meta">Army Research Laboratory (ARL)</p>
     <ul class="experience-bullets">
       <li><strong>Problem.</strong> Formulated a two-attacker, one-defender reach–avoid game in which the defender uses Bayesian beliefs to infer which attacker carries the hidden key.</li>
-      <li><strong>Method.</strong> Run an MCCFR-based solver offline at sampled game states to estimate action-probability priors conditioned on positions and beliefs. Train a neural network to predict those priors at new states in the region, then use them to guide online Monte Carlo tree search for action selection.</li>
+      <li><strong>Method.</strong> Developed an offline solver based on MCCFR to estimate action-probability priors at sampled game states, conditioned on robot positions and beliefs. Trained a neural network to predict those priors at unseen states within the sampled region, then used the predictions to guide online Monte Carlo tree search for action selection.</li>
       <li><strong>Results.</strong> The learned policy approximates the offline solver’s action preferences on previously unseen states and provides a starting point for online tree search.</li>
     </ul>
   </article>
