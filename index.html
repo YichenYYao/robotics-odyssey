@@ -142,9 +142,9 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     </ul>
     <p class="research-meta">Army Research Laboratory (ARL)</p>
     <ul class="experience-bullets">
-      <li><strong>Problem.</strong> Formulated a two-attacker, one-defender reach–avoid game in which the defender uses Bayesian beliefs to infer which attacker carries the hidden key.</li>
-      <li><strong>Method.</strong> Developed an offline solver based on MCCFR to estimate action-probability priors at sampled game states, conditioned on robot positions and beliefs. Trained a neural network to predict those priors at unseen states within the sampled region, then used the predictions to guide online Monte Carlo tree search for action selection.</li>
-      <li><strong>Results.</strong> The learned policy approximates the offline solver’s action preferences on previously unseen states and provides a starting point for online tree search.</li>
+      <li>Formulated a two-attacker, one-defender reach–avoid game in which the defender uses Bayesian beliefs to infer which attacker carries the hidden key.</li>
+      <li>Developed an offline solver based on MCCFR to estimate action-probability priors at sampled game states, conditioned on robot positions and beliefs. Trained a neural network to predict those priors at unseen states within the sampled region, then used the predictions to guide online Monte Carlo tree search for action selection.</li>
+      <li>The learned policy approximates the offline solver’s action preferences on previously unseen states and provides a starting point for online tree search.</li>
     </ul>
   </article>
 </template>
