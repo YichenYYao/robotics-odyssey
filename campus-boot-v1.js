@@ -6560,7 +6560,11 @@ if(id==='gmuBuilding'){
 for(let child of placeholder.children)child.visible=false;placeholder.add(model);if(id==='wellwitWarehouse')animateWarehouseFleet(model);if(id==='askmaeCenter'){const core=model.getObjectByName('AI_Core');if(core)animated.push(t=>{core.rotation.y=t*.13;core.position.y=3.2+Math.sin(t*1.4)*.12})}console.info('Loaded custom model:',id)},fail=e=>console.warn('Using procedural fallback for',id,e);
  enqueueAsset(id,async()=>{const gltf=conf.url.endsWith('.gz')?await loader.parseAsync(await compressedModel(conf.url),''):await loader.loadAsync(conf.url);apply(gltf)})}
 
-function station(id,label,x,z,color,desc,entries,anchorX=x,anchorZ=z){const s={id,label,x,z,color,desc,entries,anchorX,anchorZ};stations.push(s);let b=document.createElement('button');b.className='sign';b.textContent=label;b.onclick=()=>{if(s.id==='dmu'){fastTravel(s);open(s);return}if(s.techLab){open(s);return}if(Math.hypot(player.x-s.x,player.z-s.z)<4.5)open(s);else{go(s.x,s.z);pendingStation=route.length?s:null}};$('signs').append(b);s.marker=b;if(id!=='gate'){terminal(scene,x+.75,z-.45);ring(scene,x,.12,z,1.1,color,.055)}return s}
+function station(id,label,x,z,color,desc,entries,anchorX=x,anchorZ=z){const s={id,label,x,z,color,desc,entries,anchorX,anchorZ};stations.push(s);let b=document.createElement('button');b.className='sign';b.textContent=label;b.onclick=()=>visitStation(s);$('signs').append(b);s.marker=b;if(id!=='gate'){
+  s.terminal=group(scene,x,0,z);
+  terminal(s.terminal,.75,-.45).scale.setScalar(1.8);
+  ring(s.terminal,0,.12,0,2.05,color,.13);
+ }return s}
 function building(p,x,z,w,d,h,c,style){let g=group(p,x,0,z);box(g,0,h/2,0,w,h,d,c);box(g,0,h+.13,0,w+.35,.25,d+.35,C.roof);for(let i=0;i<Math.floor(w/1.7);i++)for(let j=0;j<Math.floor(h/1.6);j++){box(g,-w/2+.85+i*1.7,.95+j*1.6,d/2+.016,1.05,.9,.035,C.glass)}for(let i=0;i<Math.floor(d/1.7);i++)for(let j=0;j<Math.floor(h/1.6);j++)box(g,w/2+.02,.95+j*1.6,-d/2+.85+i*1.7,.035,.9,1.05,C.glass);box(g,0,.9,d/2+.05,1.5,1.8,.13,C.dark);if(style==='tower'){box(g,0,h+1,0,w*.45,1.8,d*.45,C.white);cyl(g,0,h+2.2,0,.09,1.2,C.dark)}return g}
 // An expansive, irregular campus. Coordinates use metres on an X/Z plane.
 // An asymmetric terrain coordinate system keeps roads and facility entrances coherent
@@ -6953,7 +6957,7 @@ const hobbySigns=[
  ['Skiing',24,14,-265],
  ['Fitness',-34,16,-202],
  ['Swimming',24,6,-188]
-].map(([name,x,y,z])=>{const el=document.createElement('button');el.className='sign hobby-sign';el.textContent=name;el.onclick=()=>open(hobbyStation);$('signs').append(el);return {el,x,y,z}});
+].map(([name,x,y,z])=>{const el=document.createElement('button');el.className='sign hobby-sign';el.textContent=name;el.onclick=()=>visitStation(hobbyStation);$('signs').append(el);return {el,x,y,z}});
 // Translate the entire recreation park (including obstacles and station) as one rigid site.
 const hobbyScale=.85;
 const parkOffset=parkZ+225*hobbyScale;
@@ -7285,6 +7289,7 @@ function advanceRoute(distance){
 }
 function overheadView(){if(camera!==mapCamera)angle=defaultAngle;camera=mapCamera;cameraHeight=112;cameraDistance=165;cameraTargetY=0}
 function campusView(azimuth,height,distance,targetHeight){camera=campusCamera;angle=azimuth;cameraHeight=height;cameraDistance=distance;cameraTargetY=targetHeight}
+function visitStation(s){close();fastTravel(s);open(s)}
 function fastTravel(s){if(s.stage>stage)return;framedSkill=null;overheadView();pan.set(0,0,0);clearRoute();let pos=nearestGrid(s.x,s.z+.8);if(pos){let [x,z]=worldPos(...pos);player.x=x;player.z=z}else{player.x=s.x;player.z=s.z}focus.set(player.x,0,player.z);if(s.skillLab){frameSkills(s)}else if(s.id==='hobbies'){pan.z=-36;pan.x=-5;setZoom(60)}else if(s.id==='dmu'){campusView(.24,56,134,8);pan.x=-10;pan.z=-19;setZoom(51)}else if(s.id==='wellwit'){campusView(.24,34,92,5);pan.x=-6;pan.z=-21;setZoom(40)}else if(s.id==='askmae'){campusView(.24,29,79,4);pan.x=-7;pan.z=-19;setZoom(33)}else if(s.researchView){const v=s.researchView;campusView(.24,Math.max(24,v.d*.92),Math.max(47,v.w*1.8),2.3);pan.x=v.x-player.x;pan.z=v.z-player.z;setZoom(Math.max(32,v.w*.58))}else if(s.id==='gmu'){campusView(.24,76,162,9);pan.x=11;pan.z=-28;setZoom(56)}else{setZoom(35)}$('travelList').classList.remove('open');updateCamera()}
 function narrowViewportScale(aspect){return aspect<.85?Math.min(1.85,.85/aspect):1}
 function overviewHalfHeight(aspect,compact){
@@ -7318,7 +7323,7 @@ const labsOverviewButton=document.createElement('button');
 labsOverviewButton.textContent='Robotics & AI Labs overview';
 labsOverviewButton.onclick=()=>{close();closeMap();$('travelList').classList.remove('open');fastTravel(technicalEntry);frameSkills(technicalDistrict)};
 $('travelList').append(labsOverviewButton);
-for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>{close();fastTravel(s);open(s)};$('travelList').append(b)}
+for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>visitStation(s);$('travelList').append(b)}
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
 $('start').onclick=()=>{
@@ -7363,10 +7368,21 @@ let ray=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane(new T.Vector3(
 const canvas=renderer.domElement,pointers=new Map();let gesture=null,pinch=null;
 function groundAt(x,y){mouse.set(x/innerWidth*2-1,-y/innerHeight*2+1);ray.setFromCamera(mouse,camera);return ray.ray.intersectPlane(plane,hit)}
 function tapGround(x,y){
- if(!groundAt(x,y))return;
- const lab=techAt(hit.x,hit.z);
- if(!lab){go(hit.x,hit.z);return}
- open(lab);
+ const ground=groundAt(x,y);
+ const targets=stations.filter(s=>s.terminal&&s.stage<=stage);
+ const stationHit=ray.intersectObjects(targets.map(s=>s.terminal),true)[0];
+ if(stationHit){
+  let node=stationHit.object;
+  while(node){
+   const station=targets.find(s=>s.terminal===node);
+   if(station){visitStation(station);return}
+   node=node.parent;
+  }
+ }
+ if(!ground)return;
+ const marker=targets.find(s=>Math.hypot(hit.x-s.x,hit.z-s.z)<2.5);
+ const lab=marker??techAt(hit.x,hit.z);
+ if(lab)visitStation(lab);else go(hit.x,hit.z);
 }
 canvas.addEventListener('pointermove',e=>{
  if(e.pointerType==='mouse'&&!pointers.size&&playing)hoveredTech=groundAt(e.clientX,e.clientY)?techAt(hit.x,hit.z):null;
