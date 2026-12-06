@@ -6661,7 +6661,10 @@ function campusPaving(g,x,z,w,d,y=.055){const p=box(g,x,y,z,w,.055,d,'#d4d0c2');
 campusPaving(dmu,0,28.3,33.0,10.0);
 for(const side of [-1,1])campusPaving(dmu,side*15.0,21.8,5.0,8.8);
 for(const side of [-1,1]){for(let j=0;j<3;j++){let x=-15+side*(24.4+j*.3),z=13+4+j*5;tree(x,z,1.15);solid(x,z,.68,.68)}}
-const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,'My undergraduate years in Dalian, China. Pass the gold-lettered stone monument and explore the landmark library, twin brick towers, colonnade and Confucius courtyard, recreated in Blender from campus photographs.',[['Bachelor’s degree · 2023','Dalian Maritime University. Undergraduate study completed in 2023.'],['Campus landmarks','The original ring-shaped library, the new library (2022), and the Maritime Education Museum / Exhibition Hall, recreated as compact 3D interpretations.']],-15+5,13+31.6);
+const dmuStation=station('dmu','Dalian Maritime University',-15+5.0,13+31.6,C.blue,
+ 'I completed my B.Eng. in Automation at Dalian Maritime University in Dalian, China, from September 2019 to July 2023.',
+ [['Relevant coursework','C/C++ Programming, Automatic Control Theory, MATLAB Programming, Optimal Control (MPC), Motion Control Systems, Embedded Systems (Ubuntu/Linux), Robotics Fundamentals (ROS), Intelligent Control, and Process Control Systems.'],
+  ['Award','Fujian Chamber of Commerce Scholarship (2020).']],-15+5,13+31.6);
 dmuStation.anchorHeight=.15;dmuStation.anchorZ+=12;
 const dmuYichen=npc(dmu,10.5,26.0,null,true,'maritime');dmuYichen.scale.setScalar(2.75);dmuYichen.rotation.y=.10;
 moveDistrict(chunk,-15,13,-40,59,.199280059,0,1.45);
