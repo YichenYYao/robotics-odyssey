@@ -61,7 +61,7 @@ window.skillsCampus = (() => {
       const plot=placements?.get(lab.id);
       const g=group(root,plot?.x??lab.x,0,plot?.z??lab.z), color=lab.color;
       g.rotation.y=plot?.yaw??0;
-      g.scale.setScalar(plot?1.65:2.35);
+      g.scale.setScalar(plot?2.16:2.35);
       const fallback=group(g);
       mounts.set(lab.id,{host:g,fallback});
       const enabled=()=>states.get(lab.id)===true;

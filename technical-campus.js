@@ -1,18 +1,17 @@
 (() => {
   'use strict';
   const labs = [
-    {id:'gazebo',name:'ROS 2 & Gazebo',color:'#5c9180',radius:19,side:'robotics',kind:'navigation',tech:'ROS 2, Gazebo, MoveIt 2, Nav2, SLAM, URDF, TF2',projects:['ROS 2 autonomous navigation','MoveIt 2 robotic manipulation','SLAM & mapping'],description:'An open test yard for navigation, mapping and planning around obstacles.'},
-    {id:'mujoco',name:'MuJoCo',color:'#aa7c58',radius:16,side:'robotics',kind:'dynamics',tech:'MuJoCo, inverse kinematics, PD control, robot dynamics',projects:['Inverted pendulum control','IK-based robotic manipulation','Quadruped locomotion'],description:'A mechanics bench for comparing contact, stability and robot motion.'},
-    {id:'isaac',name:'Isaac Sim & Lab',color:'#72905a',radius:19,side:'robotics',kind:'training',tech:'Isaac Sim, Isaac Lab, PhysX, PPO, sim-to-real',projects:['Parallel reinforcement learning','PPO robotic manipulation','Sim-to-real transfer'],description:'Parallel simulation cells illustrate how a policy can be trained across several environments.'},
-    {id:'carla',name:'CARLA',color:'#567a97',radius:20,side:'robotics',kind:'driving',tech:'CARLA, autonomous driving, sensor fusion, path planning',projects:['Autonomous driving perception','Lane following','Vehicle path planning'],description:'A miniature junction shows vehicle motion, signals and a planned trajectory.'},
-    {id:'matlab',name:'MATLAB & Control',color:'#a16d50',radius:16,side:'robotics',kind:'control',tech:'MATLAB, Simulink, PID, LQR, MPC, system dynamics',projects:['PID controller design','Model predictive control','Robot dynamics modeling'],description:'A controls bench pairs an existing formation demonstration with a stylized transient response.'},
-    {id:'vision',name:'Computer Vision',color:'#4a8a92',radius:16,side:'robotics',kind:'vision',tech:'OpenCV, YOLO, SAM, RGB-D, point clouds, VLM',projects:['Real-time object detection','6D pose estimation','Vision-guided grasping'],description:'An RGB-D inspection line follows an object with a detection frame and sample depth points.'},
-    {id:'deep',name:'Deep Learning & RL',color:'#826b9c',radius:16,side:'ai',kind:'deep',tech:'PyTorch, CNN, Transformer, PPO, SAC, DQN',projects:['Neural network from scratch','Transformer implementation','Reinforcement learning'],description:'A network sculpture activates layer by layer beside an illustrative training curve.'},
-    {id:'learning',name:'LLM Lab',color:'#886fa4',radius:17,side:'ai',kind:'llm',tech:'Hugging Face, Transformers, PEFT, LoRA, QLoRA, SFT, DPO, GRPO',projects:['GPT pretraining from scratch','Qwen LoRA fine-tuning','LLM alignment & reasoning','Model evaluation'],description:'Token packets travel between training terminals and GPU racks. The existing LoRA comparison remains interactive.'},
-    {id:'agents',name:'AI Agents & RAG',color:'#517f79',radius:16,side:'ai',kind:'agents',tech:'LangGraph, LangChain, MCP, function calling, RAG, vector databases',projects:['Advanced RAG system','Multi-agent collaboration','MCP tool integration','Autonomous agent workflow'],description:'A coordinator relays visual packets between retrieval, tool and knowledge nodes. This is a simulated workflow.'},
-    {id:'vla',name:'Robot Learning & VLA',color:'#c18c54',radius:18,side:'bridge',kind:'vla',tech:'LeRobot, ACT, Diffusion Policy, OpenVLA, vision-language-action, imitation learning',projects:['Robot teleoperation','ACT imitation learning','Diffusion Policy manipulation','Vision-language-action control'],description:'Twin arms illustrate leader–follower teleoperation and a language-to-action handoff.'},
-    {id:'infra',name:'AI Infrastructure',color:'#4c697d',radius:17,side:'ai',kind:'infra',tech:'CUDA, vLLM, TensorRT, Docker, FastAPI, model quantization',projects:['High-throughput LLM serving','Model quantization','GPU inference optimization'],description:'A GPU hall fans incoming requests out from a network switch to inference racks.'},
-    {id:'skills',name:'Skills Workshop',color:'#788663',radius:16,side:'bridge',kind:'workshop',tech:'Control theory, distributed optimization, Bayesian inference, multi-agent systems, SLAM, Python, C++, ROS 2',projects:[],description:'Browse and operate the original Skills Workshop demonstrations.'}
+    {id:'gazebo',name:'ROS 2 & Gazebo',color:'#5c9180',radius:22,side:'robotics',kind:'navigation',tech:'ROS 2, Gazebo, MoveIt 2, Nav2, SLAM, URDF, TF2',projects:['ROS 2 autonomous navigation','MoveIt 2 robotic manipulation','SLAM & mapping'],description:'An open test yard for navigation, mapping and planning around obstacles.'},
+    {id:'mujoco',name:'MuJoCo',color:'#aa7c58',radius:19,side:'robotics',kind:'dynamics',tech:'MuJoCo, inverse kinematics, PD control, robot dynamics',projects:['Inverted pendulum control','IK-based robotic manipulation','Quadruped locomotion'],description:'A mechanics bench for comparing contact, stability and robot motion.'},
+    {id:'isaac',name:'Isaac Sim & Lab',color:'#72905a',radius:22,side:'robotics',kind:'training',tech:'Isaac Sim, Isaac Lab, PhysX, PPO, sim-to-real',projects:['Parallel reinforcement learning','PPO robotic manipulation','Sim-to-real transfer'],description:'Parallel simulation cells illustrate how a policy can be trained across several environments.'},
+    {id:'carla',name:'CARLA',color:'#567a97',radius:23,side:'robotics',kind:'driving',tech:'CARLA, autonomous driving, sensor fusion, path planning',projects:['Autonomous driving perception','Lane following','Vehicle path planning'],description:'A miniature junction shows vehicle motion, signals and a planned trajectory.'},
+    {id:'matlab',name:'MATLAB & Control',color:'#a16d50',radius:19,side:'robotics',kind:'control',tech:'MATLAB, Simulink, PID, LQR, MPC, system dynamics',projects:['PID controller design','Model predictive control','Robot dynamics modeling'],description:'A controls bench pairs an existing formation demonstration with a stylized transient response.'},
+    {id:'vision',name:'Computer Vision',color:'#4a8a92',radius:19,side:'robotics',kind:'vision',tech:'OpenCV, YOLO, SAM, RGB-D, point clouds, VLM',projects:['Real-time object detection','6D pose estimation','Vision-guided grasping'],description:'An RGB-D inspection line follows an object with a detection frame and sample depth points.'},
+    {id:'deep',name:'Deep Learning & RL',color:'#826b9c',radius:19,side:'ai',kind:'deep',tech:'PyTorch, CNN, Transformer, PPO, SAC, DQN',projects:['Neural network from scratch','Transformer implementation','Reinforcement learning'],description:'A network sculpture activates layer by layer beside an illustrative training curve.'},
+    {id:'learning',name:'LLM Lab',color:'#886fa4',radius:20,side:'ai',kind:'llm',tech:'Hugging Face, Transformers, PEFT, LoRA, QLoRA, SFT, DPO, GRPO',projects:['GPT pretraining from scratch','Qwen LoRA fine-tuning','LLM alignment & reasoning','Model evaluation'],description:'Token packets travel between training terminals and GPU racks. The existing LoRA comparison remains interactive.'},
+    {id:'agents',name:'AI Agents & RAG',color:'#517f79',radius:19,side:'ai',kind:'agents',tech:'LangGraph, LangChain, MCP, function calling, RAG, vector databases',projects:['Advanced RAG system','Multi-agent collaboration','MCP tool integration','Autonomous agent workflow'],description:'A coordinator relays visual packets between retrieval, tool and knowledge nodes. This is a simulated workflow.'},
+    {id:'vla',name:'Robot Learning & VLA',color:'#c18c54',radius:21,side:'bridge',kind:'vla',tech:'LeRobot, ACT, Diffusion Policy, OpenVLA, vision-language-action, imitation learning',projects:['Robot teleoperation','ACT imitation learning','Diffusion Policy manipulation','Vision-language-action control'],description:'Twin arms illustrate leader–follower teleoperation and a language-to-action handoff.'},
+    {id:'infra',name:'AI Infrastructure',color:'#4c697d',radius:20,side:'ai',kind:'infra',tech:'CUDA, vLLM, TensorRT, Docker, FastAPI, model quantization',projects:['High-throughput LLM serving','Model quantization','GPU inference optimization'],description:'A GPU hall fans incoming requests out from a network switch to inference racks.'},
   ];
 
   const legacyIds = new Set(['gazebo','mujoco','isaac','carla','matlab','learning']);
@@ -23,7 +22,7 @@
     const spine=routes.flatMap(r=>r.points.map(([x,z])=>[x,z,r.width/2]));
     const candidates=Array.from({length:1800},(_,i)=>{
       const f=(i+.5)/1800,theta=i*2.399963,stretch=Math.sqrt(f);
-      return [cx+127*stretch*Math.cos(theta),cz-16+87*stretch*Math.sin(theta)];
+      return [cx+138*stretch*Math.cos(theta),cz-18+93*stretch*Math.sin(theta)];
     });
     const clearance=([x,z])=>{
       let gap=Infinity;
@@ -32,7 +31,7 @@
     };
     const sites=candidates.map(p=>({p,gap:clearance(p)}));
     const plots=new Map();
-    const priorities=['carla','gazebo','isaac','vla','skills','learning','infra','mujoco','matlab','vision','deep','agents'];
+    const priorities=['carla','gazebo','isaac','vla','learning','infra','mujoco','matlab','vision','deep','agents'];
     for(const id of priorities){
       const lab=labs.find(l=>l.id===id);
       const preferredX=cx+(lab.side==='robotics'?-39:lab.side==='ai'?38:4);
@@ -69,7 +68,7 @@
     append('h3','Project ideas',projects);
     const list=append('ul','',projects);
     for(const project of lab.projects)append('li',project+' · To be documented',list);
-    if(!lab.projects.length)append('li','Existing workshop demonstrations · Available',list);
+    
     const resources=append('section','');resources.className='card';
     append('h3','Project resources',resources);
     append('p','GitHub · Pending a verified project link',resources);
@@ -83,7 +82,7 @@
       update();
     } else {
       const demo=append('div','');
-      legacy.render(demo,lab.id==='skills'?'gazebo':lab.id);
+      legacy.render(demo,lab.id);
     }
     container.replaceChildren(panel);
   }
@@ -92,6 +91,7 @@
     const {lab,x,z,yaw}=plot;
     const g=group(scene,x,0,z);
     g.rotation.y=yaw;
+    g.scale.setScalar(1.18);
     const color=lab.color, dark='#35444b', pale='#e1dbca', light='#89d9bb';
     const legacy=legacyIds.has(lab.id);
     const watch=fn=>{
@@ -204,14 +204,6 @@
         box(g,-7,1.15,3,2.5,1.7,2,color);
         for(const x of [-5,0,5])stream([-7,2.2,3],[x,2.8,-1]);
         watch(t=>leds.forEach((led,i)=>led.visible=(Math.floor(t*6+i*2)%7)<5));
-        break;
-      }
-      case 'workshop': {
-        openPad(20,13);
-        machine(-5,-2,6,4);machine(5,-2,6,4);
-        const a=arm(g,-5,0);a.scale.setScalar(1.25);
-        const rover=agv(g,2,3,color);rover.scale.setScalar(1.4);
-        watch(t=>{rover.position.x=3.5*Math.sin(t*.65);rover.rotation.y=Math.cos(t*.65)>0?Math.PI/2:-Math.PI/2});
         break;
       }
     }
