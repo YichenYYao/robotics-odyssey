@@ -98,6 +98,7 @@ button:not(.sign):active{transform:scale(.97)}
 .dialog .company-title-link{color:#175ca8;text-underline-offset:.15em}
 .field-media-heading{margin:1rem 0 .55rem;font-size:.95rem}.field-media-heading+.field-media{margin-top:0}
 .field-media{margin:1em 0 0}.field-media video{display:block;width:100%;height:auto;border-radius:8px;background:#27302e}.field-media figcaption{margin-top:.4em;color:#5d6d64;font-size:.85em}.experience-bullets{margin:0;padding-left:1.2em;color:#5d6d64;line-height:1.55}.experience-bullets li+li{margin-top:.5em}
+.research-project .research-meta,.research-affiliations{font-size:.85rem;margin:.25rem 0;color:#526259}.research-affiliations{list-style:none;padding:0}.research-project .experience-bullets{margin-top:.7rem}.research-project .research-paper{margin:.7rem 0 0}.research-project a{color:#175ca8;text-underline-offset:.15em}
 </style>
 
 </head><body>
@@ -116,6 +117,94 @@ window.addEventListener('error',function(e){if(!window.worldReady&&e.message)win
 setTimeout(()=>{if(!window.worldReady)document.getElementById('loader').textContent='Preparing the 3D campus…'},8000);
 setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startup is taking too long'})},30000);
 </script>
+<template id="research-lab">
+  <article class="card research-project">
+    <h3>Multimodal Perception and Understanding with Distributed Causal Memory</h3>
+    <p class="research-meta">Sept 2026 – Present · Fairfax, VA</p>
+    <ul class="research-affiliations">
+      <li><a href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noopener">MICO Lab</a> · Advisor: Xuan Wang</li>
+    </ul>
+    <p class="research-meta">National Science Foundation (NSF)</p>
+    <ul class="experience-bullets">
+      <li>Built a scalable synthetic data pipeline in NVIDIA Isaac Sim for procedurally generated Infinigen homes, warehouses, and urban streets with multimodal sensor streams.</li>
+      <li>Designed event-driven scenarios for blocked areas, moved objects, revisited places, and occlusions. Generated 1,500 episodes across 30+ scene configurations with automatic question–answer labels for regions, objects, and places.</li>
+      <li>Developing a multimodal perception model that fine-tunes an open vision–language model with LoRA and adds an event-memory module for long-horizon spatial and temporal reasoning.</li>
+      <li>Implemented a batch scheduler that estimates peak GPU memory per scene and runs episode generation in parallel on a shared multi-GPU workstation.</li>
+    </ul>
+  </article>
+</template>
+<template id="research-research-pursuit">
+  <article class="card research-project">
+    <h3>Bayesian MCCFR for Imperfect-Information Multi-Agent Reach–Avoid Games</h3>
+    <p class="research-meta">July 2025 – Sept 2026 · Fairfax, VA</p>
+    <ul class="research-affiliations">
+      <li><a href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noopener">MICO Lab</a> · Advisor: Xuan Wang</li>
+      <li><a href="https://www.shishika.com/" target="_blank" rel="noopener">CRADL Lab</a> · Advisor: Daigo Shishika</li>
+    </ul>
+    <p class="research-meta">Army Research Laboratory (ARL)</p>
+    <ul class="experience-bullets">
+      <li>Formulated a two-attacker, one-defender reach–avoid game in which the defender uses Bayesian beliefs to infer which attacker carries the hidden key.</li>
+      <li>Developed Bayesian Monte Carlo counterfactual regret minimization (MCCFR), combining belief updates with sampling-based exploration to learn policies without enumerating the full game tree.</li>
+      <li>Applied the approach to multi-step pursuit–evasion with combinatorial action spaces, reducing the computation required for policy learning.</li>
+    </ul>
+  </article>
+</template>
+<template id="research-coupled">
+  <article class="card research-project">
+    <h3>Distributed Resource Allocation for Human–Autonomy Teaming with Human Preference Uncertainty</h3>
+    <p class="research-meta">Jan 2025 – May 2025 · Fairfax, VA</p>
+    <ul class="research-affiliations">
+      <li><a href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noopener">MICO Lab</a> · Advisor: Xuan Wang</li>
+      <li><a href="https://yue6.people.clemson.edu/index.php" target="_blank" rel="noopener">I2R Lab</a> · Advisor: Yue Wang</li>
+    </ul>
+    <ul class="experience-bullets">
+      <li>Developed a distributed resource allocation framework that incorporates uncertain, evolving human preferences and stochastic responses into multi-agent decisions.</li>
+      <li>Introduced a two-timescale model that links discrete preference evolution to continuous robot control and reformulates global probabilistic constraints for decentralized use.</li>
+      <li>Evaluated the framework in simulation and a human-subject study with eight participants. Experiments showed improved convergence and constraint satisfaction compared with baseline methods.</li>
+    </ul>
+    <p class="research-paper"><a href="https://mason.gmu.edu/~xwang64/papers/DRA_HAT.pdf" target="_blank" rel="noopener">IEEE L-CSS 2025 paper</a></p>
+  </article>
+  <article class="card research-project">
+    <h3>Distributed Resource Allocation for Human–Autonomy Teaming under Coupled Constraints</h3>
+    <p class="research-meta">Oct 2024 – Mar 2025 · Fairfax, VA</p>
+    <ul class="research-affiliations">
+      <li><a href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noopener">MICO Lab</a> · Advisor: Xuan Wang</li>
+      <li><a href="https://yue6.people.clemson.edu/index.php" target="_blank" rel="noopener">I2R Lab</a> · Advisor: Yue Wang</li>
+    </ul>
+    <ul class="experience-bullets">
+      <li>Developed a distributed control algorithm for human–autonomy teams under globally coupled chance constraints using only local agent interactions.</li>
+      <li>Modeled human responses through proxy agents and used a quantile-based reformulation to convert global chance constraints into local linear constraints.</li>
+      <li>Evaluated convergence and constraint satisfaction against distributed optimization baselines in multi-agent MATLAB simulations.</li>
+    </ul>
+    <p class="research-paper"><a href="https://arxiv.org/abs/2504.02088" target="_blank" rel="noopener">IEEE CDC 2025 paper</a></p>
+  </article>
+</template>
+<template id="research-flocking">
+  <article class="card research-project">
+    <h3>Distributed Containment Control for Linear Multi-Agent Systems with Unknown Leaders’ Inputs</h3>
+    <p class="research-meta">Jan 2023 – June 2023 · Dalian, China</p>
+    <ul class="research-affiliations">
+      <li>Dalian Maritime University · Advisor: Pengyuan Li</li>
+    </ul>
+    <ul class="experience-bullets">
+      <li>Studied multi-agent containment with multiple leaders, unknown leader inputs, and external disturbances.</li>
+      <li>Designed distributed state- and output-feedback controllers that achieve stable containment tracking using local information.</li>
+      <li>Derived gains using H∞ robust control and linear matrix inequalities to minimize the L₂ gain from leader inputs to tracking errors. Simulation showed improved disturbance rejection and tracking compared with standard containment strategies.</li>
+    </ul>
+  </article>
+  <article class="card research-project">
+    <h3>Distributed Multi-Robot Flocking Based on Acoustic Doppler Effect</h3>
+    <p class="research-meta">July 2022 – Jan 2023 · Fairfax, VA</p>
+    <ul class="research-affiliations">
+      <li><a href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noopener">MICO Lab</a> · Advisor: Xuan Wang</li>
+    </ul>
+    <ul class="experience-bullets">
+      <li>Developed a distributed flocking algorithm using acoustic Doppler cues for environments with limited or no wireless communication.</li>
+      <li>Used acoustic broadcasts for velocity alignment and spatial coordination without explicit pairwise communication.</li>
+      <li>Evaluated coordination in noisy simulations and observed improved resilience compared with wireless-based approaches.</li>
+    </ul>
+  </article>
+</template>
 <template id="wellwit-media">
   <h4 class="field-media-heading">Field Test Video</h4>
   <figure class="field-media">
@@ -149,5 +238,5 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
 </template>
 <script defer src="./skills-campus.js?v=7"></script>
 <script defer src="./technical-campus.js?v=2"></script>
-<script defer src="./campus-boot-v1.js?v=wellwit-experience-1" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
+<script defer src="./campus-boot-v1.js?v=research-projects-1" onerror="window.odysseyBootFailure({message:'startup script unavailable'})"></script>
 </body></html>

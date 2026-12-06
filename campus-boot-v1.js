@@ -6161,7 +6161,7 @@ function buildResearch(ctx) {
    st.marker.classList.add('research-sign');
    st.marker.setAttribute('aria-label',label);
    st.marker.title=label;
-   st.marker.textContent=({'lab':'Multi-Robot & LLMs','research-pursuit':'Game Theory & RL','coupled':'Human–Autonomy'})[id]??label;
+   st.marker.textContent=({'lab':'LLMs & VLMs','research-pursuit':'Game Theory & RL','coupled':'Human–Autonomy'})[id]??label;
    st.anchorHeight=wallH*scale;
    st.researchView={x,z,w:w*scale,d:d*scale};
    st.researchEnvelope=[-w/2,w/2].flatMap(u=>[-d/2,d/2].flatMap(v=>{
@@ -6178,11 +6178,7 @@ function buildResearch(ctx) {
  function line(g,x,z,x2,z2,c,y=.32){let m=b(g,(x+x2)/2,y,(z+z2)/2,Math.hypot(x2-x,z2-z),.045,.11,c);m.rotation.y=-Math.atan2(z2-z,x2-x);return m}
  function bed(g,x,z){b(g,x,.48,z,1.95,.46,3.2,'#b8c3c9');b(g,x,.78,z,1.72,.24,2.9,'#416992');b(g,x,.95,z-1,1.48,.22,.6,'#e7e9e3');for(let s of [-1,1])b(g,x+s*.95,.93,z,.07,.35,2.25,'#a4b2bb')}
  // 01: largest exhibit, real references from the user's experiments.
- const sim=shell('lab','Multi-Robot Systems & Large Models',...sites.lab,'#428d78','MULTI-ROBOT SYSTEMS & LARGE MODELS','01  ·  ISAAC SIM / VISION-LANGUAGE REASONING','A multi-robot and large-model simulation research center inspired by my NVIDIA Isaac Sim / Infinigen environments. The 3D campus scenes and monitor visuals are explanatory recreations, not actual simulator footage.',[
- ['Simulation pipeline','Residential interiors, hospital and outdoor disaster environments; heterogeneous Go2, Spot, H1 and Nova Carter robots, with RGB and depth sensor observations.'],
- ['Distributed causal memory','Compare each robot’s local belief against world truth after changes such as a blocked area or moved object. A robot that has not observed an event can retain stale information.'],
- ['Large-model research','Scenario generation, multimodal episode collection, GPU-aware scheduling, and ongoing vision-language model / event-memory experiments. A single researcher operates the simulation control station.'],
- ['Interactive model','The apartment, hospital and outdoor scenes are simplified web 3D interpretations; Isaac Sim software itself is not running in the browser.']]);
+ const sim=shell('lab','LLMs & Vision–Language Models',...sites.lab,'#428d78','LLMS & VISION-LANGUAGE MODELS','ISAAC SIM / MULTIMODAL REASONING','',[]);
  const sg=sim.g;
  // Original schematic visualizations: no uploaded or unpublished imagery is included.
  monitor(sg,-12,5.6,-15.9,13,4.8,'RGB / DEPTH  ·  SENSOR CONCEPT',(c,W,H)=>{c.fillStyle='#7e9998';c.fillRect(24,57,340,H-74);c.fillStyle='#a3ae9e';c.fillRect(40,75,310,(H-82)*.65);c.fillStyle='#c4c7bd';c.fillRect(102,108,110,45);c.fillStyle='#536f89';c.fillRect(108,112,95,24);c.fillStyle='#344a62';c.fillRect(284,75,37,85);let gr=c.createLinearGradient(390,55,730,H-15);gr.addColorStop(0,'#3154a1');gr.addColorStop(.5,'#62d0be');gr.addColorStop(1,'#e6a44a');c.fillStyle=gr;c.fillRect(390,57,348,H-74);c.fillStyle='#688eba';c.fillRect(465,104,112,53);c.fillStyle='#f1ba59';c.fillRect(639,76,37,85);c.fillStyle='#e0eeee';c.font='17px sans-serif';c.fillText('RGB SCHEMATIC',31,H-9);c.fillText('DEPTH SCHEMATIC',396,H-9)});
@@ -6219,10 +6215,7 @@ function buildResearch(ctx) {
  plate(sg,'FLOOD / FIRE SCENARIOS',11,14.1,16);
 
  // 02: an original, stylized humanoid reach–avoid arena.
- const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',...sites.pursuit,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','02  ·  PURSUIT–EVASION / REACH–AVOID','Two red sword-bearing humanoid attackers and one blue shield-bearing humanoid defender contest access to a protected energy core. The neutral arena outside the blue defensive zone is open to attackers. The shield-bearing defender intercepts them outside the blue zone, protecting the core behind it. This is a stylized explanatory animation, not a computed policy.',[
- ['Hidden types and beliefs','One attacker has the hidden key; the defender reasons about its identity while protecting the objective.'],
- ['Research methods','Bayesian belief updates, Monte Carlo counterfactual regret minimization (MCCFR), neural policy approximation, and information-set tree search (PUCT/UCB).'],
- ['Research data','Training samples are used in the policy approximation workflow.']]);
+ const pe=shell('research-pursuit','Game Theory & Reinforcement Learning',...sites.pursuit,'#bd6856','GAME THEORY & REINFORCEMENT LEARNING','PURSUIT–EVASION / REACH–AVOID','',[]);
  const pg=pe.g;plot(pg,-9,2,-14.9,15,2.8,'DEFENDER / BELIEF',['ATTACKER A','ATTACKER B'],(i,p)=>i?1-(.25+p*.075):.25+p*.075,['#d97958','#639bbc']);
  plot(pg,8,2,-14.9,15,2.8,'POLICY / TREE SEARCH',['ACTIONS','VALUE','EXPLORATION'],(i,p)=>.26+((i*3+p)%8)*.085,['#79c7b5','#e5b76a']);
  floor(pg,0,0,36,23,'#566b77');for(let x=-16;x<=16;x+=4)stripe(pg,x,0,.035,23,'#81939d');for(let z=-10;z<=10;z+=4)stripe(pg,0,z,36,.035,'#81939d');
@@ -6277,12 +6270,7 @@ function buildResearch(ctx) {
  });
  plate(pg,'OPEN ARENA',-6,10,12);
  // 03: one combined human–multi-agent exhibit, with both publications independently accessible.
- const ht=shell('coupled','Human–Autonomy Teaming',...sites.coupled,'#776b9c','HUMAN–AUTONOMY TEAMING','03  ·  DISTRIBUTED MULTI-AGENT SYSTEMS','A collaborative manufacturing workshop illustrating how human workers and robotic arms allocate limited shared resources to produce parts. Human preferences and uncertain decisions affect the allocation of materials, energy, and production capacity. The two published projects remain separate research contributions.',[
- ['Coupled constraints · IEEE CDC 2025','Local neighbor communication and human response functions; globally coupled chance constraints are reformulated into local constraints for distributed resource allocation.'],
- ['Human preference uncertainty · IEEE L-CSS 2025','Decision field theory and maximum likelihood estimation; preference uncertainty is incorporated using a polyhedral inner approximation and decentralized saddle-point approach.'],
- ['Human-subject study','Eight participants performed 40 trials each (320 total). The five evaluated attributes were energy, safety, intelligence, reliability and pace. Peak individual prediction accuracy was 79.3%.'],
- ['Manufacturing case study','Two human-operated benches and three autonomous robotic-arm cells manufacture components from one central raw-material pool. Material, energy, and time constraints couple their decisions; the system balances task allocation, safety, pace, and reliability. The workshop and charts are illustrative, not experimental participant data.']]);
- ht.st.papers=[{text:'Read CDC 2025 paper (arXiv)',url:'https://arxiv.org/abs/2504.02088'},{text:'Read IEEE L-CSS 2025 paper (PDF)',url:'https://mason.gmu.edu/~xwang64/papers/DRA_HAT.pdf'}];
+ const ht=shell('coupled','Human–Autonomy Teaming',...sites.coupled,'#776b9c','HUMAN–AUTONOMY TEAMING','DISTRIBUTED RESOURCE ALLOCATION','',[]);
  const hg=ht.g;
  plot(hg,-9.3,2,-14.9,16.6,2.8,'PREFERENCE / FIVE ATTRIBUTES',['ENERGY','SAFETY','INTELLIGENCE','RELIABILITY','PACE'],(i,p)=>.24+((i*2+p)%8)*.085,['#b898d6','#79b6cc','#e2b46c']);
  plot(hg,9.3,2,-14.9,16.6,2.8,'SHARED RESOURCE / CAPACITY',['MATERIAL STOCK','ENERGY','TIME CAPACITY'],(i,p)=>.47+((p+i*2)%5)*.08,['#68b3bf','#e2b768','#75b58c']);
@@ -6355,9 +6343,7 @@ function buildResearch(ctx) {
    plate(hg,'ROBOTIC WORKCELL '+(i+1),12.1,z+3.1,9);
  }
  // 04: wide underwater cutaway with six distinct autonomous underwater vehicles.
- const fl=shell('flocking','Multi-Robot Systems',...sites.flocking,'#3b819b','MULTI-ROBOT SYSTEMS','04  ·  UNDERWATER ACOUSTIC COORDINATION','An underwater interpretation of decentralized acoustic flocking. Autonomous underwater vehicles use acoustic/Doppler-based cues rather than explicitly sharing their states. Wavefronts illustrate sonar sensing and distributed coordination.',[
- ['Acoustic sensing','Doppler-based relative motion cues for decentralized collective motion, alignment and separation.'],
- ['Underwater demonstration','Six AUVs swim in formation over a cutaway seabed. Expanding sonar wave rings illustrate acoustic signals and distinct sensing ranges, not a numerical simulation of underwater propagation.']]);
+ const fl=shell('flocking','Multi-Agent Systems & Control',...sites.flocking,'#3b819b','MULTI-AGENT SYSTEMS & CONTROL','CONTAINMENT CONTROL / ACOUSTIC FLOCKING','',[]);
  const fg=fl.g;plot(fg,0,2,-20.9,30,2.8,'ACOUSTIC / RELATIVE MOTION',['ALIGNMENT','SEPARATION','COHESION'],(i,p)=>.4+((i+p)%6)*.08,['#77c5b7','#d9bc7c','#90b4db']);
  // Open-top blue test tank avoids an opaque surface covering the vehicles.
  floor(fg,0,-.5,36,35,'#326a80',.21);floor(fg,0,-.5,32,31,'#477e8b',.25);
@@ -7325,7 +7311,7 @@ function frameSkills(s){
  pan.set(v.x-focus.x+Math.cos(angle)*slide+Math.sin(angle)*lift,0,v.z-focus.z-Math.sin(angle)*slide+Math.cos(angle)*lift);
  setZoom(fitted/correction);
 }
-function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;if(s===askmaeStation||s===wellwitStation){const link=document.createElement('a');link.className='company-title-link';link.href=s===wellwitStation?'https://wellwit.com/':'https://askmae.ai/';link.target='_blank';link.rel='noopener';link.textContent=s.label;$('title').replaceChildren(link)}$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3>'+(Array.isArray(p)?'<ul class="experience-bullets">'+p.map(item=>'<li>'+item+'</li>').join('')+'</ul>':'<p>'+p+'</p>')+'</article>').join('');if(s===wellwitStation)$('details').querySelector('.card').append($('wellwit-media').content.cloneNode(true));if(s===gateStation){$('kicker').textContent='CAMPUS EXPLORATION';$('details').replaceChildren($('meet-profile').content.cloneNode(true))}if(s.techLab){$('kicker').textContent='ROBOTICS & AI LABS';technicalCampus.render($('details'),s.techLab,(technicalCampus.legacyIds.has(s.skillLab))?skillsCampus:null)}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.toggle('skills-detail',Boolean(s.skillLab||s.id==='skills'));$('dialog').classList.add('open');if(s.skillLab||s.id==='skills')frameSkills(s);$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
+function open(s){if(!s||s.stage>stage)return;keys.clear();resetStick();closeMap();$('travelList').classList.remove('open');visited.add(s.id);$('kicker').textContent='CAMPUS EXPLORATION / '+s.id.toUpperCase();$('title').textContent=s.label;if(s===askmaeStation||s===wellwitStation){const link=document.createElement('a');link.className='company-title-link';link.href=s===wellwitStation?'https://wellwit.com/':'https://askmae.ai/';link.target='_blank';link.rel='noopener';link.textContent=s.label;$('title').replaceChildren(link)}$('details').innerHTML='<p>'+s.desc+'</p>'+s.entries.map(([h,p])=>'<article class="card"><h3>'+h+'</h3>'+(Array.isArray(p)?'<ul class="experience-bullets">'+p.map(item=>'<li>'+item+'</li>').join('')+'</ul>':'<p>'+p+'</p>')+'</article>').join('');const research=$('research-'+s.id);if(research instanceof HTMLTemplateElement)$('details').replaceChildren(research.content.cloneNode(true));if(s===wellwitStation)$('details').querySelector('.card').append($('wellwit-media').content.cloneNode(true));if(s===gateStation){$('kicker').textContent='CAMPUS EXPLORATION';$('details').replaceChildren($('meet-profile').content.cloneNode(true))}if(s.techLab){$('kicker').textContent='ROBOTICS & AI LABS';technicalCampus.render($('details'),s.techLab,(technicalCampus.legacyIds.has(s.skillLab))?skillsCampus:null)}for(const paper of (s.papers??(s.paper?[s.paper]:[]))){const p=document.createElement('p'),l=document.createElement('a');l.href=paper.url;l.textContent=paper.text+' ↗';l.target='_blank';l.rel='noopener';p.append(l);$('details').append(p)}$('dialog').classList.toggle('skills-detail',Boolean(s.skillLab||s.id==='skills'));$('dialog').classList.add('open');if(s.skillLab||s.id==='skills')frameSkills(s);$('count').textContent=visited.size+' / '+stations.length;s.marker.classList.add('visited');document.querySelector('[data-station="'+s.id+'"]')?.classList.add('active');}
 function close(){const dialog=$('dialog');const skillPanel=dialog.classList.contains('open')&&dialog.classList.contains('skills-detail');dialog.classList.remove('open','skills-detail');if(skillPanel&&framedSkill)frameSkills(framedSkill)}
 function closeMap(){document.body.classList.remove('map-open');$('mapToggle').setAttribute('aria-expanded','false')}
 function refreshStage(){for(const obj of scene.children)if(obj.userData.stage!==undefined)obj.visible=true;for(const s of stations){let b=document.querySelector('[data-station="'+s.id+'"]');if(b)b.hidden=false}}
