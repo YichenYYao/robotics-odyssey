@@ -6577,7 +6577,7 @@ const hobbyPlot=([x,z])=>[parkX+x*.48*S,parkZ+(z+158)*.68*S];
 const scaled=p=>p.map(([x,z])=>sitePoint(x,z));
 const originalCampus=scaled([[-118,77],[-133,47],[-147,22],[-153,-1],[-166,-21],[-177,-44],[-181,-64],[-181,-83],[-194,-117],[-201,-150],[-186,-177],[-132,-177],[-89,-163],[-65,-137],[-46,-109],[-19,-100],[0,-110],[7,-132],[43,-142],[79,-140],[105,-125],[117,-98],[128,-70],[125,-34],[137,5],[132,39],[118,73],[90,91],[57,94],[29,109],[-13,105],[-41,101],[-81,90]]);
 const researchLayout={angle:.24,scale:1.67,sites:{
- lab:[262,19,43,34],pursuit:[134,26,40,32],coupled:[335,65,40,32],flocking:[259,131,40,44]
+ lab:[249,17,43,34],pursuit:[134,26,40,32],coupled:[314,66,40,32],flocking:[246,116,40,44]
 }};
 const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
  const {angle,scale}=researchLayout;
@@ -6586,7 +6586,7 @@ const researchCorners=Object.values(researchLayout.sites).flatMap(([x,z,w,d])=>{
 });
 const districts=[
  {name:'EDUCATION',subtitle:'UNIVERSITY CAMPUS',stage:0,color:'#a8bfa1',map:'#779960',poly:scaled([[-79,37],[-82,66],[-59,89],[-37,98],[-8,104],[29,105],[75,95],[86,62],[79,46],[52,33],[5,35],[-36,35]]),label:[-6,89]},
- {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[315,112]},
+ {name:'RESEARCH',subtitle:'AUTONOMOUS SYSTEMS',stage:1,color:'#a5b7bb',map:'#4c8799',poly:campusBoundary(researchCorners,5),worldLabel:[297,102]},
  {name:'INDUSTRY',subtitle:'ROBOTICS & AI',stage:1,color:'#baafa0',map:'#a87a47',poly:[[-276,-141],[-249,-147],[-202,-145],[-170,-118],[-130,-88],[-109,-59],[-111,-14],[-149,6],[-191,-10],[-228,-49],[-266,-81]],worldLabel:[-184,-25]},
  {name:'ROBOTICS & AI',stage:2,color:'#adbf9c',map:'#617f50',poly:[],worldLabel:[skillX,skillZ]},
  {name:'HOBBIES',subtitle:'HIKING · SKIING · FITNESS · SWIMMING',stage:2,color:'#abc3a8',map:'#497b91',poly:[[-60,-137],[-36,-126],[21,-126],[57,-137],[66,-166],[53,-193],[23,-204],[-28,-203],[-65,-185],[-72,-157]].map(hobbyPlot),worldLabel:hobbyPlot([23,-137])}
