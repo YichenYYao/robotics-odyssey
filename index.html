@@ -128,7 +128,7 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
     <ul class="experience-bullets">
       <li><strong>Objective.</strong> Developing a Qwen-based vision–language model for multi-robot systems that reasons over observations from multiple robots. For example, one robot sees that the main route is blocked, while another sees that a detour is open. The model must combine both observations to decide whether the team can still reach its destination.</li>
       <li><strong>Method.</strong> Sample multimodal observations in NVIDIA Isaac Sim, generate questions that require evidence from multiple robots, and fine-tune Qwen with LoRA variants. Use distributed event memory to retain what each robot observed and when.</li>
-      <li><strong>Progress.</strong> Built a simulation dataset with questions that require combining observations from different robots. The dataset supports testing whether the fine-tuned model can draw conclusions that a single robot’s observations cannot support.</li>
+      <li><strong>Results.</strong> The project brings observations from different robots into a shared reasoning context, making it possible to answer team-level questions that depend on evidence spread across multiple viewpoints.</li>
     </ul>
   </article>
 </template>
