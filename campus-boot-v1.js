@@ -6709,7 +6709,14 @@ campusPaving(gmuGateSite,0,0,22,6.2);
 box(gmuGateSite,0,1.52,0,11.6,3.04,1.25,'#a76548');signText(gmuGateSite,'GEORGE MASON UNIVERSITY',0,1.6,.66,10.5,1);
 solid(...gateG,36.3,7.75);blockers.at(-1).angle=.554;
 // The transfer terminal is beside the entrance monument instead of obstructing its lettering.
-const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,'Doctoral study and teaching at George Mason University. The Nguyen Engineering Building is the central landmark, with Mason Square and the Johnson Center forming the surrounding campus.',[['Ph.D. · ECE','George Mason University. Advisor: Dr. Xuan Wang. Research in multi-agent systems, decision-making under uncertainty, control and distributed optimization.'],['Teaching','Graduate Teaching Assistant for electrical and computer engineering courses and laboratory instruction.'],['Fairfax campus landmarks','Nguyen Engineering Building with its irregular floor-plan footprint, the Johnson Center and its George Mason statue, in addition to Mason Square.']],103.5,185);
+const gmuStation=station('gmu','George Mason University',106.46870331,183.44238590,C.sage,
+ 'After completing my undergraduate degree in China, I moved to Fairfax, Virginia, to begin my graduate studies and research.',
+ [
+  ['Ph.D. · 2023–Present','Ph.D. student in Electrical and Computer Engineering at George Mason University. I joined the <a href="https://mason.gmu.edu/~xwang64/index.html" target="_blank" rel="noopener">MICO Lab</a> under the supervision of Dr. Xuan Wang. My research focuses on multi-agent systems, decision-making under uncertainty, distributed control, and optimization.'],
+  ['Graduate Teaching Assistant · Fall 2024–Spring 2025','ECE 101 · Introduction to Electrical and Computer Engineering<br>ECE 321 · Continuous-Time Signals and Systems<br>ECE 421 · Classical Systems and Control Theory (grading)'],
+  ['Graduate Research Assistant · Fall 2025–Spring 2026','I contributed to Dr. Xuan Wang’s <a href="https://mason.gmu.edu/~xwang64/news.html" target="_blank" rel="noopener">TBAM research project</a>, which studies how teams of autonomous agents coordinate decisions using game theory and learning.'],
+  ['Graduate Teaching Assistant · Fall 2026–Spring 2027','ECE 101 · Introduction to Electrical and Computer Engineering<br>ECE 330 · Circuit Theory (lab instruction)<br><a href="https://catalog.gmu.edu/courses/ece/" target="_blank" rel="noopener">GMU course catalog</a>']
+ ],103.5,185);
 gmuStation.stage=0;gmuStation.anchorHeight=.15;gmuStation.anchorX-=19;gmuStation.anchorZ+=9;
 const masonYichen=npc(scene,101.4,180.2,null,true,'mason');masonYichen.scale.setScalar(3.35);masonYichen.rotation.y=.24;
 // Research campus: six independently placed, interactive 3D exhibits.
