@@ -1,1 +1,105 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yichen Yao — Traditional Portfolio</title><style>body{margin:0;background:#eeeae0;color:#3c5147;font:16px system-ui;display:grid;place-items:center;min-height:100vh}main{width:min(600px,85vw);padding:36px;border:1px solid #ccd6c9;background:#fdfbf3;border-radius:24px}h1{letter-spacing:-.04em;font-size:36px}p{line-height:1.6}a{color:#436f60}</style><main><small>YICHEN YAO / TRADITIONAL PORTFOLIO</small><h1>Coming soon.</h1><p>This address is reserved for my conventional resume and portfolio. In the meantime, explore my robotics research base.</p><a href="./index.html">Return to mode selection</a></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yichen Yao — robotics field engineering, multi-agent systems research, and selected work.">
+<title>Yichen Yao — Portfolio</title>
+<style>
+:root{color-scheme:light;--paper:#f7f5ef;--ink:#242d29;--muted:#515c55;--accent:#21594b;--line:#d0d7cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.24em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(100% - 3rem,54rem);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.5rem;padding-block:1.4rem;border-bottom:1px solid var(--line)}
+header a,footer a{font-size:.91rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.intro{padding-block:clamp(3rem,9vw,6rem) 3rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(3.3rem,9vw,6rem);letter-spacing:-.06em;margin:0 0 1.1rem}
+h2{font-size:2.15rem;margin:0}
+h3{font-size:1rem;margin:0}
+p{margin:.35rem 0 0}
+.intro p{max-width:39rem;font-size:1.17rem}
+.intro p+p{margin-top:.8rem}
+section{border-top:1px solid var(--line);padding-block:2rem 2.4rem;display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.1rem 2rem}
+section article+article{margin-top:1.3rem}
+.meta{color:var(--muted);font-size:.9rem}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-bottom:1rem}
+@media(max-width:640px){.wrap{width:calc(100% - 2rem)} section{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="./index.html#start">← Robotics Odyssey</a>
+  <nav aria-label="Portfolio sections">
+    <a href="#work">Work</a>
+    <a href="#research">Research</a>
+    <a href="#skills">Skills</a>
+    <a href="#interests">Interests</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Hi, I’m Yichen Yao.</h1>
+    <p>I’m an Electrical and Computer Engineering Ph.D. student at George Mason University. I study how robots and other autonomous agents make decisions together under uncertainty.</p>
+    <p>I’ve worked on those questions in research and on the warehouse floor, where I helped get mobile robots mapped, tested, and ready to operate.</p>
+  </div>
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <div>
+      <article>
+        <h3>WellWit Robotics</h3>
+        <p class="meta">Field Robotics Engineer Intern · Jul–Aug 2026 · Atlanta</p>
+        <p>Helped commission AMRs and AGVs in warehouse operations. Created and validated SLAM maps, configured waypoints and missions, and tested localization, navigation, and pallet handling. Troubleshot LiDAR and controller issues and documented findings for engineering follow-up.</p>
+        <p><a href="https://github.com/YichenYYao/robotics-portfolio">Field engineering portfolio ↗</a></p>
+      </article>
+      <article>
+        <h3><a href="https://askmae.ai/">AskMAE.ai ↗</a></h3>
+        <p class="meta">Intelligence Systems Engineer Intern · May–Aug 2026</p>
+        <p>Helped design a user profile that updates over time using questionnaire responses, conversation, and behavioral observations. Delivered the initial technical report for internal review.</p>
+      </article>
+      <article>
+        <h3>George Mason University</h3>
+        <p class="meta">Graduate Teaching Assistant · Fall 2024–Spring 2025 and Fall 2026</p>
+        <p>Supported courses in introductory ECE, continuous-time signals and systems, classical control, and circuit theory.</p>
+      </article>
+    </div>
+  </section>
+  <section id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Research</h2>
+    <div>
+      <article>
+        <h3><a href="https://mason.gmu.edu/~xwang64/index.html">MICO Lab · George Mason University ↗</a></h3>
+        <p class="meta">Ph.D. in Electrical and Computer Engineering · 2023–present</p>
+        <p>With Dr. Xuan Wang, I study multi-agent systems, distributed control and optimization, and decision-making under uncertainty. My research interests include pursuit–evasion, reinforcement learning, and human–autonomy teaming.</p>
+      </article>
+      <article>
+        <h3><a href="https://mason.gmu.edu/~xwang64/index.html#:~:text=Tactical%20Team%20Behavior">Tactical Team Behavior (TBAM) ↗</a></h3>
+        <p class="meta">Graduate Research Assistant · Fall 2025–Spring 2026</p>
+        <p>Contributed to a project on hierarchical team decision-making using game theory and learning.</p>
+      </article>
+    </div>
+  </section>
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div>
+      <article><h3>Field robotics</h3><p>AMR and AGV commissioning, SLAM mapping, localization and navigation testing, LiDAR troubleshooting.</p></article>
+      <article><h3>Control and simulation</h3><p>Multi-agent coordination, distributed control, ROS 2 and Gazebo, MuJoCo, Isaac Sim, CARLA, and MATLAB.</p></article>
+      <article><h3>Machine learning</h3><p>Reinforcement learning and model adaptation with PyTorch and LoRA.</p></article>
+    </div>
+  </section>
+  <section id="interests" aria-labelledby="interests-title">
+    <h2 id="interests-title">Interests</h2>
+    <div>
+      <p>Away from the lab, I enjoy swimming, hiking, and skiing. You can find all three in the recreation district of my 3D campus.</p>
+      <p><a href="./index.html#start">Explore Robotics Odyssey →</a></p>
+    </div>
+  </section>
+</main>
+<footer><a href="https://github.com/YichenYYao">GitHub ↗</a><a href="./index.html#start">Back to the 3D campus →</a></footer>
+</div>
+</body>
+</html>
