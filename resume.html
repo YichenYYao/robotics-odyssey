@@ -466,7 +466,11 @@ function measure() {
   const point = (px, py) => px.toFixed(2) + ' ' + py.toFixed(2);
   const commands = ['M ' + point(x, y)];
   const stopIndices = [];
-  const markStop = () => stopIndices.push(commands.length);
+  const stopAnchors = [];
+  const markStop = (anchor) => {
+    stopIndices.push(commands.length);
+    stopAnchors.push(Math.max(anchor, stopAnchors.at(-1) ?? 0));
+  };
   const curveTo = (ax, ay, bx, by, cx, cy) => {
     commands.push('C ' + point(ax, ay) + ' ' + point(bx, by) + ' ' + point(cx, cy));
   };
@@ -511,7 +515,7 @@ function measure() {
     droneCurve(-5, -7, 6, -7, 6, 1);
     droneCurve(6, 9, -5, 9, -5, 1);
     move(14, 6);
-    markStop();
+    markStop(workTop + 29);
     curveTo(dx + 30, dy + 13, left - 14, workTop + 35, left, workTop + 74);
   } else {
     const drop = Math.max(24, (workTop - y) * .4);
@@ -520,7 +524,7 @@ function measure() {
     curveTo(x - 5, y + 29, x + 12, y + drop + 5, bendX, bendY);
     curveTo(bendX - 52, bendY + 19, left + 27, workTop - 51, left + 10, workTop - 25);
     curveTo(left - sway, workTop + 1, left + 8, workTop + 39, left, workTop + 74);
-    markStop();
+    markStop(workTop + 29);
   }
 
   for (const [index, box] of boxes.entries()) {
@@ -543,7 +547,7 @@ function measure() {
           middle + 24, sectionEnd + gap * .28, middle + 51, sectionEnd + gap * .54);
         curveTo(middle + 115, sectionEnd + gap * .83,
           nextEdge, sectionEnd + gap * .45, nextEdge, top(next) + 30);
-        markStop();
+        markStop(top(next) + 12);
         continue;
       }
       const sketch = routeSketches[index];
@@ -570,12 +574,12 @@ function measure() {
           currentY += offsets.at(-1);
         }
       }
-      markStop();
+      markStop((sectionTop + sectionEnd) / 2);
       const cornerX = nextEdge - direction * (compact ? 15 : 26);
       const cornerY = top(next) - 19;
       curveTo(currentX + direction * 56, currentY + 3,
         cornerX - direction * 37, cornerY - 21, cornerX, cornerY);
-      markStop();
+      markStop(top(next) - 16);
       curveTo(cornerX + direction * 16, cornerY + 13,
         nextEdge, top(next) + 8, nextEdge, top(next) + 30);
     }
@@ -590,7 +594,7 @@ function measure() {
   curveTo(interestLeft + 66, interestTop - 15, right - 89, interestTop - 19, right - 16, interestTop + 10);
   curveTo(right + 14, interestTop + 23, right + 2, interestBottom - 17, right - 11, interestBottom + 14);
 
-  markStop();
+  markStop((top(interests) + bottom(interests)) / 2);
 
   const footer = document.querySelector('footer');
   const headingBox = footer.querySelector('h2').getBoundingClientRect();
@@ -621,7 +625,7 @@ function measure() {
   }
   curveTo(ringRight + 37, ringTop + 10, ringRight + 35, ringBottom + 40, knotX, knotY);
 
-  markStop();
+  markStop(top(headingBox));
 
   // Two loose antenna loops and a short coil finish the stroke.
   curveTo(knotX - 9, knotY - 8, knotX - 40, knotY - 12, knotX - 34, knotY + 4);
@@ -632,12 +636,12 @@ function measure() {
   curveTo(knotX - 14, knotY + 22, knotX - 5, knotY + 4, knotX + 3, knotY + 5);
   curveTo(knotX + 10, knotY + 12, knotX + 9, knotY + 23, knotX + 22, knotY + 24);
   curveTo(knotX + 32, knotY + 24, knotX + 28, knotY + 16, knotX + 22, knotY + 19);
-  markStop();
+  markStop(contactBottom + 28);
   routeStops = readRouteStops(route, commands, stopIndices);
   routeLength = routeStops.at(-1);
   routeStrokes = createStrokes(routeLines, [route]);
   const pageTop = bounds.top + window.scrollY;
-  stopPositions = routeStops.map(distance => pageTop + route.getPointAtLength(distance).y);
+  stopPositions = stopAnchors.map(anchor => pageTop + anchor);
   scrollBottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
 }
 
@@ -659,9 +663,8 @@ function render() {
 function visibleInkTarget(scrollY) {
   if (scrollY >= scrollBottom - 2) return routeLength;
 
-  // Crossing a stop reveals its whole segment. The next one stays hidden
-  // until its endpoint approaches the lower part of the viewport.
-  const revealLine = scrollY + innerHeight * .84;
+  // Each stop is released as its section heading or reading midpoint reaches the center.
+  const revealLine = scrollY + innerHeight * .52;
   let target = 0;
   for (let i = 0; i < stopPositions.length; i++) {
     if (stopPositions[i] > revealLine) break;
