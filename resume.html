@@ -284,8 +284,8 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
   <section id="research" aria-labelledby="research-title">
     <h2 id="research-title">Research</h2>
     <div class="research-intro">
-      <p>I study how robots understand their surroundings, make decisions under uncertainty, and coordinate with other robots and people. At <a href="https://mason.gmu.edu/~xwang64/">MICO Lab</a>, I work with Dr. Xuan Wang on multi-robot systems, vision–language models, game theory and reinforcement learning, and distributed optimization and control.</p>
-      <p>I’ve grouped my projects by research direction below, with links to papers, code, and project pages where available.</p>
+      <p>The research examines how robots understand their surroundings, make decisions under uncertainty, and coordinate with other robots and people. Work with Dr. Xuan Wang at <a href="https://mason.gmu.edu/~xwang64/">MICO Lab</a> focuses on multi-robot systems, vision–language models, game theory and reinforcement learning, and distributed optimization and control.</p>
+      <p>Selected projects are grouped by research direction.</p>
     </div>
 
     <nav class="research-nav" aria-label="Research directions">
@@ -300,7 +300,7 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
       <div class="entries">
         <article class="entry">
           <div><h4>Distributed Multi-Robot Flocking Based on Acoustic Doppler Effect</h4><p class="meta">MICO Lab · 2022–2023</p></div>
-          <div><p>How can a robot team flock when wireless communication is limited? I worked on a distributed approach that uses acoustic broadcasts and Doppler cues to align velocities and coordinate movement. I evaluated it in noisy simulations.</p><p><a class="entry-link" href="https://ieeexplore.ieee.org/document/10383675">Related paper ↗</a></p></div>
+          <div><p>How can a robot team flock when wireless communication is limited? A distributed approach uses acoustic broadcasts and Doppler cues to align velocities and coordinate movement. The approach was evaluated in noisy simulations.</p><p><a class="entry-link" href="https://ieeexplore.ieee.org/document/10383675">Related paper ↗</a></p></div>
         </article>
       </div>
     </div>
@@ -310,7 +310,7 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
       <div class="entries">
         <article class="entry">
           <div><h4>Multimodal Perception and Understanding with Distributed Causal Memory</h4><p class="meta">MICO Lab · Sep 2026–present</p></div>
-          <div><p>Each robot sees only part of an environment that can change between observations. I’m developing a Qwen-based vision–language model that combines observations across robots, sensors, and time. Its distributed causal memory tracks what each robot saw, when it saw it, and which events might make that evidence outdated. I use Isaac Sim to generate questions that require evidence from several robots and LoRA to adapt Qwen to that task.</p></div>
+          <div><p>Each robot sees only part of an environment that can change between observations. The project develops a Qwen-based vision–language model that combines observations across robots, sensors, and time. Its distributed causal memory tracks what each robot saw, when it saw it, and which events might make that evidence outdated. Isaac Sim generates questions that require evidence from several robots, and LoRA adapts Qwen to that task.</p></div>
         </article>
       </div>
     </div>
@@ -320,8 +320,8 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
       <div class="entries">
         <article class="entry">
           <div><h4>Bayesian MCCFR for Imperfect-Information Multi-Agent Reach–Avoid Games</h4><p class="meta">MICO Lab &amp; CRADL Lab · Jul 2025–Sep 2026</p></div>
-          <div><p>In a two-attacker, one-defender game, the defender tracks which attacker is likely to carry the hidden key. I used an offline Monte Carlo counterfactual regret minimization solver to estimate action probabilities from robot positions and Bayesian beliefs. A neural network predicts those probabilities at unseen states within the sampled region, giving online Monte Carlo tree search a starting point for choosing an action.</p>
-          <p><a class="entry-link" href="https://mason.gmu.edu/~xwang64/index.html#:~:text=Tactical%20Team%20Behavior">TBAM project ↗</a></p></div>
+          <div><p>In a two-attacker, one-defender game, the defender tracks which attacker is likely to carry the hidden key. An offline Monte Carlo counterfactual regret minimization solver estimates action probabilities from robot positions and Bayesian beliefs. A neural network predicts those probabilities at unseen states within the sampled region, giving online Monte Carlo tree search a starting point for choosing an action.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -331,17 +331,17 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
       <div class="entries">
         <article class="entry">
           <div><h4>Distributed Resource Allocation for Human–Autonomy Teaming with Human Preference Uncertainty</h4><p class="meta">IEEE Control Systems Letters · 2025</p></div>
-          <div><p>I developed a two-timescale model linking changes in human preferences to continuous robot control. The framework lets people and autonomous agents make distributed resource decisions under shared probabilistic constraints. Simulations and a study with eight participants showed better convergence and constraint satisfaction than the baselines tested.</p>
+          <div><p>A two-timescale model links changes in human preferences to continuous robot control. The framework lets people and autonomous agents make distributed resource decisions under shared probabilistic constraints. Simulations and a study with eight participants showed better convergence and constraint satisfaction than the baselines tested.</p>
           <p class="research-links"><a class="entry-link" href="https://mason.gmu.edu/~xwang64/papers/DRA_HAT.pdf">Paper ↗</a><a class="entry-link" href="https://github.com/GMU-MICO/Distributed-Human-Autonomy">Code ↗</a></p></div>
         </article>
         <article class="entry">
           <div><h4>Distributed Resource Allocation for Human–Autonomy Teaming under Coupled Constraints</h4><p class="meta">IEEE Conference on Decision and Control · 2025</p></div>
-          <div><p>I modeled human responses through proxy agents and used quantiles to turn team-wide chance constraints into local linear constraints. This lets agents coordinate resource decisions using only local interactions. I evaluated convergence and constraint satisfaction against distributed optimization baselines in MATLAB.</p>
+          <div><p>Proxy agents model human responses, and a quantile-based reformulation converts team-wide chance constraints into local linear constraints. This lets agents coordinate resource decisions using only local interactions. MATLAB simulations compared convergence and constraint satisfaction against distributed optimization baselines.</p>
           <p class="research-links"><a class="entry-link" href="https://ieeexplore.ieee.org/document/11312526">IEEE paper ↗</a><a class="entry-link" href="https://arxiv.org/abs/2504.02088">Preprint ↗</a></p></div>
         </article>
         <article class="entry">
           <div><h4>Distributed Containment Control for Linear Multi-Agent Systems with Unknown Leaders’ Inputs</h4><p class="meta">Dalian Maritime University · 2023</p></div>
-          <div><p>I designed state- and output-feedback controllers that use local information to keep followers within the leaders’ formation despite unknown inputs and disturbances. I derived the gains using H∞ control and linear matrix inequalities. Simulations showed improved disturbance rejection and tracking against standard containment strategies.</p></div>
+          <div><p>State- and output-feedback controllers use local information to keep followers within the leaders’ formation despite unknown inputs and disturbances. Controller gains are derived using H∞ control and linear matrix inequalities. Simulations showed improved disturbance rejection and tracking against standard containment strategies.</p></div>
         </article>
       </div>
     </div>
