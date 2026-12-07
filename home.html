@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171a1d">
+<title>Yichen Yao</title>
+<style>
+:root{color-scheme:dark;background:#171a1d;color:#f7efe0;font:100%/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;align-items:center}
+main{width:min(100% - 3rem,52rem);margin-inline:auto;padding-block:4rem}
+h1{margin:0;font-size:clamp(3rem,10vw,6rem);line-height:1;letter-spacing:-.065em}
+.intro{margin:1rem 0 2.5rem;color:#bfc9c6;font-size:1.125rem}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+a{display:flex;flex-direction:column;gap:.55rem;padding:1.5rem;border:1px solid #505d5a;border-radius:1rem;color:inherit;text-decoration:none;background:#1d2224}
+a:hover,a:focus-visible{border-color:#9ad4c8;background:#242d2e}
+a:focus-visible{outline:2px solid #9ad4c8;outline-offset:4px}
+strong{font-size:1.4rem}
+span{color:#bfc9c6}
+.arrow{color:#9ad4c8;margin-top:auto;padding-top:.5rem}
+@media(max-width:38rem){nav{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Yichen Yao</h1>
+  <p class="intro">Electrical and Computer Engineering Ph.D. student at George Mason University</p>
+  <nav aria-label="Explore Yichen Yao’s work">
+    <a href="/robotics-odyssey/resume.html">
+      <strong>Résumé</strong>
+      <span>Work experience, research, and technical skills.</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a href="/robotics-odyssey/#start">
+      <strong>Robotics Odyssey</strong>
+      <span>An interactive robotics campus with projects and demos.</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </nav>
+</main>
+</body>
+</html>
