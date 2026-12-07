@@ -418,8 +418,42 @@ function measure() {
   };
 
   const workTop = top(boxes[0]);
-  curveTo(x + (compact ? 0 : 35), y + 35, left + 42, workTop - 52, left + 10, workTop - 25);
-  curveTo(left - sway, workTop + 1, left + 8, workTop + 39, left, workTop + 74);
+  const sideDrone = readingLeft >= 112;
+  if (sideDrone) {
+    const scale = Math.min(1, readingLeft / 174);
+    const dx = left - 62 * scale;
+    const dy = workTop + 29;
+    const dronePoint = (px, py) => point(dx + px * scale, dy + py * scale);
+    const move = (px, py) => commands.push('M ' + dronePoint(px, py));
+    const line = (px, py) => commands.push('L ' + dronePoint(px, py));
+    const droneCurve = (ax, ay, bx, by, cx, cy) =>
+      commands.push('C ' + dronePoint(ax, ay) + ' ' + dronePoint(bx, by) + ' ' + dronePoint(cx, cy));
+
+    curveTo(x + 30, y + 34, dx + 41, workTop - 58, dx + 13 * scale, dy - 13 * scale);
+    const start = commands.length;
+    droneCurve(18, -6, 18, 7, 11, 13);
+    droneCurve(4, 18, -7, 17, -13, 10);
+    droneCurve(-17, 4, -17, -7, -11, -13);
+    droneCurve(-6, -17, 5, -17, 13, -13);
+    for (const [rx, ry] of [[-34, -30], [34, -30], [-34, 30], [34, 30]]) {
+      move(rx * .32, ry * .36);
+      line(rx - Math.sign(rx) * 10, ry - Math.sign(ry) * 8);
+      move(rx + 13, ry);
+      droneCurve(rx + 13, ry - 16, rx - 13, ry - 16, rx - 13, ry);
+      droneCurve(rx - 13, ry + 15, rx + 13, ry + 15, rx + 13, ry);
+      move(rx - 6, ry);
+      droneCurve(rx - 2, ry - 4, rx + 4, ry + 3, rx + 6, ry);
+    }
+    move(-5, 1);
+    droneCurve(-5, -7, 6, -7, 6, 1);
+    droneCurve(6, 9, -5, 9, -5, 1);
+    move(14, 6);
+    details.push([start, commands.length]);
+    curveTo(dx + 30, dy + 13, left - 14, workTop + 35, left, workTop + 74);
+  } else {
+    curveTo(x + (compact ? 0 : 35), y + 35, left + 42, workTop - 52, left + 10, workTop - 25);
+    curveTo(left - sway, workTop + 1, left + 8, workTop + 39, left, workTop + 74);
+  }
 
   for (const [index, box] of boxes.entries()) {
     const onLeft = index % 2 === 0;
@@ -436,6 +470,13 @@ function measure() {
     const next = boxes[index + 1];
     if (next) {
       const gap = top(next) - sectionEnd;
+      if (sideDrone && index === 2) {
+        curveTo(edge - outward * sway, sectionEnd + gap * .77,
+          middle + 24, sectionEnd + gap * .28, middle + 51, sectionEnd + gap * .54);
+        curveTo(middle + 115, sectionEnd + gap * .83,
+          nextEdge, sectionEnd + gap * .45, nextEdge, top(next) + 30);
+        continue;
+      }
       const sketch = routeSketches[index];
       const direction = onLeft ? 1 : -1;
       const scale = compact ? .74 : 1.28;
