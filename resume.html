@@ -27,7 +27,7 @@ p{margin:.35rem 0 0}
 .intro p+p{margin-top:.8rem}
 .portrait{display:block;width:100%;height:auto;overflow:visible;color:var(--accent)}
 .portrait path,.ink-route path{fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
-.portrait path:last-child,.ink-route{color:var(--clay)}
+.ink-route{color:var(--clay)}
 .ink-route{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
 .ink-tip{fill:var(--clay);stroke:var(--paper);stroke-width:1.3}
 .ink-tip[hidden]{display:none}
@@ -217,10 +217,10 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 <path class="ink-emphasis" d="M64 128 C69 122 80 124 89 128 Q102 133 102 143 Q102 153 93 156 C83 160 69 156 64 150 Q61 143 64 128 M102 143 Q108 137 116 142 M115 138 C124 130 134 129 150 129 Q172 128 179 135 C183 143 180 157 171 161 Q159 167 137 165 Q118 163 116 150 Z M179 134 L199 122"/>
 <path class="ink-detail" d="M71 113 Q77 114 82 119 M117 118 Q129 114 140 116 M68 127 Q78 125 92 139 Q85 146 77 140 Q70 134 68 127 M75 129 Q73 135 79 139 Q86 142 87 133 M79 131 l2 3 M128 137 Q144 128 170 134 Q161 150 149 150 Q135 150 130 139 M139 132 Q135 142 144 147 Q155 149 160 133 M146 136 q-1 3 1 5 M96 163 Q96 166 102 168 M101 177 Q111 182 131 178 M111 187 Q114 188 118 187 M191 142 Q196 130 207 125"/>
 <path class="ink-detail" d="M57 26 Q43 48 46 74 M77 20 Q79 60 101 84 M87 11 Q102 39 131 59 M116 16 Q140 50 177 66 M147 16 Q177 44 202 59 M206 35 Q222 53 226 70"/>
-<path class="ink-outline" d="M108 196 Q88 206 79 213 M185 154 Q185 170 196 181 Q192 196 180 208 Q166 224 149 234 L131 201 M186 162 Q204 165 217 180 Q234 196 258 209 Q280 220 298 234 M196 181 Q191 222 174 270 L149 234 L112 263 L116 202 M135 251 Q146 256 156 251 L151 277 L142 276 Z M142 276 Q135 292 131 305 M151 277 Q159 292 165 305 M79 230 Q73 260 65 305 M81 267 Q86 287 93 305 M265 261 L261 305"/>
+<path class="ink-outline" d="M108 196 Q88 206 79 213 M185 154 Q185 170 196 181 Q192 196 180 208 Q166 224 149 234 L131 201 M196 181 Q191 222 174 270 L149 234 L112 263 L116 202 M135 251 Q146 256 156 251 L151 277 L142 276 Z M142 276 Q135 292 131 305 M151 277 Q159 292 165 305 M79 230 Q73 260 65 305 M81 267 Q86 287 93 305 M265 261 L261 305"/>
 <path class="ink-detail" d="M50 219 Q48 210 43 207 M46 213 Q51 205 59 206 Q55 212 47 215 M43 207 Q36 211 32 207 Q33 202 40 204 Q33 200 34 195 Q38 193 42 199 Q40 191 45 191 Q50 193 48 200 Q53 195 57 198 Q59 203 50 205 Q47 209 43 207 M43 203 Q45 200 47 203 Q47 205 44 205"/>
 <path class="ink-outline" d="M62 305 Q58 299 49 293 L38 284 Q33 282 26 285 L22 286 M64 295 Q57 283 52 277 L38 270 M67 278 Q62 271 55 261 L47 254 Q41 252 34 255 M61 305 L53 305 M11 305 Q7 294 7 280 Q7 269 15 263 Q16 253 24 248 Q33 242 45 245 Q44 234 47 230 Q52 227 58 231 Q64 234 67 231 L56 219 Q54 217 49 219 L38 222 Q34 224 31 231 L25 248 M45 245 Q51 245 55 252 M54 245 Q59 240 62 243 Q66 248 62 255 M11 305 L8 305"/>
-<path class="ink-outline" d="M298 228 C306 239 310 255 311 270 Q313 284 310 301"/></g>
+<path class="ink-outline" d="M186 162 Q204 165 217 180 Q234 196 258 209 C274 218 289 227 298 234 C308 242 310 257 311 270 Q313 284 310 301"/></g>
 <g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g>
 </svg>
   </div>
@@ -396,7 +396,8 @@ function drawStrokes(strokes, distance, tip) {
 function placeTip(tip, path, distance) {
   const point = path.getPointAtLength(distance);
   const ahead = path.getPointAtLength(Math.min(path.getTotalLength(), distance + 2));
-  const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
+  const behind = path.getPointAtLength(Math.max(0, distance - 2));
+  const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
   tip.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + angle + ')');
   tip.removeAttribute('hidden');
 }
