@@ -295,7 +295,6 @@ let routeLength = 0;
 let opening = 0;
 let openingStart;
 let portraitEnd = 1;
-let routeEnd = 1;
 let scroll = window.scrollY;
 let frame = 0;
 let previousTime = 0;
@@ -321,52 +320,20 @@ const routeSketches = [
   { width: 168, path: 'h20 q8 0 12 -9 l8 -20 q3 -6 11 -6 h62 q8 0 12 6 l12 15 q4 6 0 10 q-4 4 -10 4 h-5 m-24 0 h-31 m-20 0 h-9 m9 0 c0 -7 5 -12 12 -12 c7 0 12 5 12 12 c0 7 -5 12 -12 12 c-7 0 -12 -5 -12 -12 m6 0 c0 -3 3 -6 6 -6 c3 0 6 3 6 6 c0 3 -3 6 -6 6 c-3 0 -6 -3 -6 -6 m55 0 c0 -7 5 -12 12 -12 c7 0 12 5 12 12 c0 7 -5 12 -12 12 c-7 0 -12 -5 -12 -12 m6 0 c0 -3 3 -6 6 -6 c3 0 6 3 6 6 c0 3 -3 6 -6 6 c-3 0 -6 -3 -6 -6 m-26 -35 v-21 h-9 q-4 0 -4 -4 v-8 q0 -4 4 -4 h23 q4 0 4 4 v8 q0 4 -4 4 h-14 m9 -12 q6 0 6 5 q0 5 -6 5 q-5 0 -5 -5 q0 -5 5 -5 m53 68 h25' },
   { width: 176, path: 'h20 q11 0 15 -9 l11 -18 h17 l10 -10 h28 l11 10 h16 l10 16 q4 11 14 11 h23 m-128 -27 l-7 -17 m-19 -1 q17 -6 38 -1 q-17 6 -37 1 m83 18 l7 -17 m-18 -1 q17 -6 39 -1 q-17 6 -38 1 m-60 17 q6 12 18 12 h27 q12 0 18 -12 m-51 12 l-6 11 h-10 m43 -11 l6 11 h10 m-30 -11 v-7 q0 -4 4 -4 h9 q4 0 4 4 v7 m-8 -8 q4 0 4 3 q0 4 -4 4 q-4 0 -4 -4 q0 -3 4 -3 m77 19 h19' },
 ];
-let routePacing = [];
-let routePauses = [];
+let routeStops = [];
 let inkDistance = 0;
-let pauseUntil = 0;
-let inkDirection = 0;
+let activeStop = 0;
+let lastInput = -Infinity;
+let lastDirection = 0;
+let lastScroll = window.scrollY;
 
-function buildRoutePacing(path, commands, details, length) {
-  let effort = 0;
-  let previous = 0;
-  routePauses = [];
-  const stops = [{ effort: 0, distance: 0 }];
-  const add = (distance, cost) => {
-    effort += Math.max(1, cost);
-    stops.push({ effort, distance });
-  };
-  const distanceAt = index => {
+function readRouteStops(path, commands, stopIndices) {
+  const stops = stopIndices.map(index => {
     path.setAttribute('d', commands.slice(0, index).join(' '));
     return path.getTotalLength();
-  };
-  for (const [start, end] of details) {
-    const before = distanceAt(start);
-    const after = distanceAt(end);
-    routePauses.push(
-      { distance: before + (after - before) * .48, duration: 330 },
-      { distance: after, duration: 240 }
-    );
-    add(before, before - previous);
-    add(before, 45);
-    add(after, (after - before) * 1.25);
-    add(after, 24);
-    previous = after;
-  }
-  add(length, length - previous);
+  });
   path.setAttribute('d', commands.join(' '));
-  return stops.map(stop => ({ progress: stop.effort / effort, distance: stop.distance }));
-}
-
-function pacedDistance(progress, stops) {
-  if (progress <= 0) return 0;
-  if (progress >= 1) return routeLength;
-  const index = stops.findIndex(stop => stop.progress >= progress);
-  const a = stops[index - 1];
-  const b = stops[index];
-  const t = (progress - a.progress) / (b.progress - a.progress);
-  const ease = t * t * (3 - 2 * t);
-  return a.distance + (b.distance - a.distance) * ease;
+  return stops;
 }
 
 function measure() {
@@ -412,7 +379,8 @@ function measure() {
   const bottom = box => box.bottom - bounds.top;
   const point = (px, py) => px.toFixed(2) + ' ' + py.toFixed(2);
   const commands = ['M ' + point(x, y)];
-  const details = [];
+  const stopIndices = [];
+  const markStop = () => stopIndices.push(commands.length);
   const curveTo = (ax, ay, bx, by, cx, cy) => {
     commands.push('C ' + point(ax, ay) + ' ' + point(bx, by) + ' ' + point(cx, cy));
   };
@@ -430,7 +398,6 @@ function measure() {
       commands.push('C ' + dronePoint(ax, ay) + ' ' + dronePoint(bx, by) + ' ' + dronePoint(cx, cy));
 
     curveTo(x + 30, y + 34, dx + 41, workTop - 58, dx + 13 * scale, dy - 13 * scale);
-    const start = commands.length;
     droneCurve(18, -6, 18, 7, 11, 13);
     droneCurve(4, 18, -7, 17, -13, 10);
     droneCurve(-17, 4, -17, -7, -11, -13);
@@ -448,11 +415,12 @@ function measure() {
     droneCurve(-5, -7, 6, -7, 6, 1);
     droneCurve(6, 9, -5, 9, -5, 1);
     move(14, 6);
-    details.push([start, commands.length]);
+    markStop();
     curveTo(dx + 30, dy + 13, left - 14, workTop + 35, left, workTop + 74);
   } else {
     curveTo(x + (compact ? 0 : 35), y + 35, left + 42, workTop - 52, left + 10, workTop - 25);
     curveTo(left - sway, workTop + 1, left + 8, workTop + 39, left, workTop + 74);
+    markStop();
   }
 
   for (const [index, box] of boxes.entries()) {
@@ -475,6 +443,7 @@ function measure() {
           middle + 24, sectionEnd + gap * .28, middle + 51, sectionEnd + gap * .54);
         curveTo(middle + 115, sectionEnd + gap * .83,
           nextEdge, sectionEnd + gap * .45, nextEdge, top(next) + 30);
+        markStop();
         continue;
       }
       const sketch = routeSketches[index];
@@ -485,7 +454,6 @@ function measure() {
       curveTo(edge - outward * sway, sectionEnd + gap * .61,
         sketchX - direction * 48, sketchY - 4, sketchX, sketchY);
 
-      const start = commands.length;
       let currentX = sketchX;
       let currentY = sketchY;
       for (const [, command, coordinates] of sketch.path.matchAll(/([chlmqv])([^chlmqv]+)/g)) {
@@ -502,9 +470,14 @@ function measure() {
           currentY += offsets.at(-1);
         }
       }
-      details.push([start, commands.length]);
+      markStop();
+      const cornerX = nextEdge - direction * (compact ? 15 : 26);
+      const cornerY = top(next) - 19;
       curveTo(currentX + direction * 56, currentY + 3,
-        nextEdge, sectionEnd + gap * .45, nextEdge, top(next) + 30);
+        cornerX - direction * 37, cornerY - 21, cornerX, cornerY);
+      markStop();
+      curveTo(cornerX + direction * 16, cornerY + 13,
+        nextEdge, top(next) + 8, nextEdge, top(next) + 30);
     }
   }
 
@@ -516,6 +489,8 @@ function measure() {
   curveTo(interestLeft - 40, interestBottom - 22, interestLeft - 30, interestTop + 25, interestLeft + 7, interestTop + 9);
   curveTo(interestLeft + 66, interestTop - 15, right - 89, interestTop - 19, right - 16, interestTop + 10);
   curveTo(right + 14, interestTop + 23, right + 2, interestBottom - 17, right - 11, interestBottom + 14);
+
+  markStop();
 
   const footer = document.querySelector('footer');
   const headingBox = footer.querySelector('h2').getBoundingClientRect();
@@ -546,6 +521,8 @@ function measure() {
   }
   curveTo(ringRight + 37, ringTop + 10, ringRight + 35, ringBottom + 40, knotX, knotY);
 
+  markStop();
+
   // Two loose antenna loops and a short coil finish the stroke.
   curveTo(knotX - 9, knotY - 8, knotX - 40, knotY - 12, knotX - 34, knotY + 4);
   curveTo(knotX - 29, knotY + 16, knotX - 4, knotY + 6, knotX, knotY);
@@ -555,11 +532,11 @@ function measure() {
   curveTo(knotX - 14, knotY + 22, knotX - 5, knotY + 4, knotX + 3, knotY + 5);
   curveTo(knotX + 10, knotY + 12, knotX + 9, knotY + 23, knotX + 22, knotY + 24);
   curveTo(knotX + 32, knotY + 24, knotX + 28, knotY + 16, knotX + 22, knotY + 19);
-  route.setAttribute('d', commands.join(' '));
-  routeLength = route.getTotalLength();
-  routePacing = buildRoutePacing(route, commands, details, routeLength);
+  markStop();
+  routeStops = readRouteStops(route, commands, stopIndices);
+  routeLength = routeStops.at(-1);
+  activeStop = Math.min(activeStop, routeStops.length - 1);
   portraitEnd = Math.max(100, Math.min(245, image.top + window.scrollY + image.height * .7));
-  routeEnd = Math.max(portraitEnd + 1, document.documentElement.scrollHeight - innerHeight - 2);
 }
 
 function render() {
@@ -583,34 +560,30 @@ function render() {
   if (!still && drawn > 0 && drawn < routeLength) placeTip(routeTip, route, drawn);
 }
 
-function advanceInk(time, elapsed) {
-  if (reducedMotion.matches) {
-    inkDistance = routeLength;
+function advanceInk(elapsed) {
+  const target = reducedMotion.matches ? routeLength : opening === 1 ? routeStops[activeStop] : 0;
+  const delta = target - inkDistance;
+  if (Math.abs(delta) < .7 || reducedMotion.matches) {
+    inkDistance = target;
     return true;
   }
-  const progress = (scroll - portraitEnd) / (routeEnd - portraitEnd);
-  const target = opening === 1 ? pacedDistance(progress, routePacing) : 0;
-  const delta = target - inkDistance;
-  const direction = Math.sign(delta);
+  const eased = delta * (1 - Math.exp(-elapsed / 108));
+  const cap = elapsed * 1.75;
+  inkDistance += Math.max(-cap, Math.min(cap, eased));
+  return false;
+}
 
-  if (direction !== inkDirection) pauseUntil = 0;
-  inkDirection = direction;
-  if (time < pauseUntil) return false;
+function handleGesture(direction, time) {
+  if (!direction || reducedMotion.matches) return;
+  const newGesture = direction !== lastDirection || time - lastInput > 190;
+  lastInput = time;
+  lastDirection = direction;
+  if (!newGesture || opening < 1) return;
 
-  const speed = Math.abs(delta) < 180 ? .58 : 2.5;
-  const step = Math.min(Math.abs(delta), elapsed * speed);
-  const next = inkDistance + step * direction;
-  const checkpoint = direction > 0 && routePauses.find(stop =>
-    stop.distance > inkDistance + .01 && stop.distance <= next
-  );
-  if (checkpoint) {
-    inkDistance = checkpoint.distance;
-    pauseUntil = time + checkpoint.duration;
-    return false;
-  }
-
-  inkDistance = next;
-  return step >= Math.abs(delta);
+  const atStop = Math.abs(inkDistance - routeStops[activeStop]) < 1;
+  if (direction > 0 && !atStop) return;
+  activeStop = Math.max(0, Math.min(routeStops.length - 1, activeStop + direction));
+  schedule();
 }
 
 function animate(time) {
@@ -624,7 +597,7 @@ function animate(time) {
   const step = elapsed * 3.4;
   scroll += Math.max(-step, Math.min(step, delta));
   if (Math.abs(target - scroll) < .3 || reducedMotion.matches) scroll = target;
-  const inkCaughtUp = advanceInk(time, elapsed);
+  const inkCaughtUp = advanceInk(elapsed);
   render();
   frame = scroll === target && opening === 1 && inkCaughtUp ? 0 : requestAnimationFrame(animate);
   if (!frame) previousTime = 0;
@@ -638,12 +611,23 @@ function layout() {
   const previousLength = routeLength;
   measure();
   if (previousLength) inkDistance = inkDistance / previousLength * routeLength;
-  pauseUntil = 0;
   render();
   schedule();
 }
 
-addEventListener('scroll', schedule, { passive: true });
+let lastWheel = -Infinity;
+addEventListener('wheel', event => {
+  if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+  lastWheel = performance.now();
+  handleGesture(Math.sign(event.deltaY), lastWheel);
+}, { passive: true });
+addEventListener('scroll', () => {
+  const now = performance.now();
+  const current = window.scrollY;
+  if (now - lastWheel > 250) handleGesture(Math.sign(current - lastScroll), now);
+  lastScroll = current;
+  schedule();
+}, { passive: true });
 addEventListener('resize', layout);
 reducedMotion.addEventListener('change', layout);
 layout();
