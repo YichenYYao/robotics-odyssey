@@ -322,10 +322,8 @@ const routeSketches = [
 ];
 let routeStops = [];
 let inkDistance = 0;
-let activeStop = 0;
-let lastInput = -Infinity;
-let lastDirection = 0;
-let lastScroll = window.scrollY;
+let stopPositions = [];
+let scrollBottom = 0;
 
 function readRouteStops(path, commands, stopIndices) {
   const stops = stopIndices.map(index => {
@@ -535,7 +533,9 @@ function measure() {
   markStop();
   routeStops = readRouteStops(route, commands, stopIndices);
   routeLength = routeStops.at(-1);
-  activeStop = Math.min(activeStop, routeStops.length - 1);
+  const pageTop = bounds.top + window.scrollY;
+  stopPositions = routeStops.map(distance => pageTop + route.getPointAtLength(distance).y);
+  scrollBottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
   portraitEnd = Math.max(100, Math.min(245, image.top + window.scrollY + image.height * .7));
 }
 
@@ -560,30 +560,31 @@ function render() {
   if (!still && drawn > 0 && drawn < routeLength) placeTip(routeTip, route, drawn);
 }
 
-function advanceInk(elapsed) {
-  const target = reducedMotion.matches ? routeLength : opening === 1 ? routeStops[activeStop] : 0;
+function visibleInkTarget(scrollY) {
+  if (scrollY >= scrollBottom - 2) return routeLength;
+
+  // Crossing a stop reveals its whole segment. The next one stays hidden
+  // until its endpoint approaches the lower part of the viewport.
+  const revealLine = scrollY + innerHeight * .84;
+  let target = routeStops[0];
+  for (let i = 1; i < stopPositions.length; i++) {
+    if (stopPositions[i] > revealLine) break;
+    target = routeStops[i];
+  }
+  return target;
+}
+
+function advanceInk(scrollY, elapsed) {
+  const target = reducedMotion.matches ? routeLength : opening === 1 ? visibleInkTarget(scrollY) : 0;
   const delta = target - inkDistance;
-  if (Math.abs(delta) < .7 || reducedMotion.matches) {
+  if (Math.abs(delta) < .75 || reducedMotion.matches) {
     inkDistance = target;
     return true;
   }
-  const eased = delta * (1 - Math.exp(-elapsed / 108));
-  const cap = elapsed * 1.75;
+  const eased = delta * (1 - Math.exp(-elapsed / 160));
+  const cap = elapsed * 4.2;
   inkDistance += Math.max(-cap, Math.min(cap, eased));
   return false;
-}
-
-function handleGesture(direction, time) {
-  if (!direction || reducedMotion.matches) return;
-  const newGesture = direction !== lastDirection || time - lastInput > 190;
-  lastInput = time;
-  lastDirection = direction;
-  if (!newGesture || opening < 1) return;
-
-  const atStop = Math.abs(inkDistance - routeStops[activeStop]) < 1;
-  if (direction > 0 && !atStop) return;
-  activeStop = Math.max(0, Math.min(routeStops.length - 1, activeStop + direction));
-  schedule();
 }
 
 function animate(time) {
@@ -597,7 +598,7 @@ function animate(time) {
   const step = elapsed * 3.4;
   scroll += Math.max(-step, Math.min(step, delta));
   if (Math.abs(target - scroll) < .3 || reducedMotion.matches) scroll = target;
-  const inkCaughtUp = advanceInk(elapsed);
+  const inkCaughtUp = advanceInk(target, elapsed);
   render();
   frame = scroll === target && opening === 1 && inkCaughtUp ? 0 : requestAnimationFrame(animate);
   if (!frame) previousTime = 0;
@@ -615,19 +616,7 @@ function layout() {
   schedule();
 }
 
-let lastWheel = -Infinity;
-addEventListener('wheel', event => {
-  if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-  lastWheel = performance.now();
-  handleGesture(Math.sign(event.deltaY), lastWheel);
-}, { passive: true });
-addEventListener('scroll', () => {
-  const now = performance.now();
-  const current = window.scrollY;
-  if (now - lastWheel > 250) handleGesture(Math.sign(current - lastScroll), now);
-  lastScroll = current;
-  schedule();
-}, { passive: true });
+addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', layout);
 reducedMotion.addEventListener('change', layout);
 layout();
