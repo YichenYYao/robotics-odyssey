@@ -417,6 +417,7 @@ let routeStops = [];
 let inkDistance = 0;
 let stopPositions = [];
 let scrollBottom = 0;
+let firstRevealY = Infinity;
 
 function readRouteStops(path, commands, stopIndices) {
   const stops = stopIndices.map(index => {
@@ -482,6 +483,7 @@ function measure() {
 
   const workTop = top(boxes[0]);
   const sideDrone = readingLeft >= 112;
+  const droneScale = Math.min(1, readingLeft / 174);
   const gapToWork = Math.max(95, workTop - y);
   const outerX = bounds.width + (compact ? 0 : Math.min(68, bounds.left - 28));
   const turnY = y + gapToWork * .55;
@@ -496,7 +498,7 @@ function measure() {
   curveTo(outerX - 6, turnY + gapToWork * .23,
     middle + (outerX - middle) * .42, sweepY - 9, middle + 6, sweepY);
   if (sideDrone) {
-    const scale = Math.min(1, readingLeft / 174);
+    const scale = droneScale;
     const dx = left - 62 * scale;
     const dy = workTop + 29;
     const dronePoint = (px, py) => point(dx + px * scale, dy + py * scale);
@@ -651,6 +653,7 @@ function measure() {
   routeLength = routeStops.at(-1);
   routeStrokes = createStrokes(routeLines, [route]);
   const pageTop = bounds.top + window.scrollY;
+  firstRevealY = pageTop + workTop + 29 + (sideDrone ? 44 * droneScale : 28) + 8;
   stopPositions = stopAnchors.map(anchor => pageTop + anchor);
   scrollBottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
 }
@@ -675,7 +678,7 @@ function visibleInkTarget(scrollY) {
 
   // Each stop is released as its section heading or reading midpoint reaches the center.
   const revealLine = scrollY + innerHeight * .52;
-  let target = scrollY >= 16 ? routeStops[0] : 0;
+  let target = scrollY + innerHeight >= firstRevealY ? routeStops[0] : 0;
   for (let i = 1; i < stopPositions.length; i++) {
     if (stopPositions[i] > revealLine) break;
     target = routeStops[i];
