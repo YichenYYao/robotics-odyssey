@@ -163,6 +163,9 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
 .portrait-lines .ink-detail{stroke-width:1.3}
 
 
+footer{padding-bottom:clamp(6rem,11vw,9rem)}
+.ink-exit{opacity:.86}
+@media(max-width:650px){.ink-route{clip-path:inset(0 -1rem)}}
 </style>
 </head>
 <body>
@@ -340,29 +343,81 @@ function measure() {
 
   const x = image.left - bounds.left + 8 * imageScale;
   const y = image.top - bounds.top + 305 * imageScale;
-  const readingEdge = sections[0].getBoundingClientRect().left - bounds.left;
-  const marginX = Math.max(5, readingEdge - 30);
-  const markers = sections.map(section => section.getBoundingClientRect().top - bounds.top + 9);
-  const firstStop = markers[0];
-  const footer = document.querySelector('footer').getBoundingClientRect();
-  const end = footer.top - bounds.top + 22;
-  const turn = Math.max(y + 16, firstStop - 18);
-  const commands = [
-    'M ' + x + ' ' + y,
-    'C ' + x + ' ' + turn + ', ' + (marginX - 13) + ' ' + (turn - 14) + ', ' + marginX + ' ' + firstStop
-  ];
-  let last = firstStop;
-  for (const stop of [...markers.slice(1), end]) {
-    const halfway = (last + stop) / 2;
-    const swing = last === markers[1] ? -18 : 12;
-    commands.push('C ' + (marginX + swing) + ' ' + halfway + ', ' +
-      (marginX - swing) + ' ' + halfway + ', ' + marginX + ' ' + stop);
-    last = stop;
+  const boxes = sections.map(section => section.getBoundingClientRect());
+  const readingLeft = boxes[0].left - bounds.left;
+  const readingRight = boxes[0].right - bounds.left;
+  const sideRoom = Math.min(46, Math.max(14, readingLeft * .22));
+  const left = Math.max(1, readingLeft - sideRoom);
+  const right = Math.min(bounds.width + 11, readingRight + sideRoom);
+  const middle = (left + right) / 2;
+  const compact = bounds.width < 650;
+  const sway = compact ? 9 : 28;
+  const top = box => box.top - bounds.top;
+  const bottom = box => box.bottom - bounds.top;
+  const point = (px, py) => px.toFixed(2) + ' ' + py.toFixed(2);
+  const commands = ['M ' + point(x, y)];
+  const curveTo = (ax, ay, bx, by, cx, cy) => {
+    commands.push('C ' + point(ax, ay) + ' ' + point(bx, by) + ' ' + point(cx, cy));
+  };
+
+  const workTop = top(boxes[0]);
+  curveTo(x + (compact ? 0 : 35), y + 35, left + 42, workTop - 52, left + 10, workTop - 25);
+  curveTo(left - sway, workTop + 1, left + 8, workTop + 39, left, workTop + 74);
+
+  for (const [index, box] of boxes.entries()) {
+    const onLeft = index % 2 === 0;
+    const edge = onLeft ? left : right;
+    const nextEdge = onLeft ? right : left;
+    const outward = onLeft ? -1 : 1;
+    const sectionTop = top(box);
+    const sectionEnd = bottom(box);
+    const length = sectionEnd - sectionTop;
+    const inflection = sectionTop + length * (index % 2 === 0 ? .52 : .37);
+    curveTo(edge + outward * sway, inflection - length * .17,
+      edge + outward * sway * .7, inflection + length * .11, edge, sectionEnd + 8);
+
+    const next = boxes[index + 1];
+    if (next) {
+      const gap = top(next) - sectionEnd;
+      curveTo(edge - outward * sway, sectionEnd + gap * .57,
+        middle - outward * sway, sectionEnd + gap * .30, middle, sectionEnd + gap * .55);
+      curveTo(middle + outward * sway, sectionEnd + gap * .78,
+        nextEdge, sectionEnd + gap * .43, nextEdge, top(next) + 30);
+    }
   }
+
+  const footer = document.querySelector('footer');
+  const headingBox = footer.querySelector('h2').getBoundingClientRect();
+  const links = [...footer.querySelectorAll('a')].map(link => link.getBoundingClientRect());
+  const contactLeft = Math.min(...links.map(link => link.left)) - bounds.left;
+  const contactRight = Math.max(...links.map(link => link.right)) - bounds.left;
+  const contactBottom = Math.max(...links.map(link => bottom(link)));
+  const ringLeft = contactLeft - (compact ? 14 : 60);
+  const ringRight = contactRight + (compact ? 14 : 60);
+  const ringTop = top(headingBox) - 28;
+  const ringBottom = contactBottom + 22;
+  const knotX = (ringLeft + ringRight) / 2 + 8;
+  const knotY = ringBottom + 6;
+  curveTo(right - sway, bottom(boxes.at(-1)) + 48, ringRight + 30, ringTop - 18, ringRight, ringTop);
+  curveTo(ringRight - 38, ringTop - 17, ringLeft + 43, ringTop - 13, ringLeft, ringTop + 15);
+  curveTo(ringLeft - 31, ringTop + 37, ringLeft - 20, ringBottom - 8, ringLeft + 18, ringBottom);
+  curveTo(ringLeft + 61, ringBottom + 12, ringRight - 4, ringBottom + 12, ringRight + 9, ringBottom - 16);
+  curveTo(ringRight + 28, ringBottom - 45, ringRight - 12, ringTop + 4, ringRight - 45, ringTop + 1);
+  curveTo(ringRight + 13, ringTop + 27, ringRight - 6, ringBottom + 27, knotX, knotY);
+
+  // Two loose antenna loops and a short coil finish the stroke.
+  curveTo(knotX - 9, knotY - 8, knotX - 40, knotY - 12, knotX - 34, knotY + 4);
+  curveTo(knotX - 29, knotY + 16, knotX - 4, knotY + 6, knotX, knotY);
+  curveTo(knotX + 8, knotY - 7, knotX + 31, knotY - 14, knotX + 34, knotY - 1);
+  curveTo(knotX + 37, knotY + 12, knotX + 12, knotY + 11, knotX, knotY);
+  curveTo(knotX - 10, knotY + 10, knotX - 15, knotY + 22, knotX - 26, knotY + 24);
+  curveTo(knotX - 14, knotY + 22, knotX - 5, knotY + 4, knotX + 3, knotY + 5);
+  curveTo(knotX + 10, knotY + 12, knotX + 9, knotY + 23, knotX + 22, knotY + 24);
+  curveTo(knotX + 32, knotY + 24, knotX + 28, knotY + 16, knotX + 22, knotY + 19);
   route.setAttribute('d', commands.join(' '));
   routeLength = route.getTotalLength();
   portraitEnd = Math.max(100, Math.min(245, image.top + window.scrollY + image.height * .7));
-  routeEnd = Math.max(portraitEnd + 1, document.documentElement.scrollHeight - innerHeight);
+  routeEnd = Math.max(portraitEnd + 1, document.documentElement.scrollHeight - innerHeight - 2);
 }
 
 function render() {
