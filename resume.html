@@ -166,6 +166,8 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
 footer{padding-bottom:clamp(6rem,11vw,9rem)}
 .ink-exit{opacity:.86}
 @media(max-width:650px){.ink-route{clip-path:inset(0 -1rem)}}
+.journey section{margin-bottom:clamp(7.3rem,12vw,10rem)}
+@media print{.journey section{margin-bottom:1.5rem}}
 </style>
 </head>
 <body>
@@ -315,15 +317,20 @@ function placeTip(tip, path, distance) {
 
 // A robot arm, a processor and four encoder pulses, traced by the same pen.
 const routeSketches = [
-  { width: 116, path: 'c12 0 23 1 34 0 l0 -8 h20 l-9 -14 q-3 -5 1 -9 l17 -12 q4 -3 8 1 l6 6 l-7 8 m7 -8 l9 1 l5 -5 m-5 5 l-3 9 m-17 -15 q-4 -3 -7 1 q-3 4 1 7 q4 2 7 -2 q2 -4 -1 -6 m-16 22 l11 13 h12 v8 h41' },
-  { width: 130, path: 'c9 1 19 0 29 0 v-10 h9 v-15 q0 -6 6 -6 h34 q6 0 6 6 v24 q0 6 -6 6 h-40 v-10 m0 -16 h-10 m10 10 h-12 m22 -16 v-8 m11 8 v-10 m10 10 v-8 m13 17 h11 m-11 11 h13 m-39 -13 h15 v13 h-15 v-13 m24 6 q13 2 20 1 h16' },
-  { width: 164, path: 'c10 0 19 1 28 0 q4 0 5 -5 l3 -16 l5 31 l6 -10 h8 l4 -6 l4 -15 l6 28 l6 -7 h7 l4 -7 l4 -16 l5 30 l6 -7 h7 l4 -5 l5 -16 l5 28 l6 -7 h16 q8 0 12 -5 l5 -5' },
+  { width: 160, path: 'h24 v-10 q0 -3 4 -3 h29 q4 0 4 3 v10 h-6 m-12 -13 l-11 -19 q-6 -10 3 -17 l29 -21 q8 -6 15 1 l13 12 l-8 8 l-14 -10 l-25 20 l11 26 m-23 -34 q-6 -2 -8 4 q-1 6 5 7 q6 1 7 -5 q0 -4 -4 -6 m30 -22 q-4 1 -4 5 q1 6 7 4 q6 -2 3 -7 q-2 -4 -6 -2 m19 20 l11 3 l8 -7 l6 4 m-14 3 l0 9 l6 4 m-58 36 h83' },
+  { width: 168, path: 'h25 v-16 h12 v-30 q0 -7 7 -7 h52 q7 0 7 7 v37 q0 7 -7 7 h-52 q-7 0 -7 -7 v-7 m0 -22 h-12 m12 10 h-12 m24 -25 v-9 m12 9 v-9 m12 9 v-9 m11 9 v-9 m7 21 h12 m-12 11 h12 m-12 11 h12 m-56 0 l8 -21 l8 21 m-13 -7 h10 m10 -14 h12 m-6 0 v21 m-6 0 h12 m-20 13 v8 m12 -8 v8 m12 -8 v8 m7 -10 h31' },
+  { width: 180, path: 'h15 q5 0 6 -5 l4 -27 l7 43 l7 -11 h10 l5 -7 l5 -25 l7 43 l7 -11 h10 l5 -8 l5 -26 l7 44 l7 -10 h10 l5 -7 l5 -26 l7 43 l7 -10 h18' },
 ];
 let routePacing = [];
+let routePauses = [];
+let inkDistance = 0;
+let pauseUntil = 0;
+let inkDirection = 0;
 
 function buildRoutePacing(path, commands, details, length) {
   let effort = 0;
   let previous = 0;
+  routePauses = [];
   const stops = [{ effort: 0, distance: 0 }];
   const add = (distance, cost) => {
     effort += Math.max(1, cost);
@@ -336,6 +343,10 @@ function buildRoutePacing(path, commands, details, length) {
   for (const [start, end] of details) {
     const before = distanceAt(start);
     const after = distanceAt(end);
+    routePauses.push(
+      { distance: before + (after - before) * .48, duration: 330 },
+      { distance: after, duration: 240 }
+    );
     add(before, before - previous);
     add(before, 45);
     add(after, (after - before) * 1.25);
@@ -427,9 +438,9 @@ function measure() {
       const gap = top(next) - sectionEnd;
       const sketch = routeSketches[index];
       const direction = onLeft ? 1 : -1;
-      const scale = compact ? .76 : 1;
+      const scale = compact ? .74 : 1.28;
       const sketchX = middle - direction * sketch.width * scale / 2;
-      const sketchY = sectionEnd + gap * .53 + 8;
+      const sketchY = sectionEnd + gap * .59 + 19;
       curveTo(edge - outward * sway, sectionEnd + gap * .61,
         sketchX - direction * 48, sketchY - 4, sketchX, sketchY);
 
@@ -527,9 +538,38 @@ function render() {
     distance -= length;
   });
 
-  const routeProgress = (scroll - portraitEnd) / (routeEnd - portraitEnd);
-  const drawn = drawStroke(route, routeLength, still ? routeLength : opening === 1 ? pacedDistance(routeProgress, routePacing) : 0);
+  const drawn = drawStroke(route, routeLength, still ? routeLength : inkDistance);
   if (!still && drawn > 0 && drawn < routeLength) placeTip(routeTip, route, drawn);
+}
+
+function advanceInk(time, elapsed) {
+  if (reducedMotion.matches) {
+    inkDistance = routeLength;
+    return true;
+  }
+  const progress = (scroll - portraitEnd) / (routeEnd - portraitEnd);
+  const target = opening === 1 ? pacedDistance(progress, routePacing) : 0;
+  const delta = target - inkDistance;
+  const direction = Math.sign(delta);
+
+  if (direction !== inkDirection) pauseUntil = 0;
+  inkDirection = direction;
+  if (time < pauseUntil) return false;
+
+  const speed = Math.abs(delta) < 180 ? .58 : 2.5;
+  const step = Math.min(Math.abs(delta), elapsed * speed);
+  const next = inkDistance + step * direction;
+  const checkpoint = direction > 0 && routePauses.find(stop =>
+    stop.distance > inkDistance + .01 && stop.distance <= next
+  );
+  if (checkpoint) {
+    inkDistance = checkpoint.distance;
+    pauseUntil = time + checkpoint.duration;
+    return false;
+  }
+
+  inkDistance = next;
+  return step >= Math.abs(delta);
 }
 
 function animate(time) {
@@ -543,8 +583,9 @@ function animate(time) {
   const step = elapsed * 3.4;
   scroll += Math.max(-step, Math.min(step, delta));
   if (Math.abs(target - scroll) < .3 || reducedMotion.matches) scroll = target;
+  const inkCaughtUp = advanceInk(time, elapsed);
   render();
-  frame = scroll === target && opening === 1 ? 0 : requestAnimationFrame(animate);
+  frame = scroll === target && opening === 1 && inkCaughtUp ? 0 : requestAnimationFrame(animate);
   if (!frame) previousTime = 0;
 }
 
@@ -553,8 +594,12 @@ function schedule() {
 }
 
 function layout() {
+  const previousLength = routeLength;
   measure();
+  if (previousLength) inkDistance = inkDistance / previousLength * routeLength;
+  pauseUntil = 0;
   render();
+  schedule();
 }
 
 addEventListener('scroll', schedule, { passive: true });
