@@ -483,7 +483,17 @@ function measure() {
     const droneCurve = (ax, ay, bx, by, cx, cy) =>
       commands.push('C ' + dronePoint(ax, ay) + ' ' + dronePoint(bx, by) + ' ' + dronePoint(cx, cy));
 
-    curveTo(x + 30, y + 34, dx + 41, workTop - 58, dx + 13 * scale, dy - 13 * scale);
+    const span = workTop - y;
+    const drop = Math.max(28, span * .38);
+    const bendX = x - 49;
+    const bendY = y + drop + 37;
+    const approachX = dx - 46 * scale;
+    const approachY = workTop - 23 * scale;
+    curveTo(x - 6, y + 36, x + 31, y + drop + 16, bendX, bendY);
+    curveTo(bendX - (x - dx) * .28, bendY + 32,
+      dx - 25 * scale, approachY - 33 * scale, approachX, approachY);
+    curveTo(approachX - 22 * scale, approachY + 35 * scale,
+      dx + 5 * scale, dy - 30 * scale, dx + 13 * scale, dy - 13 * scale);
     droneCurve(18, -6, 18, 7, 11, 13);
     droneCurve(4, 18, -7, 17, -13, 10);
     droneCurve(-17, 4, -17, -7, -11, -13);
@@ -504,7 +514,11 @@ function measure() {
     markStop();
     curveTo(dx + 30, dy + 13, left - 14, workTop + 35, left, workTop + 74);
   } else {
-    curveTo(x + (compact ? 0 : 35), y + 35, left + 42, workTop - 52, left + 10, workTop - 25);
+    const drop = Math.max(24, (workTop - y) * .4);
+    const bendX = x - (compact ? 23 : 42);
+    const bendY = y + drop + 18;
+    curveTo(x - 5, y + 29, x + 12, y + drop + 5, bendX, bendY);
+    curveTo(bendX - 52, bendY + 19, left + 27, workTop - 51, left + 10, workTop - 25);
     curveTo(left - sway, workTop + 1, left + 8, workTop + 39, left, workTop + 74);
     markStop();
   }
