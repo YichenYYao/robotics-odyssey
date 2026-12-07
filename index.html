@@ -99,6 +99,13 @@ button:not(.sign):active{transform:scale(.97)}
 .field-media-heading{margin:1rem 0 .55rem;font-size:.95rem}.field-media-heading+.field-media{margin-top:0}
 .field-media{margin:1em 0 0}.field-media video{display:block;width:100%;height:auto;border-radius:8px;background:#27302e}.field-media figcaption{margin-top:.4em;color:#5d6d64;font-size:.85em}.experience-bullets{margin:0;padding-left:1.2em;color:#5d6d64;line-height:1.55}.experience-bullets li+li{margin-top:.5em}
 .research-project .research-meta,.research-affiliations{font-size:.85rem;margin:.25rem 0;color:#526259}.research-affiliations{list-style:none;padding:0}.research-project .experience-bullets{margin-top:.7rem}.research-project a{color:#175ca8;text-underline-offset:.15em}
+
+.wellwit-field-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;margin:0 0 1rem}
+.wellwit-field-photos figure{margin:0;min-width:0}
+.wellwit-field-photos a{display:block;cursor:zoom-in}
+.wellwit-field-photos img{display:block;width:100%;height:auto;border-radius:.5rem}
+.wellwit-field-photos figcaption{margin-top:.35rem;font-size:.85rem}
+@media(max-width:480px){.wellwit-field-photos{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head><body>
@@ -210,6 +217,14 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
       <track kind="captions" label="English" srclang="en" src="./assets/wellwit-field-tests.vtt">
     </video>
   </figure>
+  <h4 class="field-media-heading">Field Photos</h4>
+  <div class="wellwit-field-photos">
+    <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift.webp" alt="Autonomous forklift on the warehouse floor" loading="lazy" decoding="async"></a><figcaption>Autonomous forklift on the warehouse floor</figcaption></figure>
+    <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift-mast.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift-mast.webp" alt="Forklift mast and onboard hardware" loading="lazy" decoding="async"></a><figcaption>Forklift mast and onboard hardware</figcaption></figure>
+    <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-operator.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-operator.webp" alt="At the deployment site" loading="lazy" decoding="async"></a><figcaption>At the deployment site</figcaption></figure>
+    <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/wellwit-office.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/wellwit-office.webp" alt="WellWit Robotics office" loading="lazy" decoding="async"></a><figcaption>WellWit Robotics office</figcaption></figure>
+  </div>
+  <p><a href="https://yichenyyao.github.io/robotics-portfolio/#field-photos" target="_blank" rel="noopener">WellWit field portfolio ↗</a></p>
 </template>
 <template id="meet-profile">
   <div class="meet-profile">
