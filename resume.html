@@ -190,6 +190,31 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 .research-group h3{font-size:1.28rem;letter-spacing:-.026em;margin:0 0 .6rem}
 .research-group h4{font-size:1.01rem;font-weight:640;line-height:1.38;margin:0}
 .research-group .research-links{display:flex;gap:.95rem;flex-wrap:wrap}
+
+.camera-roll{margin:2rem auto 1.7rem;position:relative}
+.camera-roll h3{font-family:Fredoka,system-ui,sans-serif;font-size:clamp(1.65rem,4vw,2.65rem);margin:0 0 1.4rem}
+.photo-wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:1.75;gap:clamp(.4rem,1.6vw,1.2rem);padding:.7rem 1rem}
+.photo-card{min-width:0;min-height:0;border:1px solid var(--line);border-radius:.6rem;transform:rotate(var(--tilt,0deg));overflow:hidden}
+.photo-card:empty:not(.photo-feature){border-style:dashed;opacity:.65}
+.photo-card:has(a){border-color:var(--ink);box-shadow:0 .5rem 1rem #0003}
+.photo-card a,.photo-card img{display:block;width:100%;height:100%}
+.photo-card img{object-fit:cover}
+.photo-card:focus-within{outline:2px solid var(--accent);outline-offset:4px;z-index:1}
+.photo-card:nth-child(1){grid-area:1/1/3/4;--tilt:-6deg;margin-bottom:16%}
+.photo-card:nth-child(2){grid-area:1/4/2/7;--tilt:4deg}
+.photo-card:nth-child(3){grid-area:1/8/2/11;--tilt:-4deg}
+.photo-card:nth-child(4){grid-area:1/11/3/13;--tilt:7deg;margin-top:22%}
+.photo-card:nth-child(5){grid-area:3/2/4/5;--tilt:4deg}
+.photo-card:nth-child(6){grid-area:3/9/4/12;--tilt:-5deg}
+.photo-feature{grid-area:2/4/4/10;margin:0 6% 8%;z-index:1}
+.photo-feature:empty{border-color:transparent}
+.photo-viewer{box-sizing:border-box;width:min(94vw,72rem);max-height:94dvh;padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper);color:var(--ink)}
+.photo-viewer::backdrop{background:#000c}
+.photo-viewer form{display:flex;justify-content:flex-end;margin-bottom:.5rem}
+.photo-viewer button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:.4rem;background:transparent;padding:.35rem .75rem;cursor:pointer}
+.photo-viewer img{display:block;width:100%;max-height:78dvh;object-fit:contain}
+@media(max-width:560px){.photo-wall{aspect-ratio:1.15;gap:.48rem;padding:.4rem}.photo-feature{grid-area:2/4/4/10;margin:0 5% 15%}}
+@media print{.camera-roll,.photo-viewer{display:none}}
 </style>
 </head>
 <body>
@@ -367,6 +392,18 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
     <h2 id="interests-title">Outside the lab</h2>
     <p class="interest-intro">I like getting outside and spending time in the water.</p>
     <ul class="interest-list"><li>Swimming</li><li>Hiking</li><li>Skiing</li></ul>
+    <div class="camera-roll">
+      <h3>Photo Collection</h3>
+      <div class="photo-wall">
+        <div class="photo-card"></div>
+        <div class="photo-card"></div>
+        <div class="photo-card"></div>
+        <div class="photo-card"></div>
+        <div class="photo-card"></div>
+        <div class="photo-card"></div>
+        <div class="photo-card photo-feature"></div>
+      </div>
+    </div>
     <a class="campus-link" href="./index.html#start">Explore Robotics Odyssey →</a>
   </section>
   </div>
@@ -828,6 +865,36 @@ addEventListener('pointermove', event => {
     robot.style.setProperty('--look-y', Math.max(-3, Math.min(3, y)) + 'px');
   });
 }, { passive: true });
+</script>
+<dialog class="photo-viewer" aria-label="Photo preview">
+  <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  <img alt="">
+</dialog>
+<script>
+{
+  const wall = document.querySelector('.photo-wall');
+  const viewer = document.querySelector('.photo-viewer');
+  const enlarged = viewer.querySelector('img');
+
+  wall.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    const thumbnail = link?.querySelector('img');
+    if (!thumbnail || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (typeof viewer.showModal !== 'function') return;
+    event.preventDefault();
+    enlarged.alt = thumbnail.alt;
+    enlarged.src = link.href;
+    viewer.showModal();
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) {
+      const bounds = viewer.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
+    }
+  });
+  viewer.addEventListener('close', () => enlarged.removeAttribute('src'));
+}
 </script>
 </body>
 </html>
