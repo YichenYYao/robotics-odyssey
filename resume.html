@@ -182,6 +182,14 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 #work .entry>div:nth-child(2)>p+p{margin-top:.55rem}
 #work .role-title{margin-top:.35rem}
 #work .role-dates{margin-top:.22rem}
+.research-intro{max-width:66ch;color:var(--muted)}
+.research-intro p+p{margin-top:.65rem}
+.research-nav{margin:1.25rem 0 2.15rem;gap:.35rem .9rem;font-size:.86rem}
+.research-nav a{white-space:normal}
+.research-group{scroll-margin-top:2rem;margin-top:1.7rem}
+.research-group h3{font-size:1.28rem;letter-spacing:-.026em;margin:0 0 .6rem}
+.research-group h4{font-size:1.01rem;font-weight:640;line-height:1.38;margin:0}
+.research-group .research-links{display:flex;gap:.95rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -275,15 +283,67 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
   </section>
   <section id="research" aria-labelledby="research-title">
     <h2 id="research-title">Research</h2>
-    <div class="entries">
-      <article class="entry">
-        <div><h3><a href="https://mason.gmu.edu/~xwang64/index.html">MICO Lab · George Mason University ↗</a></h3><p class="meta">Ph.D. in Electrical and Computer Engineering · 2023–present</p></div>
-        <div><p>With Dr. Xuan Wang, I study multi-agent systems, distributed control and optimization, and decision-making under uncertainty. My research interests include pursuit–evasion, reinforcement learning, and human–autonomy teaming.</p></div>
-      </article>
-      <article class="entry">
-        <div><h3><a href="https://mason.gmu.edu/~xwang64/index.html#:~:text=Tactical%20Team%20Behavior">Tactical Team Behavior (TBAM) ↗</a></h3><p class="meta">Graduate Research Assistant · Fall 2025–Spring 2026</p></div>
-        <div><p>Contributed to a project on hierarchical team decision-making using game theory and learning.</p></div>
-      </article>
+    <div class="research-intro">
+      <p>I study how robots understand their surroundings, make decisions under uncertainty, and coordinate with other robots and people. At <a href="https://mason.gmu.edu/~xwang64/">MICO Lab</a>, I work with Dr. Xuan Wang on multi-robot systems, vision–language models, game theory and reinforcement learning, and distributed optimization and control.</p>
+      <p>I’ve grouped my projects by research direction below, with links to papers, code, and project pages where available.</p>
+    </div>
+
+    <nav class="research-nav" aria-label="Research directions">
+      <a href="#multi-robot">Multi-robot systems</a>
+      <a href="#robot-vlms">Vision–language models</a>
+      <a href="#games-learning">Games and reinforcement learning</a>
+      <a href="#optimization-control">Optimization and control</a>
+    </nav>
+
+    <div class="research-group" id="multi-robot">
+      <h3>Multi-robot systems</h3>
+      <div class="entries">
+        <article class="entry">
+          <div><h4>Distributed Multi-Robot Flocking Using Acoustic Doppler</h4><p class="meta">MICO Lab · 2022–2023</p></div>
+          <div><p>Designed a distributed flocking strategy that uses acoustic frequency shifts to align robot velocities when wireless communication is limited. Evaluated coordination in noisy simulations.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="research-group" id="robot-vlms">
+      <h3>Vision–language models for robotics</h3>
+      <div class="entries">
+        <article class="entry">
+          <div><h4>Multimodal Perception with Distributed Causal Memory</h4><p class="meta">MICO Lab · NSF-supported · 2026–present</p></div>
+          <div><p>Built an Isaac Sim pipeline that generated 1,500 labeled episodes across 30+ scene configurations. I’m developing an event-memory module for a LoRA-tuned VLM to reason about objects, places, and scene changes over time.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="research-group" id="games-learning">
+      <h3>Game theory and reinforcement learning</h3>
+      <div class="entries">
+        <article class="entry">
+          <div><h4>Bayesian MCCFR for Multi-Agent Reach–Avoid Games</h4><p class="meta">MICO Lab &amp; CRADL Lab · ARL-supported · 2025–2026</p></div>
+          <div><p>Formulated a pursuit–evasion game in which a defender must infer which attacker carries a key. Developed a Monte Carlo counterfactual regret minimization method that updates Bayesian beliefs and samples the game tree to learn policies under imperfect information.</p>
+          <p><a class="entry-link" href="https://mason.gmu.edu/~xwang64/index.html#:~:text=Tactical%20Team%20Behavior">TBAM project ↗</a></p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="research-group" id="optimization-control">
+      <h3>Distributed optimization and control</h3>
+      <div class="entries">
+        <article class="entry">
+          <div><h4>Distributed Resource Allocation for Human–Autonomy Teaming with Human Preference Uncertainty</h4><p class="meta">IEEE Control Systems Letters · 2025</p></div>
+          <div><p>Modeled how human preferences change in response to nearby agents and developed a distributed resource-allocation method under shared probabilistic constraints.</p>
+          <p class="research-links"><a class="entry-link" href="https://mason.gmu.edu/~xwang64/papers/DRA_HAT.pdf">Paper ↗</a><a class="entry-link" href="https://github.com/GMU-MICO/Distributed-Human-Autonomy">Code ↗</a></p></div>
+        </article>
+        <article class="entry">
+          <div><h4>Distributed Resource Allocation for Human–Autonomy Teaming under Coupled Constraints</h4><p class="meta">IEEE Conference on Decision and Control · 2025</p></div>
+          <div><p>Reformulated constraints shared by people and autonomous agents into local constraints so agents can coordinate resource decisions using their communication graph.</p>
+          <p><a class="entry-link" href="https://arxiv.org/abs/2504.02088">Preprint ↗</a></p></div>
+        </article>
+        <article class="entry">
+          <div><h4>Distributed Containment Control with Unknown Leader Inputs</h4><p class="meta">Dalian Maritime University · 2023</p></div>
+          <div><p>Designed distributed state- and output-feedback controllers for linear multi-agent systems with unknown leader inputs. Used H∞ control and linear matrix inequalities to limit the effect of disturbances on tracking.</p></div>
+        </article>
+      </div>
     </div>
   </section>
   <section id="skills" aria-labelledby="skills-title">
