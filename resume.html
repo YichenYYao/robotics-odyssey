@@ -224,8 +224,8 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 <path class="ink-detail" d="M57 26 Q43 48 46 74 M77 20 Q79 60 101 84 M87 11 Q102 39 131 59 M116 16 Q140 50 177 66 M147 16 Q177 44 202 59 M206 35 Q222 53 226 70"/>
 <path class="ink-outline" d="M108 196 Q88 206 79 213 M185 154 Q185 170 196 181 Q192 196 180 208 Q166 224 149 234 L131 201 M196 181 Q191 222 174 270 L149 234 L112 263 L116 202 M135 251 Q146 256 156 251 L151 277 L142 276 Z M142 276 Q135 292 131 305 M151 277 Q159 292 165 305 M79 230 Q73 260 65 305 M81 267 Q86 287 93 305 M265 261 L261 305"/>
 <path class="ink-detail" d="M50 219 Q48 210 43 207 M46 213 Q51 205 59 206 Q55 212 47 215 M43 207 Q36 211 32 207 Q33 202 40 204 Q33 200 34 195 Q38 193 42 199 Q40 191 45 191 Q50 193 48 200 Q53 195 57 198 Q59 203 50 205 Q47 209 43 207 M43 203 Q45 200 47 203 Q47 205 44 205"/>
-<path class="ink-outline" d="M62 305 Q58 299 49 293 L38 284 Q33 282 26 285 L22 286 M64 295 Q57 283 52 277 L38 270 M67 278 Q62 271 55 261 L47 254 Q41 252 34 255 M61 305 L53 305 M11 305 Q7 294 7 280 Q7 269 15 263 Q16 253 24 248 Q33 242 45 245 Q44 234 47 230 Q52 227 58 231 Q64 234 67 231 L56 219 Q54 217 49 219 L38 222 Q34 224 31 231 L25 248 M45 245 Q51 245 55 252 M54 245 Q59 240 62 243 Q66 248 62 255 M11 305 L8 305"/>
-<path class="ink-outline" d="M186 162 Q204 165 217 180 Q234 196 258 209 C274 218 289 227 298 234 C308 242 310 257 311 270 Q313 284 310 301"/></g>
+<path class="ink-outline" d="M186 162 Q204 165 217 180 Q234 196 258 209 C274 218 289 227 298 234 C308 242 310 257 311 270 Q313 284 310 301"/>
+<path class="ink-outline" d="M62 305 Q58 299 49 293 L38 284 Q33 282 26 285 L22 286 M64 295 Q57 283 52 277 L38 270 M67 278 Q62 271 55 261 L47 254 Q41 252 34 255 M61 305 L53 305 M45 245 Q51 245 55 252 M54 245 Q59 240 62 243 Q66 248 62 255 M25 248 L31 231 Q34 224 38 222 L49 219 Q54 217 56 219 L67 231 Q64 234 58 231 Q52 227 47 230 Q44 234 45 245 Q33 242 24 248 Q16 253 15 263 Q7 269 7 280 Q7 294 11 305"/></g>
 <g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g>
 </svg>
   </div>
@@ -455,8 +455,8 @@ function measure() {
     ', ' + sweepX + ' ' + underline + approach);
   entryLength = entry.getTotalLength();
 
-  const x = image.left - bounds.left + 310 * imageScale;
-  const y = image.top - bounds.top + 301 * imageScale;
+  const x = image.left - bounds.left + 11 * imageScale;
+  const y = image.top - bounds.top + 305 * imageScale;
   const boxes = sections.map(section => section.getBoundingClientRect());
   const readingLeft = boxes[0].left - bounds.left;
   const readingRight = boxes[0].right - bounds.left;
@@ -482,6 +482,19 @@ function measure() {
 
   const workTop = top(boxes[0]);
   const sideDrone = readingLeft >= 112;
+  const gapToWork = Math.max(95, workTop - y);
+  const outerX = bounds.width + (compact ? 0 : Math.min(68, bounds.left - 28));
+  const turnY = y + gapToWork * .55;
+  const sweepY = y + gapToWork * .80;
+  const spanX = outerX - x;
+
+  // Let the wrist stroke fall into the whitespace, swing outward, then fold left.
+  curveTo(x + 8, y + gapToWork * .20,
+    x + spanX * .22, y + gapToWork * .22, x + spanX * .49, y + gapToWork * .29);
+  curveTo(x + spanX * .82, y + gapToWork * .37,
+    outerX + 3, turnY - gapToWork * .09, outerX, turnY);
+  curveTo(outerX - 6, turnY + gapToWork * .23,
+    middle + (outerX - middle) * .42, sweepY - 9, middle + 6, sweepY);
   if (sideDrone) {
     const scale = Math.min(1, readingLeft / 174);
     const dx = left - 62 * scale;
@@ -492,16 +505,11 @@ function measure() {
     const droneCurve = (ax, ay, bx, by, cx, cy) =>
       commands.push('C ' + dronePoint(ax, ay) + ' ' + dronePoint(bx, by) + ' ' + dronePoint(cx, cy));
 
-    const span = workTop - y;
-    const drop = Math.max(28, span * .38);
-    const bendX = x - 49;
-    const bendY = y + drop + 37;
     const approachX = dx - 46 * scale;
     const approachY = workTop - 23 * scale;
-    curveTo(x - 6, y + 36, x + 31, y + drop + 16, bendX, bendY);
-    curveTo(bendX - (x - dx) * .28, bendY + 32,
-      dx - 25 * scale, approachY - 33 * scale, approachX, approachY);
-    curveTo(approachX - 22 * scale, approachY + 35 * scale,
+    curveTo(middle - (middle - approachX) * .47, sweepY + 12,
+      dx - 25 * scale, approachY - 35 * scale, approachX, approachY);
+    curveTo(approachX - 21 * scale, approachY + 35 * scale,
       dx + 5 * scale, dy - 30 * scale, dx + 13 * scale, dy - 13 * scale);
     droneCurve(18, -6, 18, 7, 11, 13);
     droneCurve(4, 18, -7, 17, -13, 10);
@@ -523,11 +531,8 @@ function measure() {
     markStop(workTop + 29);
     curveTo(dx + 30, dy + 13, left - 14, workTop + 35, left, workTop + 74);
   } else {
-    const drop = Math.max(24, (workTop - y) * .4);
-    const bendX = x - (compact ? 23 : 42);
-    const bendY = y + drop + 18;
-    curveTo(x - 5, y + 29, x + 12, y + drop + 5, bendX, bendY);
-    curveTo(bendX - 52, bendY + 19, left + 27, workTop - 51, left + 10, workTop - 25);
+    curveTo(middle - 55, sweepY + 10,
+      left + 27, workTop - 51, left + 10, workTop - 25);
     curveTo(left - sway, workTop + 1, left + 8, workTop + 39, left, workTop + 74);
     markStop(workTop + 29);
   }
