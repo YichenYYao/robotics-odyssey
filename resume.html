@@ -675,8 +675,8 @@ function visibleInkTarget(scrollY) {
 
   // Each stop is released as its section heading or reading midpoint reaches the center.
   const revealLine = scrollY + innerHeight * .52;
-  let target = 0;
-  for (let i = 0; i < stopPositions.length; i++) {
+  let target = scrollY >= 16 ? routeStops[0] : 0;
+  for (let i = 1; i < stopPositions.length; i++) {
     if (stopPositions[i] > revealLine) break;
     target = routeStops[i];
   }
