@@ -169,20 +169,16 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 .journey section{margin-bottom:clamp(7.3rem,12vw,10rem)}
 @media print{.journey section{margin-bottom:1.5rem}}
 .portrait-lines path[hidden],.ink-exit-strokes path[hidden],.ink-entry[hidden]{display:none}
+
+@media screen{
+  .intro{min-height:100svh}
+  .wrap header{position:relative;inset:auto;margin:0 auto clamp(2.5rem,7vw,5.5rem);padding-top:clamp(1.25rem,5vw,3.5rem)}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <svg class="ink-route" aria-hidden="true"><path class="ink-entry"/><path class="ink-exit" visibility="hidden"/><g class="ink-exit-strokes"/><g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g></svg>
-<header>
-  <a href="./index.html#start">← Robotics Odyssey</a>
-  <nav aria-label="Portfolio sections">
-    <a href="#work">Work</a>
-    <a href="#research">Research</a>
-    <a href="#skills">Skills</a>
-    <a href="#interests">Interests</a>
-  </nav>
-</header>
 <main>
   <div class="intro">
     <div class="intro-copy">
@@ -218,6 +214,15 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 <g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g>
 </svg>
   </div>
+  <header>
+  <a href="./index.html#start">← Robotics Odyssey</a>
+  <nav aria-label="Portfolio sections">
+    <a href="#work">Work</a>
+    <a href="#research">Research</a>
+    <a href="#skills">Skills</a>
+    <a href="#interests">Interests</a>
+  </nav>
+</header>
   <div class="journey">
   
   <section id="work" aria-labelledby="work-title">
@@ -298,8 +303,6 @@ let entryLength = 0;
 let routeLength = 0;
 let opening = 0;
 let openingStart;
-let portraitEnd = 1;
-let scroll = window.scrollY;
 let frame = 0;
 let previousTime = 0;
 
@@ -620,24 +623,21 @@ function measure() {
   const pageTop = bounds.top + window.scrollY;
   stopPositions = routeStops.map(distance => pageTop + route.getPointAtLength(distance).y);
   scrollBottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-  portraitEnd = Math.max(100, Math.min(245, image.top + window.scrollY + image.height * .7));
 }
 
 function render() {
   const still = reducedMotion.matches;
-  const progress = Math.max(0, Math.min(1, scroll / portraitEnd));
-  const distanceThroughHero = (entryLength + portraitLength) *
-    (still ? 1 : opening * (.975 + .025 * progress));
+  const distanceThroughHero = (entryLength + portraitLength) * (still ? 1 : opening);
   const portraitDistance = distanceThroughHero - entryLength;
   portraitTip.setAttribute('hidden', '');
   routeTip.setAttribute('hidden', '');
   const entryDrawn = drawStroke(entry, entryLength, distanceThroughHero);
   if (!still && entryDrawn > 0 && entryDrawn < entryLength) placeTip(routeTip, entry, entryDrawn);
-  const showPortraitTip = !still && portraitDistance > 0 && portraitDistance < portraitLength;
+  const showPortraitTip = !still && portraitDistance > 0 && inkDistance === 0;
   drawStrokes(portraitStrokes, portraitDistance, showPortraitTip ? portraitTip : null);
 
   const showRouteTip = !still && inkDistance > 0 && inkDistance < routeLength;
-  drawStrokes(routeStrokes, still || inkDistance === routeLength ? Infinity : inkDistance, showRouteTip ? routeTip : null);
+  drawStrokes(routeStrokes, inkDistance === routeLength ? Infinity : inkDistance, showRouteTip ? routeTip : null);
 }
 
 function visibleInkTarget(scrollY) {
@@ -646,8 +646,8 @@ function visibleInkTarget(scrollY) {
   // Crossing a stop reveals its whole segment. The next one stays hidden
   // until its endpoint approaches the lower part of the viewport.
   const revealLine = scrollY + innerHeight * .84;
-  let target = routeStops[0];
-  for (let i = 1; i < stopPositions.length; i++) {
+  let target = 0;
+  for (let i = 0; i < stopPositions.length; i++) {
     if (stopPositions[i] > revealLine) break;
     target = routeStops[i];
   }
@@ -655,7 +655,7 @@ function visibleInkTarget(scrollY) {
 }
 
 function advanceInk(scrollY, elapsed) {
-  const target = reducedMotion.matches ? routeLength : opening === 1 ? visibleInkTarget(scrollY) : 0;
+  const target = opening === 1 ? visibleInkTarget(scrollY) : 0;
   const delta = target - inkDistance;
   if (Math.abs(delta) < .75 || reducedMotion.matches) {
     inkDistance = target;
@@ -674,13 +674,9 @@ function animate(time) {
   openingStart ??= time;
   const played = Math.min(1, (time - openingStart) / 2250);
   opening = reducedMotion.matches ? 1 : Math.max(opening, played * played * (3 - 2 * played));
-  const delta = (target - scroll) * (1 - Math.exp(-elapsed / 135));
-  const step = elapsed * 3.4;
-  scroll += Math.max(-step, Math.min(step, delta));
-  if (Math.abs(target - scroll) < .3 || reducedMotion.matches) scroll = target;
   const inkCaughtUp = advanceInk(target, elapsed);
   render();
-  frame = scroll === target && opening === 1 && inkCaughtUp ? 0 : requestAnimationFrame(animate);
+  frame = opening === 1 && inkCaughtUp ? 0 : requestAnimationFrame(animate);
   if (!frame) previousTime = 0;
 }
 
