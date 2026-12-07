@@ -7324,7 +7324,7 @@ $('travelList').append(labsOverviewButton);
 for(let s of stations){const b=document.createElement('button');b.dataset.station=s.id;b.textContent=s.label;b.onclick=()=>visitStation(s);$('travelList').append(b)}
 $('travel').onclick=()=>{let l=$('travelList');l.classList.toggle('open');if(touchMode())closeMap()};
 $('mapToggle').onclick=()=>{document.body.classList.toggle('map-open');$('travelList').classList.remove('open');$('mapToggle').setAttribute('aria-expanded',document.body.classList.contains('map-open'))};
-$('start').onclick=()=>{
+function enterCampus(){
  playing=true;
  document.body.classList.add('playing');
  close();
@@ -7344,7 +7344,7 @@ $('start').onclick=()=>{
  const referenceHalfHeight=Math.max(610/(2*aspect*(compact?.94:.93)),135);
  setZoom(referenceHalfHeight/narrowViewportScale(aspect));
  setTimeout(scheduleAssets,250);
-};
+}
 $('interact').onclick=()=>open(nearest);
 refreshStage();
 const dirs={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'};
@@ -7504,7 +7504,7 @@ function technicalLabelPositions(){
 }
 function updateHUD(){const researchLabels=researchLabelPositions();const techLabels=technicalLabelPositions();for(const h of hobbySigns){let v=new T.Vector3(h.x,h.y,h.z).project(camera),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2,d=Math.hypot(player.x-h.x,player.z-h.z);h.el.style.display=stage>=hobbyStation.stage&&(!camera.isPerspectiveCamera||d<90)&&v.z<1&&v.z>-1&&x>82&&x<innerWidth-82&&y>45&&y<innerHeight-65?'block':'none';h.el.style.left=x+'px';h.el.style.top=y+'px'}let close=null,best=Infinity;for(const s of stations){if(s.stage>stage){s.marker.style.display='none';continue}let d=Math.hypot(player.x-s.x,player.z-s.z);if(d<best){close=s;best=d}let v=new T.Vector3(s.anchorX,s.anchorHeight||4.5,s.anchorZ).project(camera),x=(v.x+1)*innerWidth/2,y=(-v.y+1)*innerHeight/2;const aligned=s.techLab?techLabels.get(s):s===gateStation?placeWelcomeSpeech(s.marker,x):researchLabels.get(s);if(aligned)[x,y]=aligned;let seen=(!(s.techLab||s.researchEnvelope||s===gateStation)||!!aligned)&&(!camera.isPerspectiveCamera||d<(s.researchEnvelope?65:28))&&v.z<1&&v.z>-1&&x>35&&x<innerWidth-35&&y>30&&y<innerHeight-50;s.marker.style.display=seen?'block':'none';s.marker.style.left=x+'px';s.marker.style.top=y+'px';s.marker.classList.toggle('active',s===close&&d<3.7)}nearest=best<4.5?close:null;$('interact').classList.toggle('show',!!nearest);$('interact').textContent=nearest?(touchMode()?'Explore ':'E · ')+nearest.label:'Interact';drawMap()}
 function frame(now){if(!playing){last=now;requestAnimationFrame(frame);return}if(renderer instanceof SoftwareRenderer&&now-last<78){requestAnimationFrame(frame);return}const elapsed=(now-last)/1000,dt=Math.min(.12,elapsed);last=now;let t=now/1000;for(let fn of animated)fn(t);if(playing&&!$('dialog').classList.contains('open')){let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0)+joystick.x,dz=(keys.has('s')?1:0)-(keys.has('w')?1:0)+joystick.z;if(Math.hypot(dx,dz)>.08){let n=Math.max(1,Math.hypot(dx,dz));let vx=(dx*Math.cos(angle)+dz*Math.sin(angle))/n,vz=(-dx*Math.sin(angle)+dz*Math.cos(angle))/n;const steps=Math.max(1,Math.ceil(dt*manualSpeed/.55));for(let i=0;i<steps;i++)move(vx*dt*manualSpeed/steps,vz*dt*manualSpeed/steps)}else if(route.length){advanceRoute(elapsed*routeSpeed)}}rover.userData.bob.position.y=.045*Math.sin(t*6);advanceStage();let lead=player.z>70?10:0;let target=new T.Vector3(player.x,0,player.z-lead);focus.lerp(target,playing?Math.min(1,dt*5):.02);updateCamera();renderer.render(scene,camera);if(now-lastHUD>75){updateHUD();lastHUD=now}requestAnimationFrame(frame)}
-$('count').textContent='0 / '+stations.length;resize();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
+$('count').textContent='0 / '+stations.length;resize();enterCampus();window.worldReady=true;$('loader').hidden=true;requestAnimationFrame(frame);
 
 
 }catch(e){console.error("Campus startup:",e);window.odysseyBootFailure?.(e);}})();
