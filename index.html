@@ -105,7 +105,7 @@ button:not(.sign):active{transform:scale(.97)}
 .wellwit-field-photos a{display:block;cursor:zoom-in}
 .wellwit-field-photos img{display:block;width:100%;height:auto;border-radius:.5rem}
 .wellwit-field-photos figcaption{margin-top:.35rem;font-size:.85rem}
-@media(max-width:480px){.wellwit-field-photos{grid-template-columns:minmax(0,1fr)}}
+.wellwit-field-photos .field-photo-portrait{grid-column:1/-1;justify-self:center;width:calc((100% - 1rem) / 2)}
 </style>
 
 </head><body>
@@ -213,11 +213,9 @@ setTimeout(()=>{if(!window.worldReady)window.odysseyBootFailure({message:'startu
   <h4 class="field-media-heading">Field Photos</h4>
   <div class="wellwit-field-photos">
     <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift.webp" alt="Autonomous forklift on the warehouse floor" loading="lazy" decoding="async"></a><figcaption>Autonomous forklift on the warehouse floor</figcaption></figure>
-    <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift-mast.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift-mast.webp" alt="Forklift mast and onboard hardware" loading="lazy" decoding="async"></a><figcaption>Forklift mast and onboard hardware</figcaption></figure>
     <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-operator.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-operator.webp" alt="At the deployment site" loading="lazy" decoding="async"></a><figcaption>At the deployment site</figcaption></figure>
-    <figure><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/wellwit-office.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/wellwit-office.webp" alt="WellWit Robotics office" loading="lazy" decoding="async"></a><figcaption>WellWit Robotics office</figcaption></figure>
+    <figure class="field-photo-portrait"><a href="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift-mast.webp" target="_blank" rel="noopener"><img src="https://yichenyyao.github.io/robotics-portfolio/assets/wellwit/warehouse-forklift-mast.webp" alt="Forklift mast and onboard hardware" loading="lazy" decoding="async"></a><figcaption>Forklift mast and onboard hardware</figcaption></figure>
   </div>
-  <p><a href="https://yichenyyao.github.io/robotics-portfolio/#field-photos" target="_blank" rel="noopener">WellWit field portfolio ↗</a></p>
   <h4 class="field-media-heading">Field Test Video</h4>
   <figure class="field-media">
     <video controls muted playsinline preload="none" width="560" height="360" poster="./assets/wellwit-field-tests-poster.jpg" aria-label="WellWit mobile robot commissioning and field checks">
