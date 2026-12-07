@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Yichen Yao — robotics field engineering, multi-agent systems research, and selected work.">
 <title>Yichen Yao — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;display=swap">
 <style>
 :root{color-scheme:light;--paper:#fbf6e9;--ink:#292b24;--muted:#50584c;--accent:#285949;--line:#cbc8b5;--clay:#a4452d}
 *{box-sizing:border-box}
@@ -174,6 +177,8 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
   .intro{min-height:100svh}
   .journey{margin-top:clamp(3rem,8vw,6rem)}
 }
+.intro h1{font-family:"Fredoka",ui-rounded,"Avenir Next",system-ui,sans-serif;font-weight:700;font-size:clamp(2.65rem,5.5vw,4.2rem);letter-spacing:-.037em;line-height:1.02}
+@media(max-width:650px){.intro h1{font-size:clamp(2.5rem,9.4vw,3.45rem)}}
 </style>
 </head>
 <body>
@@ -713,6 +718,7 @@ function layout() {
 
 addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', layout);
+document.fonts?.ready.then(layout);
 reducedMotion.addEventListener('change', layout);
 layout();
 schedule();
