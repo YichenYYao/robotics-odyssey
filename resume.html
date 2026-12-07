@@ -164,15 +164,16 @@ footer a:hover{border-color:var(--accent);text-decoration:none}
 
 
 footer{padding-bottom:clamp(6rem,11vw,9rem)}
-.ink-exit{opacity:.86}
+.ink-exit-strokes{opacity:.86}
 @media(max-width:650px){.ink-route{clip-path:inset(0 -1rem)}}
 .journey section{margin-bottom:clamp(7.3rem,12vw,10rem)}
 @media print{.journey section{margin-bottom:1.5rem}}
+.portrait-lines path[hidden],.ink-exit-strokes path[hidden],.ink-entry[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-<svg class="ink-route" aria-hidden="true"><path class="ink-entry"/><path class="ink-exit"/><g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g></svg>
+<svg class="ink-route" aria-hidden="true"><path class="ink-entry"/><path class="ink-exit" visibility="hidden"/><g class="ink-exit-strokes"/><g class="ink-tip" hidden><rect x="-7" y="-4" width="13" height="8" rx="3"/><path d="M-3 -2v4 M1 -2v4 M7 -2l3 2 -3 2"/></g></svg>
 <header>
   <a href="./index.html#start">← Robotics Odyssey</a>
   <nav aria-label="Portfolio sections">
@@ -280,15 +281,18 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 <script>
 const page = document.querySelector('.wrap');
 const portrait = document.querySelector('.portrait');
-const strokes = [...portrait.querySelectorAll('.portrait-lines path')];
+const portraitLines = portrait.querySelector('.portrait-lines');
+const portraitSources = [...portraitLines.querySelectorAll('path')];
 const entry = document.querySelector('.ink-entry');
 const route = document.querySelector('.ink-exit');
+const routeLines = document.querySelector('.ink-exit-strokes');
 const portraitTip = portrait.querySelector('.ink-tip');
 const routeTip = document.querySelector('.ink-route .ink-tip');
 const sections = [...document.querySelectorAll('.journey section')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const lengths = strokes.map(stroke => stroke.getTotalLength());
-const portraitLength = lengths.reduce((sum, length) => sum + length, 0);
+const portraitStrokes = createStrokes(portraitLines, portraitSources);
+const portraitLength = portraitStrokes.at(-1).end;
+let routeStrokes = [];
 
 let entryLength = 0;
 let routeLength = 0;
@@ -299,11 +303,90 @@ let scroll = window.scrollY;
 let frame = 0;
 let previousTime = 0;
 
+// SVG restarts a dash at every move command. Render each pen stroke
+// independently so all pieces share one drawing cursor.
+function splitPath(data) {
+  const pieces = [];
+  let piece = '';
+  let x = 0;
+  let y = 0;
+  let startX = 0;
+  let startY = 0;
+  for (const [commandText, command, args] of data.matchAll(/([MmLlHhVvCcQqZz])([^MmLlHhVvCcQqZz]*)/g)) {
+    const kind = command.toUpperCase();
+    const relative = command !== kind;
+    const values = args.match(/-?(?:\d*\.\d+|\d+)/g)?.map(Number) || [];
+    if (kind === 'M') {
+      if (piece) pieces.push(piece);
+      x = (relative ? x : 0) + values[0];
+      y = (relative ? y : 0) + values[1];
+      startX = x;
+      startY = y;
+      piece = 'M ' + x + ' ' + y;
+      continue;
+    }
+    piece += ' ' + commandText.trim();
+    if (kind === 'Z') {
+      x = startX;
+      y = startY;
+    } else if (kind === 'H') {
+      x = (relative ? x : 0) + values.at(-1);
+    } else if (kind === 'V') {
+      y = (relative ? y : 0) + values.at(-1);
+    } else {
+      x = (relative ? x : 0) + values.at(-2);
+      y = (relative ? y : 0) + values.at(-1);
+    }
+  }
+  if (piece) pieces.push(piece);
+  return pieces;
+}
+
+function createStrokes(group, sources) {
+  group.replaceChildren();
+  const strokes = [];
+  let end = 0;
+  for (const source of sources) {
+    for (const data of splitPath(source.getAttribute('d'))) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const className = source.getAttribute('class');
+      if (className && source !== route) path.setAttribute('class', className);
+      path.setAttribute('d', data);
+      group.append(path);
+      const length = path.getTotalLength();
+      if (length < .01) {
+        path.remove();
+        continue;
+      }
+      path.setAttribute('hidden', '');
+      path.style.strokeDasharray = length + ' ' + (length + 1);
+      strokes.push({ path, length, start: end, end: end + length, drawn: 0 });
+      end += length;
+    }
+  }
+  return strokes;
+}
+
 function drawStroke(path, length, distance) {
   const visible = Math.min(length, Math.max(0, distance));
+  path.toggleAttribute('hidden', visible <= 0);
   path.style.strokeDasharray = length + ' ' + (length + 1);
   path.style.strokeDashoffset = length - visible;
   return visible;
+}
+
+function drawStrokes(strokes, distance, tip) {
+  let lastVisible = null;
+  for (const stroke of strokes) {
+    const drawn = Math.min(stroke.length, Math.max(0, distance - stroke.start));
+    if (drawn !== stroke.drawn) {
+      stroke.path.toggleAttribute('hidden', drawn <= 0);
+      stroke.path.style.strokeDashoffset = stroke.length - drawn;
+      stroke.drawn = drawn;
+    }
+    if (drawn > 0) lastVisible = stroke;
+  }
+  if (tip && lastVisible) placeTip(tip, lastVisible.path, lastVisible.drawn);
 }
 
 function placeTip(tip, path, distance) {
@@ -533,6 +616,7 @@ function measure() {
   markStop();
   routeStops = readRouteStops(route, commands, stopIndices);
   routeLength = routeStops.at(-1);
+  routeStrokes = createStrokes(routeLines, [route]);
   const pageTop = bounds.top + window.scrollY;
   stopPositions = routeStops.map(distance => pageTop + route.getPointAtLength(distance).y);
   scrollBottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
@@ -544,20 +628,16 @@ function render() {
   const progress = Math.max(0, Math.min(1, scroll / portraitEnd));
   const distanceThroughHero = (entryLength + portraitLength) *
     (still ? 1 : opening * (.975 + .025 * progress));
-  let distance = distanceThroughHero - entryLength;
+  const portraitDistance = distanceThroughHero - entryLength;
   portraitTip.setAttribute('hidden', '');
   routeTip.setAttribute('hidden', '');
   const entryDrawn = drawStroke(entry, entryLength, distanceThroughHero);
   if (!still && entryDrawn > 0 && entryDrawn < entryLength) placeTip(routeTip, entry, entryDrawn);
-  strokes.forEach((stroke, index) => {
-    const length = lengths[index];
-    const drawn = drawStroke(stroke, length, distance);
-    if (!still && distance > 0 && distance < length) placeTip(portraitTip, stroke, drawn);
-    distance -= length;
-  });
+  const showPortraitTip = !still && portraitDistance > 0 && portraitDistance < portraitLength;
+  drawStrokes(portraitStrokes, portraitDistance, showPortraitTip ? portraitTip : null);
 
-  const drawn = drawStroke(route, routeLength, still ? routeLength : inkDistance);
-  if (!still && drawn > 0 && drawn < routeLength) placeTip(routeTip, route, drawn);
+  const showRouteTip = !still && inkDistance > 0 && inkDistance < routeLength;
+  drawStrokes(routeStrokes, still || inkDistance === routeLength ? Infinity : inkDistance, showRouteTip ? routeTip : null);
 }
 
 function visibleInkTarget(scrollY) {
