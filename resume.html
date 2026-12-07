@@ -212,7 +212,7 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 @media print{.camera-roll,.photo-viewer{display:none}}
 
 .say-hi-portrait{display:block;width:clamp(5.25rem,12vw,7rem);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--ink);border-radius:50%;margin:0 auto 1rem}
-.say-hi h2{font-family:Fredoka,system-ui,sans-serif}
+.say-hi h2{font-family:Fredoka,system-ui,sans-serif;margin-bottom:clamp(2.45rem,6vw,4.5rem)}
 .say-hi-links{display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(.45rem,2vw,.85rem)}
 .say-hi-links a{display:grid;place-items:center;margin:0;padding:0;width:2.75rem;height:2.75rem;color:var(--accent)}
 .say-hi-links svg{width:1.25rem;height:1.25rem}
@@ -758,35 +758,34 @@ function measure() {
   markStop(wallBottom + 12);
 
   const footer = document.querySelector('footer');
-  const portraitBox = footer.querySelector('.say-hi-portrait').getBoundingClientRect();
-  const links = [...footer.querySelectorAll('a')].map(link => link.getBoundingClientRect());
+  const headingBox = footer.querySelector('h2').getBoundingClientRect();
+  const contacts = footer.querySelector('.say-hi-links');
+  const links = [...contacts.querySelectorAll('a')].map(link => link.getBoundingClientRect());
   const contactLeft = Math.min(...links.map(link => link.left)) - bounds.left;
   const contactRight = Math.max(...links.map(link => link.right)) - bounds.left;
   const contactBottom = Math.max(...links.map(link => bottom(link)));
-  const ringLeft = contactLeft - (compact ? 14 : 60);
-  const ringRight = contactRight + (compact ? 14 : 60);
-  const ringTop = top(portraitBox) - 24;
-  const ringBottom = contactBottom + 22;
-  const knotX = (ringLeft + ringRight) / 2 + 8;
-  const knotY = ringBottom + 6;
-  curveTo(wallX(.13), wallBottom + wallHeight * .06, ringRight - 30, ringTop - 24, ringRight, ringTop);
-  const loops = compact
-    ? [[0, 0, 0, 0], [-3, 4, -5, 5], [4, 1, 3, 10]]
-    : [[0, 0, 0, 0], [-19, 12, -13, 12], [9, 20, 4, 20]];
-  for (const [leftOffset, rightOffset, topOffset, bottomOffset] of loops) {
-    const l = ringLeft + leftOffset;
-    const r = ringRight + rightOffset;
-    const t = ringTop + topOffset;
-    const d = ringBottom + bottomOffset;
-    const flare = compact ? 8 : 24;
-    curveTo(r - 46, t - 14, l + 39, t - 9, l, t + 15);
-    curveTo(l - flare, t + 37, l - flare * .65, d - 10, l + 18, d);
-    curveTo(l + 61, d + 10, r - 4, d + 11, r + 7, d - 16);
-    curveTo(r + flare * .7, d - 40, r + 9, t + 9, r - 4, t);
-  }
-  curveTo(ringRight + 37, ringTop + 10, ringRight + 35, ringBottom + 40, knotX, knotY);
+  const ringLeft = contactLeft - (compact ? 17 : 44);
+  const ringRight = contactRight + (compact ? 17 : 49);
+  const ringTop = top(links[0]) - 19;
+  const ringBottom = contactBottom + 23;
+  const knotX = (ringLeft + ringRight) / 2 - 5;
+  const knotY = ringBottom + 4;
+  const approachX = Math.max(3, ringLeft - (compact ? 19 : 84));
+  const headingTop = top(headingBox);
 
-  markStop(top(headingBox));
+  curveTo(wallX(.13), wallBottom + wallHeight * .06,
+    approachX - 12, headingTop - 58, approachX, headingTop - 26);
+  markStop(headingTop);
+  curveTo(approachX + 10, headingTop + 21,
+    ringLeft - 19, ringBottom - 10, ringLeft + 24, ringBottom - 1);
+  curveTo(ringLeft + 63, ringBottom + 12,
+    knotX - 31, ringBottom - 6, knotX, knotY);
+  curveTo(ringRight - 64, ringBottom + 14,
+    ringRight + 35, ringTop + 47, ringRight - 2, ringTop + 19);
+  curveTo(ringRight - 38, ringTop - 12,
+    ringLeft - 43, ringTop - 14, ringLeft - 8, ringTop + 19);
+  curveTo(ringLeft + 17, ringBottom - 9,
+    knotX - 37, ringBottom - 8, knotX, knotY);
 
   // Two loose antenna loops and a short coil finish the stroke.
   curveTo(knotX - 9, knotY - 8, knotX - 40, knotY - 12, knotX - 34, knotY + 4);
