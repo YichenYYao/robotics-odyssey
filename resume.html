@@ -134,7 +134,6 @@ header a,header nav a{font-size:.83rem}
 #interests h2{margin-bottom:.72rem}
 .interest-list{padding:0;list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem 1.25rem;margin:1.1rem 0 1.35rem}
 .interest-list li+li::before{content:"";display:inline-block;width:.23em;height:.23em;margin-right:1.25rem;vertical-align:.24em;border-radius:50%;background:var(--accent)}
-.campus-link{display:inline-block;font-size:.9rem}
 footer{border:0;display:block;text-align:center;padding:0 0 clamp(4rem,10vw,8rem);margin:auto}
 footer h2{font-size:clamp(1.8rem,3.6vw,2.45rem);font-weight:700;margin:0 0 1rem}
 footer a{display:inline-block;margin:.2rem .4rem;padding:.43rem .9rem;border:1px solid var(--line);border-radius:999px}
@@ -211,6 +210,13 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
   .photo-feature{grid-column:1/-1;width:92%;justify-self:center;margin:.5rem 0}
 }
 @media print{.camera-roll,.photo-viewer{display:none}}
+
+.say-hi-portrait{display:block;width:clamp(5.25rem,12vw,7rem);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--ink);border-radius:50%;margin:0 auto 1rem}
+.say-hi h2{font-family:Fredoka,system-ui,sans-serif}
+.say-hi-links{display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(.45rem,2vw,.85rem)}
+.say-hi-links a{display:grid;place-items:center;margin:0;padding:0;width:2.75rem;height:2.75rem;color:var(--accent)}
+.say-hi-links svg{width:1.25rem;height:1.25rem}
+.say-hi-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -406,11 +412,19 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
         <div class="photo-card" style="--x:60%;--y:78%;--w:21%;--tilt:-4deg"><a href="./assets/resume-photos/13.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/13-thumb.webp" width="520" height="390" alt="Friends at a bowling alley" loading="lazy" decoding="async"></a></div>
       </div>
     </div>
-    <a class="campus-link" href="./index.html#start">Explore Robotics Odyssey →</a>
   </section>
   </div>
 </main>
-<footer><h2>Find me online</h2><a href="https://github.com/YichenYYao">GitHub ↗</a><a href="./index.html#start">Back to the 3D campus →</a></footer>
+<footer class="say-hi">
+  <img class="say-hi-portrait" src="./assets/yichen-portrait.jpg" width="112" height="112" alt="Illustrated portrait of Yichen Yao" loading="lazy">
+  <h2>Say hi</h2>
+  <nav class="say-hi-links" aria-label="Contact and profiles">
+    <a href="mailto:yyao9@gmu.edu" aria-label="Email Yichen Yao" title="Email Yichen Yao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <a href="https://scholar.google.com/citations?user=2HhRXB0AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm5 3v4c2.8 2.7 7.2 2.7 10 0v-4m5-3v6"/></svg></a>
+    <a href="https://www.linkedin.com/in/yichenyao03122001/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6m4 0v-6m0 2.5a2 2 0 0 1 4 0V16"/><circle cx="8" cy="7.5" r=".6" fill="currentColor" stroke="none"/></svg></a>
+    <a href="./home.html" aria-label="Personal homepage" title="Personal homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .08 1.53 1.04 1.53 1.04.9 1.52 2.34 1.08 2.91.82.09-.65.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+  </nav>
+</footer>
 </div>
 <script>
 const page = document.querySelector('.wrap');
@@ -744,14 +758,14 @@ function measure() {
   markStop(wallBottom + 12);
 
   const footer = document.querySelector('footer');
-  const headingBox = footer.querySelector('h2').getBoundingClientRect();
+  const portraitBox = footer.querySelector('.say-hi-portrait').getBoundingClientRect();
   const links = [...footer.querySelectorAll('a')].map(link => link.getBoundingClientRect());
   const contactLeft = Math.min(...links.map(link => link.left)) - bounds.left;
   const contactRight = Math.max(...links.map(link => link.right)) - bounds.left;
   const contactBottom = Math.max(...links.map(link => bottom(link)));
   const ringLeft = contactLeft - (compact ? 14 : 60);
   const ringRight = contactRight + (compact ? 14 : 60);
-  const ringTop = top(headingBox) - 28;
+  const ringTop = top(portraitBox) - 24;
   const ringBottom = contactBottom + 22;
   const knotX = (ringLeft + ringRight) / 2 + 8;
   const knotY = ringBottom + 6;
