@@ -179,6 +179,9 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 }
 .intro h1{font-family:"Fredoka",ui-rounded,"Avenir Next",system-ui,sans-serif;font-weight:700;font-size:clamp(2.65rem,5.5vw,4.2rem);letter-spacing:-.037em;line-height:1.02}
 @media(max-width:650px){.intro h1{font-size:clamp(2.5rem,9.4vw,3.45rem)}}
+#work .entry>div:nth-child(2)>p+p{margin-top:.55rem}
+#work .role-title{margin-top:.35rem}
+#work .role-dates{margin-top:.22rem}
 </style>
 </head>
 <body>
@@ -187,7 +190,7 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 <header>
   <a href="./index.html#start">← Robotics Odyssey</a>
   <nav aria-label="Portfolio sections">
-    <a href="#work">Work</a>
+    <a href="#work">Work Experience</a>
     <a href="#research">Research</a>
     <a href="#skills">Skills</a>
     <a href="#interests">Interests</a>
@@ -232,20 +235,41 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
   <div class="journey">
   
   <section id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Work</h2>
+    <h2 id="work-title">Work Experience</h2>
     <div class="entries">
       <article class="entry">
-        <div><h3>WellWit Robotics</h3><p class="meta">Field Robotics Engineer Intern · Jul–Aug 2026 · Atlanta</p></div>
-        <div><p>Helped commission AMRs and AGVs in warehouse operations. Created and validated SLAM maps, configured waypoints and missions, and tested localization, navigation, and pallet handling. Troubleshot LiDAR and controller issues and documented findings for engineering follow-up.</p>
-        <p><a class="entry-link" href="https://github.com/YichenYYao/robotics-portfolio">Field engineering portfolio ↗</a></p></div>
+        <div>
+          <h3><a href="https://wellwit.com/">WellWit Robotics USA ↗</a></h3>
+          <p class="meta role-title">Robotics Engineer Intern</p>
+          <p class="meta role-dates"><time datetime="2026-07">Jul 2026</time> – <time datetime="2026-08">Aug 2026</time></p>
+        </div>
+        <div>
+          <p>Commissioned AMRs, AGVs, and autonomous forklifts on a 21-robot warehouse deployment project. Built and validated SLAM maps, configured waypoints and autonomous missions, and ran field and customer acceptance tests covering localization, route tracking, and pallet handling.</p>
+          <p>Diagnosed faults across LiDAR, robot controllers, charging, and communications. Documented test outcomes and deployment procedures for engineering teams and customer training.</p>
+          <p><a class="entry-link" href="https://yichenyyao.github.io/robotics-portfolio/#field-video">Watch the warehouse robot field tests ↗</a></p>
+        </div>
       </article>
       <article class="entry">
-        <div><h3><a href="https://askmae.ai/">AskMAE.ai ↗</a></h3><p class="meta">Intelligence Systems Engineer Intern · May–Aug 2026</p></div>
-        <div><p>Helped design a user profile that updates over time using questionnaire responses, conversation, and behavioral observations. Delivered the initial technical report for internal review.</p></div>
+        <div>
+          <h3><a href="https://askmae.ai/">AskMAE.ai ↗</a></h3>
+          <p class="meta role-title">Intelligence Systems Engineer Intern</p>
+          <p class="meta role-dates"><time datetime="2026-05">May 2026</time> – <time datetime="2026-08">Aug 2026</time></p>
+        </div>
+        <div>
+          <p>Designed distributed resource allocation and multi-agent coordination models for autonomous decision-making under shared safety constraints. Developed human-in-the-loop oversight mechanisms for policy validation, anomaly detection, operator intervention, and fail-safe control.</p>
+          <p>Built simulation environments to evaluate coordination efficiency, robustness, and safety before deployment.</p>
+        </div>
       </article>
       <article class="entry">
-        <div><h3>George Mason University</h3><p class="meta">Graduate Teaching Assistant · Fall 2024–Spring 2025 and Fall 2026</p></div>
-        <div><p>Supported courses in introductory ECE, continuous-time signals and systems, classical control, and circuit theory.</p></div>
+        <div>
+          <h3><a href="https://www.asiainfo.com/en_us/index.html">AsiaInfo Technologies ↗</a></h3>
+          <p class="meta role-title">Engineering Intern</p>
+          <p class="meta role-dates"><time datetime="2021-08">Aug 2021</time> – <time datetime="2022-06">Jun 2022</time></p>
+        </div>
+        <div>
+          <p>Developed and tested C/C++ and Python components for large-scale telecom data pipelines on Linux. Traced processing bottlenecks and resolved integration inconsistencies across modules.</p>
+          <p>Translated system requirements into automated tests and prototypes to streamline debugging and improve pipeline reliability.</p>
+        </div>
       </article>
     </div>
   </section>
