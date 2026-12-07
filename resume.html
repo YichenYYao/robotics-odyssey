@@ -192,22 +192,24 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
 
 .camera-roll{margin:2rem auto 1.7rem;position:relative}
 .camera-roll h3{font-family:Fredoka,system-ui,sans-serif;font-size:clamp(1.65rem,4vw,2.65rem);margin:0 0 1.4rem}
-.photo-wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));aspect-ratio:1.18;gap:clamp(.4rem,1.7vw,1.15rem);padding:1rem}
-.photo-card{min-width:0;min-height:0;border:1px solid var(--line);border-radius:.6rem;transform:rotate(var(--tilt,0deg));overflow:hidden}
-.photo-card:has(a){border-color:var(--ink);box-shadow:0 .5rem 1rem #0003}
-.photo-card a,.photo-card img{display:block;width:100%;height:100%}
-.photo-card img{object-fit:cover}
-.photo-card:focus-within{outline:2px solid var(--accent);outline-offset:4px;z-index:1}
-.photo-card{grid-area:var(--slot);}
-.photo-card:hover{z-index:2}
-.photo-feature{grid-area:2/4/5/10;align-self:center;aspect-ratio:2628/2048;z-index:1}
-.photo-feature img{object-fit:contain}
+.photo-wall{position:relative;width:min(62rem,calc(100vw - 3.25rem));left:50%;translate:-50% 0;aspect-ratio:.92;margin:1rem 0 0}
+.photo-card{position:absolute;left:var(--x);top:var(--y);width:var(--w);border:1px solid var(--ink);border-radius:.48rem;transform:rotate(var(--tilt,0deg));overflow:hidden;box-shadow:0 .45rem 1rem #0003}
+.photo-card a,.photo-card img{display:block;width:100%;height:auto}
+.photo-card a{cursor:zoom-in}
+.photo-card:focus-within{outline:2px solid var(--accent);outline-offset:4px;z-index:3}
+.photo-card:hover{z-index:3}
+.photo-feature{--x:25%;--y:30%;--w:50%;--tilt:-1deg;z-index:2}
 .photo-viewer{box-sizing:border-box;width:min(94vw,72rem);max-height:94dvh;padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper);color:var(--ink)}
 .photo-viewer::backdrop{background:#000c}
 .photo-viewer form{display:flex;justify-content:flex-end;margin-bottom:.5rem}
 .photo-viewer button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:.4rem;background:transparent;padding:.35rem .75rem;cursor:pointer}
 .photo-viewer img{display:block;width:100%;max-height:78dvh;object-fit:contain}
-@media(max-width:560px){.photo-wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;aspect-ratio:auto;gap:.8rem;padding:.5rem}.photo-card{grid-area:auto;aspect-ratio:1.05}.photo-feature{grid-column:1/-1;aspect-ratio:2628/2048;margin:.35rem 0}}
+@media(max-width:650px){
+  .photo-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:1.1rem;aspect-ratio:auto}
+  .photo-card{position:relative;left:auto;top:auto;width:100%}
+  .photo-card:nth-child(4n+1){translate:0 .45rem}
+  .photo-feature{grid-column:1/-1;width:92%;justify-self:center;margin:.5rem 0}
+}
 @media print{.camera-roll,.photo-viewer{display:none}}
 </style>
 </head>
@@ -388,21 +390,21 @@ footer{padding-bottom:clamp(6rem,11vw,9rem)}
     <div class="camera-roll">
       <h3>Photo Collection</h3>
       <div class="photo-wall">
-        <div class="photo-card" style="--slot:1/1/2/4;--tilt:-5deg"><a href="./assets/resume-photos/02.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/02-thumb.webp" alt="Sitting beside a river under autumn leaves" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:1/4/2/7;--tilt:3deg"><a href="./assets/resume-photos/01.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/01-thumb.webp" alt="Overlooking a valley from an autumn ridge" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:1/7/2/10;--tilt:-3deg"><a href="./assets/resume-photos/03.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/03-thumb.webp" alt="Friends hiking along a rocky riverbank" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:1/10/2/13;--tilt:5deg"><a href="./assets/resume-photos/11.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/11-thumb.webp" alt="Ski boots and skis at a lodge" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:2/1/3/4;--tilt:3deg"><a href="./assets/resume-photos/05.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/05-thumb.webp" alt="Holding a small dog up against the evening sky" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:2/10/3/13;--tilt:-4deg"><a href="./assets/resume-photos/06.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/06-thumb.webp" alt="An orange mobile robot in a warehouse" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card photo-feature"><a href="./assets/resume-photos/featured.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/featured-thumb.webp" alt="Illustration of two people making a heart with their hands against a gold background" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:3/1/4/4;--tilt:-4deg"><a href="./assets/resume-photos/09.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/09-thumb.webp" alt="Two dogs resting together" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:3/10/4/13;--tilt:3deg"><a href="./assets/resume-photos/08.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/08-thumb.webp" alt="A mirror portrait on a gym bench" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:4/1/5/4;--tilt:3deg"><a href="./assets/resume-photos/04.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/04-thumb.webp" alt="Two cats sharing birthday treats" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:4/10/5/13;--tilt:-4deg"><a href="./assets/resume-photos/10.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/10-thumb.webp" alt="A dog resting its head on a cushion" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:5/1/6/4;--tilt:-3deg"><a href="./assets/resume-photos/07.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/07-thumb.webp" alt="Friends at a training gym" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:5/4/6/7;--tilt:4deg"><a href="./assets/resume-photos/12.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/12-thumb.webp" alt="A mirror portrait at the gym" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:5/7/6/10;--tilt:-3deg"><a href="./assets/resume-photos/13.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/13-thumb.webp" alt="Friends at a bowling alley" loading="lazy" decoding="async"></a></div>
-        <div class="photo-card" style="--slot:5/10/6/13;--tilt:4deg"><a href="./assets/resume-photos/14.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/14-thumb.webp" alt="Friends at an outdoor table by the water" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:3%;--y:5%;--w:18%;--tilt:-6deg"><a href="./assets/resume-photos/02.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/02-thumb.webp" width="416" height="520" alt="Sitting beside a river under autumn leaves" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:25%;--y:2%;--w:24%;--tilt:3deg"><a href="./assets/resume-photos/01.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/01-thumb.webp" width="520" height="391" alt="Overlooking a valley from an autumn ridge" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:52%;--y:8%;--w:24%;--tilt:-3deg"><a href="./assets/resume-photos/03.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/03-thumb.webp" width="520" height="390" alt="Friends hiking along a rocky riverbank" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:81%;--y:2%;--w:16%;--tilt:6deg"><a href="./assets/resume-photos/11.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/11-thumb.webp" width="343" height="520" alt="Ski boots and skis at a lodge" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:0.8%;--y:30%;--w:18%;--tilt:4deg"><a href="./assets/resume-photos/05.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/05-thumb.webp" width="390" height="520" alt="Holding a small dog up against the evening sky" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:78%;--y:31%;--w:23%;--tilt:-4deg"><a href="./assets/resume-photos/06.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/06-thumb.webp" width="520" height="389" alt="An orange mobile robot in a warehouse" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card photo-feature"><a href="./assets/resume-photos/featured.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/featured-thumb.webp" width="850" height="662" alt="Illustration of two people making a heart with their hands against a gold background" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:3%;--y:55%;--w:21%;--tilt:-5deg"><a href="./assets/resume-photos/09.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/09-thumb.webp" width="520" height="390" alt="Two dogs resting together" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:83%;--y:51%;--w:16%;--tilt:5deg"><a href="./assets/resume-photos/08.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/08-thumb.webp" width="390" height="520" alt="A mirror portrait on a gym bench" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:1%;--y:75%;--w:22%;--tilt:3deg"><a href="./assets/resume-photos/04.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/04-thumb.webp" width="520" height="390" alt="Two cats sharing birthday treats" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:79%;--y:73%;--w:22%;--tilt:-4deg"><a href="./assets/resume-photos/10.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/10-thumb.webp" width="520" height="390" alt="A dog resting its head on a cushion" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:26%;--y:71%;--w:16%;--tilt:-3deg"><a href="./assets/resume-photos/07.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/07-thumb.webp" width="390" height="520" alt="Friends at a training gym" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:46%;--y:75%;--w:13%;--tilt:5deg"><a href="./assets/resume-photos/12.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/12-thumb.webp" width="390" height="520" alt="A mirror portrait at the gym" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:60%;--y:78%;--w:21%;--tilt:-4deg"><a href="./assets/resume-photos/13.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/13-thumb.webp" width="520" height="390" alt="Friends at a bowling alley" loading="lazy" decoding="async"></a></div>
+        <div class="photo-card" style="--x:83%;--y:86%;--w:13%;--tilt:5deg"><a href="./assets/resume-photos/14.webp" aria-haspopup="dialog"><img src="./assets/resume-photos/14-thumb.webp" width="390" height="520" alt="Friends at an outdoor table by the water" loading="lazy" decoding="async"></a></div>
       </div>
     </div>
     <a class="campus-link" href="./index.html#start">Explore Robotics Odyssey →</a>
@@ -662,6 +664,7 @@ function measure() {
   }
 
   for (const [index, box] of boxes.entries()) {
+    if (index === boxes.length - 1) break;
     const onLeft = index % 2 === 0;
     const edge = onLeft ? left : right;
     const nextEdge = onLeft ? right : left;
@@ -719,16 +722,27 @@ function measure() {
     }
   }
 
-  const interests = boxes.at(-1);
-  const interestTop = top(interests) - 17;
-  const interestBottom = bottom(interests) + 20;
-  const interestLeft = middle - Math.min(250, (right - left) * .43);
-  curveTo(right - 12, interestBottom + 16, interestLeft + 78, interestBottom + 18, interestLeft + 14, interestBottom);
-  curveTo(interestLeft - 40, interestBottom - 22, interestLeft - 30, interestTop + 25, interestLeft + 7, interestTop + 9);
-  curveTo(interestLeft + 66, interestTop - 15, right - 89, interestTop - 19, right - 16, interestTop + 10);
-  curveTo(right + 14, interestTop + 23, right + 2, interestBottom - 17, right - 11, interestBottom + 14);
+  const wallBox = document.querySelector('.photo-wall').getBoundingClientRect();
+  const wallTop = top(wallBox);
+  const wallBottom = bottom(wallBox);
+  const wallHeight = wallBox.height;
+  const wallX = fraction => wallBox.left - bounds.left + wallBox.width * fraction;
 
-  markStop((top(interests) + bottom(interests)) / 2);
+  // Cross behind the photos, then sweep below them in a loose loop.
+  curveTo(right + (compact ? 8 : 44), wallTop + 12,
+    wallX(.77), wallTop + wallHeight * .24, wallX(.60), wallTop + wallHeight * .14);
+  curveTo(wallX(.41), wallTop + wallHeight * .03,
+    wallX(.23), wallTop + wallHeight * .12, wallX(.10), wallTop + wallHeight * .37);
+  markStop(wallTop + wallHeight * .32);
+  curveTo(wallX(-.07), wallTop + wallHeight * .62,
+    wallX(-.06), wallBottom - wallHeight * .09, wallX(.23), wallBottom - wallHeight * .065);
+  curveTo(wallX(.46), wallBottom - wallHeight * .015,
+    wallX(1.04), wallBottom + wallHeight * .04, wallX(1.01), wallBottom - wallHeight * .15);
+  curveTo(wallX(1), wallBottom - wallHeight * .23,
+    wallX(.93), wallBottom - wallHeight * .25, wallX(.89), wallBottom - wallHeight * .19);
+  curveTo(wallX(.81), wallBottom - wallHeight * .05,
+    wallX(.52), wallBottom + wallHeight * .085, wallX(.29), wallBottom + wallHeight * .07);
+  markStop(wallBottom + 12);
 
   const footer = document.querySelector('footer');
   const headingBox = footer.querySelector('h2').getBoundingClientRect();
@@ -742,7 +756,7 @@ function measure() {
   const ringBottom = contactBottom + 22;
   const knotX = (ringLeft + ringRight) / 2 + 8;
   const knotY = ringBottom + 6;
-  curveTo(right - sway, bottom(boxes.at(-1)) + 48, ringRight + 30, ringTop - 18, ringRight, ringTop);
+  curveTo(wallX(.13), wallBottom + wallHeight * .06, ringRight - 30, ringTop - 24, ringRight, ringTop);
   const loops = compact
     ? [[0, 0, 0, 0], [-3, 4, -5, 5], [4, 1, 3, 10]]
     : [[0, 0, 0, 0], [-19, 12, -13, 12], [9, 20, 4, 20]];
