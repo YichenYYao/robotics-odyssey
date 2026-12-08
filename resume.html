@@ -767,20 +767,34 @@ function measure() {
   const wallHeight = wallBox.height;
   const wallX = fraction => wallBox.left - bounds.left + wallBox.width * fraction;
 
-  // Cross behind the photos, then sweep below them in a loose loop.
+  // Sweep back and forth behind the cards, with wider turns in the side gutters.
+  const wallY = fraction => wallTop + wallHeight * fraction;
+  const outerLeft = Math.max(10 - bounds.left, wallX(compact ? -.025 : -.11));
+  const outerRight = Math.min(innerWidth - bounds.left - 12, wallX(compact ? 1.025 : 1.11));
   curveTo(right + (compact ? 8 : 44), wallTop + 12,
-    wallX(.77), wallTop + wallHeight * .24, wallX(.60), wallTop + wallHeight * .14);
-  curveTo(wallX(.41), wallTop + wallHeight * .03,
-    wallX(.23), wallTop + wallHeight * .12, wallX(.10), wallTop + wallHeight * .37);
-  markStop(wallTop + wallHeight * .32);
-  curveTo(wallX(-.07), wallTop + wallHeight * .62,
-    wallX(-.06), wallBottom - wallHeight * .09, wallX(.23), wallBottom - wallHeight * .065);
-  curveTo(wallX(.46), wallBottom - wallHeight * .015,
-    wallX(1.04), wallBottom + wallHeight * .04, wallX(1.01), wallBottom - wallHeight * .15);
-  curveTo(wallX(1), wallBottom - wallHeight * .23,
-    wallX(.93), wallBottom - wallHeight * .25, wallX(.89), wallBottom - wallHeight * .19);
-  curveTo(wallX(.81), wallBottom - wallHeight * .05,
-    wallX(.52), wallBottom + wallHeight * .085, wallX(.29), wallBottom + wallHeight * .07);
+    wallX(.77), wallY(.24), wallX(.60), wallY(.14));
+  curveTo(wallX(.41), wallY(.03),
+    wallX(.23), wallY(.12), wallX(.10), wallY(.37));
+  markStop(wallY(.32));
+
+  curveTo(wallX(.01), wallY(.46),
+    wallX(.43), wallY(.42), wallX(.67), wallY(.46));
+  curveTo(wallX(.92), wallY(.49),
+    outerRight, wallY(.54), outerRight, wallY(.60));
+  markStop(wallY(.57));
+
+  curveTo(outerRight, wallY(.69),
+    wallX(.81), wallY(.74), wallX(.60), wallY(.74));
+  curveTo(wallX(.37), wallY(.75),
+    outerLeft, wallY(.74), outerLeft, wallY(.84));
+  markStop(wallY(.81));
+
+  curveTo(outerLeft, wallY(.93),
+    wallX(.38), wallY(.89), wallX(.67), wallY(.91));
+  curveTo(wallX(.87), wallY(.925),
+    outerRight, wallY(.94), outerRight, wallY(.985));
+  curveTo(outerRight, wallY(1.032),
+    wallX(.55), wallY(1.095), wallX(.29), wallY(1.07));
   markStop(wallBottom + 12);
 
   const footer = document.querySelector('footer');
