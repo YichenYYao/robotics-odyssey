@@ -842,12 +842,22 @@ function measure() {
     ringLeft - 19, ringBottom - 10, ringLeft + 24, ringBottom - 1);
   curveTo(ringLeft + 63, ringBottom + 12,
     knotX - 31, ringBottom - 6, knotX, knotY);
-  curveTo(ringRight - 64, ringBottom + 14,
-    ringRight + 35, ringTop + 47, ringRight - 2, ringTop + 19);
-  curveTo(ringRight - 38, ringTop - 12,
-    ringLeft - 43, ringTop - 14, ringLeft - 8, ringTop + 19);
-  curveTo(ringLeft + 17, ringBottom - 9,
-    knotX - 37, ringBottom - 8, knotX, knotY);
+  const rings = [
+    { left: 0, right: 0, top: 0, bottom: 0, seam: -9 },
+    { left: -11, right: 26, top: -8, bottom: 6, seam: 11 },
+    { left: 11, right: -13, top: 7, bottom: -4, seam: 0 }
+  ];
+  const spread = compact ? .5 : 1;
+  for (const ring of rings) {
+    const l = ringLeft + ring.left * spread;
+    const r = ringRight + ring.right * spread;
+    const t = ringTop + ring.top;
+    const d = ringBottom + ring.bottom;
+    const seamX = knotX + ring.seam * spread;
+    curveTo(r - 64, d + 14, r + 35 * spread, t + 47, r - 2, t + 19);
+    curveTo(r - 38, t - 12, l - 43 * spread, t - 14, l - 8, t + 19);
+    curveTo(l + 17, d - 9, seamX - 37, d - 8, seamX, knotY + ring.bottom);
+  }
 
   // Two loose antenna loops and a short coil finish the stroke.
   curveTo(knotX - 9, knotY - 8, knotX - 40, knotY - 12, knotX - 34, knotY + 4);
