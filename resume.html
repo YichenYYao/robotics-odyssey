@@ -863,7 +863,9 @@ function measure() {
   routeLength = routeStops.at(-1);
   routeStrokes = createStrokes(routeLines, [route]);
   const pageTop = bounds.top + window.scrollY;
-  firstRevealY = pageTop + workTop + 29 - (sideDrone ? 44 * droneScale : 28) / 5;
+  const droneBottom = workTop + 29 + (sideDrone ? 44 * droneScale : 28);
+  const droneClearance = Math.max(32, Math.min(64, innerHeight * .055));
+  firstRevealY = pageTop + droneBottom + droneClearance;
   stopPositions = stopAnchors.map(anchor => pageTop + anchor);
   scrollBottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
 }
