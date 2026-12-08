@@ -863,7 +863,7 @@ function measure() {
   routeLength = routeStops.at(-1);
   routeStrokes = createStrokes(routeLines, [route]);
   const pageTop = bounds.top + window.scrollY;
-  firstRevealY = pageTop + workTop + 29 - (sideDrone ? 44 * droneScale : 28) / 3;
+  firstRevealY = pageTop + workTop + 29 - (sideDrone ? 44 * droneScale : 28) / 5;
   stopPositions = stopAnchors.map(anchor => pageTop + anchor);
   scrollBottom = Math.max(0, document.documentElement.scrollHeight - innerHeight);
 }
@@ -886,8 +886,8 @@ function render() {
 function visibleInkTarget(scrollY) {
   if (scrollY >= scrollBottom - 2) return routeLength;
 
-  // Release each stop when its anchor is one-third up from the viewport bottom.
-  const revealLine = scrollY + innerHeight * (2 / 3);
+  // Release each stop when its anchor is two-fifths up from the viewport bottom.
+  const revealLine = scrollY + innerHeight * (3 / 5);
   let target = scrollY + innerHeight >= firstRevealY ? routeStops[0] : 0;
   for (let i = 1; i < stopPositions.length; i++) {
     if (stopPositions[i] > revealLine) break;
