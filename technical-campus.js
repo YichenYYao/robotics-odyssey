@@ -15,7 +15,15 @@
   ];
 
   const legacyIds = new Set(['gazebo','mujoco','isaac','carla','matlab','learning']);
-  const paused = new Set();
+  const sceneModes = new Map();
+  const sceneControls = {
+    vision:{initial:true,label:v=>v?'Hide detection box':'Show detection box',status:v=>v?'Detection box is visible.':'Detection box is hidden.'},
+    deep:{initial:true,label:v=>v?'Hide node activations':'Show node activations',status:v=>v?'Node activations are visible.':'Node activations are hidden.'},
+    agents:{initial:0,label:v=>v?'Show tool-call path':'Show evidence path',status:v=>v?'Showing the retrieval evidence path.':'Showing the tool-call path.'},
+    vla:{initial:0,label:v=>['Next: Lift','Next: Place','Restart action'][v],status:v=>['Policy phase: approach.','Policy phase: lift.','Policy phase: place.'][v]},
+    infra:{initial:true,label:v=>v?'Switch to low request load':'Switch to high request load',status:v=>v?'High request load.':'Low request load.'}
+  };
+  const sceneMode=id=>sceneModes.has(id)?sceneModes.get(id):sceneControls[id]?.initial;
   const expertise = {
     gazebo:'I build ROS 2 and Nav2 navigation workflows for mapping, obstacle avoidance and goal reaching. I inspect the planned route, laser data and final goal error.',
     mujoco:'I implement inverse kinematics and trajectory control for the Franka Panda, then verify physical pick-and-place in MuJoCo. Two target placements finished with 7.3 mm and 4.8 mm landing error.',
@@ -85,18 +93,15 @@
       append('p',caption,evidence);
       const source=append('a','Open project, results and code ↗',evidence);source.href=projectUrl;source.target='_blank';source.rel='noopener noreferrer';source.className='evidence-project-link';
     }
-    const interaction=append('section','');interaction.className='card demo-interaction';
-    append('h3',legacy?'Try the interactive demo':'Interact with the 3D scene',interaction);
-    append('p',legacy?'Choose a demo tab below, then press its action button to switch states. The mini-demo illustrates the control or software concept; the project screenshot and report above show the actual run.':'The campus scene animates automatically. Use Pause scene / Resume scene below to stop or restart it.',interaction);
-    if(!legacy){
-      const toggle=append('button','',interaction);
-      const status=append('p','',interaction);status.setAttribute('role','status');
-      const update=()=>{const stopped=paused.has(lab.id);toggle.textContent=stopped?'Resume scene':'Pause scene';status.textContent=stopped?'Scene paused.':'Scene running. Illustrative animation.';};
-      toggle.onclick=()=>{if(paused.has(lab.id))paused.delete(lab.id);else paused.add(lab.id);update()};
-      update();
-    } else {
+    if(legacy){
       const demo=append('div','');demo.className='skills-demo-host';
-      legacy.render(demo,lab.id);
+      legacy.render(demo,lab.id,{hideTabs:true});
+    } else if(sceneControls[lab.id]){
+      const control=sceneControls[lab.id],button=append('button','',panel),status=append('p','',panel);status.setAttribute('role','status');
+      button.className='scene-action';
+      const update=()=>{const value=sceneMode(lab.id);button.textContent=control.label(value);status.textContent=control.status(value)};
+      button.onclick=()=>{const value=sceneMode(lab.id);sceneModes.set(lab.id,lab.id==='vla'?(value+1)%3:lab.id==='agents'?1-value:!value);update()};
+      update();
     }
     container.replaceChildren(panel);
   }
@@ -113,7 +118,7 @@
     const legacy=legacyIds.has(lab.id);
     const watch=fn=>{
       let last=0,elapsed=0;
-      animated.push(t=>{if(t-last<.045)return;const dt=last?Math.min(.12,t-last):0;last=t;if(!paused.has(lab.id)){elapsed+=dt;fn(elapsed)}});
+      animated.push(t=>{if(t-last<.045)return;const dt=last?Math.min(.12,t-last):0;last=t;elapsed+=dt;fn(elapsed)});
     };
     const machine=(a,b,w=5,d=3)=>{box(g,a,.44,b,w,.78,d,pale);box(g,a,1.02,b-d*.28,w*.78,.36,.48,dark)};
     const pulse=(a,b,c,paint=light)=>ball(g,a,b,c,.24,.24,.24,paint);
@@ -130,6 +135,7 @@
       rod(g,a,b,.09,'#758f89');
       const dot=pulse(...a,paint);
       watch(t=>{const f=(t*.55)%1;dot.position.set(...a.map((n,i)=>n+(b[i]-n)*f))});
+      return dot;
     };
     const openPad=(w,d)=>box(g,0,.14,0,w,.26,d,pale);
     switch(lab.kind){
@@ -173,7 +179,7 @@
         box(g,2,5,-2.4,1.4,.8,1.5,color);
         for(let i=0;i<14;i++)pulse(4+(i%4)*.29,1.5+(i%3)*.18,-2+Math.floor(i/4)*.34);
         const a=arm(g,7,-4);a.scale.setScalar(1.4);
-        watch(t=>{target.position.x=5.4*Math.sin(t*.75);cage.position.x=target.position.x});
+        watch(t=>{target.position.x=5.4*Math.sin(t*.75);cage.position.x=target.position.x;cage.visible=sceneMode('vision')});
         break;
       }
       case 'deep': {
@@ -182,7 +188,7 @@
         nodes.forEach((layer,i)=>layer.forEach((a,k)=>{
           const n=pulse(...a,color);
           if(i<nodes.length-1)for(const b of nodes[i+1].slice(k%2,k%2+2))rod(g,a,b,.04,'#77778f');
-          watch(t=>n.scale.setScalar(1+1.7*Math.max(0,Math.cos(t*2.2-i))));
+          watch(t=>n.scale.setScalar(sceneMode('deep')?1+1.7*Math.max(0,Math.cos(t*2.2-i)):1));
         }));
         trace(1,4,6,light);
         break;
@@ -194,11 +200,13 @@
       case 'agents': {
         cyl(g,0,.18,0,9.4,.29,'#c7d9cb');
         cyl(g,0,1,0,1.25,1.8,color);
+        const routes=[];
         [[-6,-3],[5.4,-2.4],[2.4,5.5],[-4,4.7]].forEach(([a,b],i)=>{
           cyl(g,a,.85,b,1.25,1.45,i===2?'#a9a078':color);
           cyl(g,a,1.65,b,1.32,.19,dark);
-          stream([0,2,0],[a,1.9,b],i%2?'#f1c77e':light);
+          routes.push({dot:stream([0,2,0],[a,1.9,b],i%2?'#f1c77e':light),tool:i%2===1});
         });
+        watch(()=>routes.forEach(route=>route.dot.visible=route.tool===(sceneMode('agents')===1)));
         break;
       }
       case 'vla': {
@@ -210,7 +218,7 @@
           rod(turn,[0,.5,0],[0,2.8,0],.22,color);
           rod(turn,[0,2.8,0],[0,2,2.3],.18,color);
           const cube=box(pair,0,1.4,2.4,.65,.65,.65,'#6db7bb');
-          watch(t=>{turn.rotation.y=.7*Math.sin(t+a*.02);cube.position.set(2.3*Math.sin(turn.rotation.y),1.4+.6*Math.max(0,Math.sin(t*2)),2.3*Math.cos(turn.rotation.y))});
+          watch(t=>{const phase=sceneMode('vla'),cycle=t+a*.02;turn.rotation.y=[.35*Math.sin(cycle),.45,-.45][phase];cube.position.set([2.3*Math.sin(.35*Math.sin(cycle)),.4,1.25][phase],phase===1?2.25:phase===2?1.4:1.4+.6*Math.max(0,Math.sin(t*2)),phase===2?.75:2.3*Math.cos(turn.rotation.y))});
         }
         stream([-5,1.7,-3],[5,1.7,-3]);
         trace(0,-4,4,light);break;
@@ -220,7 +228,7 @@
         const leds=[...rack(-5,-3),...rack(0,-3),...rack(5,-3),...rack(-2,3),...rack(3,3)];
         box(g,-7,1.15,3,2.5,1.7,2,color);
         for(const x of [-5,0,5])stream([-7,2.2,3],[x,2.8,-1]);
-        watch(t=>leds.forEach((led,i)=>led.visible=(Math.floor(t*6+i*2)%7)<5));
+        watch(t=>leds.forEach((led,i)=>led.visible=(Math.floor(t*(sceneMode('infra')?10:3)+i*2)%7)<(sceneMode('infra')?6:2)));
         break;
       }
     }

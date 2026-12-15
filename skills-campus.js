@@ -237,9 +237,10 @@ window.skillsCampus = (() => {
       ${active?'<text x="39" y="94" fill="#ecf1e8" font-family="monospace" font-size="12">destination: zone_b</text>':''}`;
   }
 
-  function render(container, selected) {
+  function render(container, selected, options={}) {
     const lab=labs.find(item=>item.id===selected);
     if(!lab) return;
+    const hideTabs=options.hideTabs===true;
     container.innerHTML=`
       <style>
         .skills-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 14px}
@@ -250,14 +251,13 @@ window.skillsCampus = (() => {
         .skills-demo svg{width:100%;height:auto;background:#e7ede2;border-radius:9px;display:block;margin-bottom:10px}
         .skills-demo [role="status"]{margin:10px 0 0}
       </style>
-      <div class="skills-tabs" role="group" aria-label="Test stations">${labs.map(item=>`<button data-lab="${item.id}" aria-pressed="${item.id===selected}">${item.name}</button>`).join('')}</div>
+      ${hideTabs?'':`<div class="skills-tabs" role="group" aria-label="Test stations">${labs.map(item=>`<button data-lab="${item.id}" aria-pressed="${item.id===selected}">${item.name}</button>`).join('')}</div>`}
       <section class="skills-demo">
         <h3>${lab.subtitle}</h3><p>${lab.note}</p>
         <svg viewBox="0 0 320 135" role="img" aria-label="${lab.subtitle} illustration"></svg>
         <button type="button" data-run></button>
         <p role="status"></p>
-      </section>
-      <p><small>Illustrative browser demo.</small></p>`;
+      </section>`;
     const button=container.querySelector('[data-run]');
     const update=()=>{
       const active=states.get(selected)===true;
