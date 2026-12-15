@@ -19,3 +19,11 @@ These 640 × 360 images are downsized crops from actual project screenshots in t
 The projects and media are the site owner's own portfolio artifacts. Screens are modeled at approximately 4.8 m wide and 3.6 m tall. The existing 19–23 m plot radii, plot positions, and global 1.18 scene scale are unchanged. Kiosks are positioned just inside their own plot edges. Site labels and the minimap continue to use the existing viewport-aware placement and map-fit logic.
 
 `tools/build-project-displays.py` creates each textured kiosk in Blender and exports a self-contained GLB. GLB geometry uses meters and Blender's glTF exporter coordinates. The screenshots are embedded in each GLB as materials.
+
+
+Interactive lab controls use measured project data where available:
+
+- `go2-rollout-samples.json` is a 5 Hz browser sample of the Isaac Lab Go2 evaluation trajectory (originally 50 Hz). It is a recorded rollout for inspection, not a new simulation run.
+- `carla-lane-tracking-samples.json` is a 2 Hz sample of the CARLA lane tracking trajectory (originally 20 Hz); the scrubber plots vehicle path against recorded lane-center samples.
+- `pid-vs-lqr-response.json` is sampled from the SciPy response CSV and includes metrics copied from the experiment metrics file. The panel toggles the measured controller response curves.
+- The computer-vision confidence threshold filters the recorded frame-220 ByteTrack observation (track 34, confidence 0.813); it does not claim a new detector inference.

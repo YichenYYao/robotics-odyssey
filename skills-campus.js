@@ -7,20 +7,23 @@ window.skillsCampus = (() => {
     { id:'mujoco', name:'MuJoCo', subtitle:'Contact dynamics', color:'#927250', x:0, z:-17,
       action:'Increase grip', reset:'Reduce grip', note:'Change the contact grip and watch what happens to the block.',
       states:['Low grip: the block slips.','High grip: the gripper holds the block.'] },
-    { id:'isaac', name:'Isaac Sim', subtitle:'Synthetic vision', color:'#617e54', x:44, z:-17,
-      action:'Show segmentation', reset:'Show camera view', note:'Switch between a camera-style view and semantic masks of the same objects.',
-      states:['Camera view of the workcell.','Semantic masks label the objects with distinct colors.'] },
-    { id:'carla', name:'CARLA', subtitle:'Driving simulation', color:'#556e8b', x:-44, z:17,
-      action:'Add fog', reset:'Clear fog', note:'Change the weather and compare visibility at the crosswalk.',
-      states:['Clear weather.','Fog reduces contrast and obscures the far side of the crossing.'] },
-    { id:'matlab', name:'MATLAB', subtitle:'Multi-robot formation control', color:'#a26746', x:0, z:17,
-      action:'Switch to line', reset:'Switch to triangle', note:'Three robots use neighbor positions to converge to a triangle or a line. The plot tracks RMS error in the two target neighbor offsets.',
-      states:['Triangle formation','Line formation'] },
+    { id:'isaac', name:'Isaac Sim', subtitle:'Go2 PPO rollout', color:'#617e54', x:44, z:-17,
+      action:'Advance policy rollout', reset:'Restart rollout', note:'Step the quadruped rollout from stance to a learned trot phase.',
+      states:['Recorded policy rollout: stance phase.','Recorded policy rollout: trot phase.'] },
+    { id:'carla', name:'CARLA', subtitle:'Lane tracking', color:'#556e8b', x:-44, z:17,
+      action:'Advance lane-tracking frame', reset:'Restart lane-tracking frames', note:'Step through a recorded lane-tracking sample and inspect the vehicle path against the lane center.',
+      states:['Lane-tracking frame 0: vehicle centered on the reference lane.','Lane-tracking frame 1: tracking error is shown against the lane center.'] },
+    { id:'matlab', name:'SciPy · PID vs LQR', subtitle:'Measured controller response', color:'#a26746', x:0, z:17,
+      action:'Compare PID and LQR', reset:'Restart response comparison', note:'Explore the recorded 50 Hz step-response data from the real SciPy run. Values and controller metrics come from the project CSV and metrics.json.',
+      states:['Showing measured PID and LQR responses.','Comparison reset to the start of the recorded response.'] },
     { id:'learning', name:'PyTorch + LoRA', subtitle:'Model adaptation', color:'#78668d', x:44, z:17,
       action:'Show adapted output', reset:'Show base output', note:'Compare illustrative outputs for “Move the blue box to Zone B.”',
       states:['Base example: natural-language response.','Adapted example: structured action, object and destination.'] },
   ];
   const states = new Map();
+  const evidenceData = new Map();
+  const evidenceFrames = new Map();
+  const responseView = new Map();
   const initialFormation=[[-1.25,.7],[.33,-.75],[1.19,.7]];
   const targetFormations=[
     [[-1.42,.72],[0,-.75],[1.42,.72]],
@@ -201,35 +204,25 @@ window.skillsCampus = (() => {
       <path d="M178 57v23m34-23v23" stroke="#465e55" stroke-width="5"/>
       <path d="M40 113H278" stroke="#a5aa95" stroke-width="4"/>
       <rect x="185" y="${active?62:89}" width="20" height="20" rx="2" fill="#c77f4f"/>`;
-    if(id==='isaac')return `
-      <path d="M55 105L111 48H210L263 105Z" fill="${active?'#4b6558':'#c0c9bb'}"/>
-      <rect x="120" y="57" width="36" height="32" rx="${active?0:3}" fill="${active?'#16b8c5':'#7692a2'}"/>
-      <ellipse cx="192" cy="75" rx="18" ry="17" fill="${active?'#ef7293':'#bd935f'}"/>`;
-    if(id==='carla')return `
-      <path d="M61 120L137 31H183L259 120Z" fill="#607071"/>
-      <path d="M160 34v84" stroke="#efdd9b" stroke-width="2" stroke-dasharray="7 7"/>
-      <path d="M115 77h90" stroke="#f5f1da" stroke-width="9" stroke-dasharray="8 5"/>
-      <rect x="177" y="55" width="16" height="10" rx="3" fill="#b97656"/>
-      ${active?'<rect x="20" y="17" width="280" height="106" rx="8" fill="#dce3df" opacity=".78"/>':''}`;
+    if(id==='isaac'){
+      const data=evidenceData.get(id), samples=data?.samples||[], i=evidenceFrames.get(id)||0, s=samples[i];
+      const pts=samples.map(q=>`${74+(q.root_x_m-(data.minX||0))*95},${98-(q.root_y_m-(data.minY||0))*75}`).join(' ');
+      const x=s?74+(s.root_x_m-(data.minX||0))*95:160, y=s?98-(s.root_y_m-(data.minY||0))*75:68;
+      return `<path d="M55 105L111 48H210L263 105Z" fill="#c0c9bb"/><text x="65" y="19" font-size="10" fill="#40584e">Recorded Go2 PPO rollout · ${s?s.time_s.toFixed(2):'—'} s</text><polyline points="${pts}" fill="none" stroke="#527f6e" stroke-width="2"/><circle cx="${x}" cy="${y}" r="7" fill="#d07e4b" stroke="#fff" stroke-width="2"/><text x="20" y="130" font-size="9" fill="#40584e">XY path · sampled from 50 Hz trajectory</text>`;
+    }
+    if(id==='carla'){
+      const data=evidenceData.get(id), samples=data?.samples||[], i=evidenceFrames.get(id)||0, s=samples[i];
+      const xs=samples.map(q=>q.x_m), ys=samples.map(q=>q.y_m), minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+      const pt=q=>`${30+(q.x_m-minX)/(maxX-minX||1)*260},${116-(q.y_m-minY)/(maxY-minY||1)*90}`;
+      const route=samples.map(pt).join(' '), ref=samples.map(q=>pt({x_m:q.center_x_m,y_m:q.center_y_m})).join(' ');
+      return `<path d="M20 17h280v106H20z" fill="#e6ede3"/><polyline points="${ref}" fill="none" stroke="#8aa18e" stroke-width="4" stroke-dasharray="5 4"/><polyline points="${route}" fill="none" stroke="#527f6e" stroke-width="2"/>${s?`<circle cx="${pt(s).split(',')[0]}" cy="${pt(s).split(',')[1]}" r="6" fill="#ba654d" stroke="#fff" stroke-width="2"/><text x="25" y="14" font-size="9" fill="#40584e">frame ${s.frame} · ${s.time_s.toFixed(1)} s · lateral error ${s.lateral_error_m.toFixed(3)} m</text>`:''}<text x="24" y="132" font-size="9" fill="#40584e">Recorded CARLA vehicle path (solid) · lane center (dashed)</text>`;
+    }
     if(id==='matlab'){
-      const {index,positions,error}=formationFrame();
-      const point=([x,z])=>[81+x*36,68+z*38];
-      const history=formation.frames;
-      const peak=Math.max(.5,history[0].error);
-      const x=i=>178+i*126/(history.length-1);
-      const y=err=>111-72*err/peak;
-      const line=history.slice(0,index+1).map((frame,i)=>x(i)+','+y(frame.error)).join(' ');
-      return `<path d="M12 33h139v79H12z" fill="#d9e4d9"/>
-        <text x="12" y="21" font-size="11" fill="#40584e">Robot positions</text>
-        <text x="178" y="21" font-size="11" fill="#40584e">Formation error</text>
-        <path d="M178 35v76h126M178 73h126" fill="none" stroke="#9aa99e" stroke-dasharray="4 3"/>
-        <polyline points="${positions.map(p=>point(p).join(',')).join(' ')}" fill="none" stroke="#698478" stroke-width="1.4"/>
-        ${formation.target.map(p=>{const [cx,cy]=point(p);return `<circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="#5a7065" stroke-dasharray="2 2"/>`}).join('')}
-        ${positions.map((p,i)=>{const [cx,cy]=point(p);return `<circle cx="${cx}" cy="${cy}" r="5" fill="${robotColors[i]}" stroke="#fff"/>`}).join('')}
-        <polyline points="${line}" fill="none" stroke="#a26746" stroke-width="2.4"/>
-        <circle cx="${x(index)}" cy="${y(error)}" r="2.6" fill="#a26746"/>
-        <text x="178" y="126" font-size="10" fill="#40584e">0 s</text>
-        <text x="289" y="126" font-size="10" fill="#40584e">6 s</text>`;
+      const data=evidenceData.get(id), samples=data?.samples||[], view=responseView.get(id)||'both';
+      const x=t=>38+t/16*264, y=v=>111-(v-.75)/.55*78;
+      const points=key=>samples.map(q=>`${x(q.t)},${y(q[key])}`).join(' ');
+      const pid=data?data.metrics.PID:null,lqr=data?data.metrics.LQR:null;
+      return `<path d="M35 32v76h268M35 70h268" fill="none" stroke="#9aa99e" stroke-dasharray="4 3"/><text x="37" y="19" font-size="10" fill="#40584e">Recorded step response · position / setpoint</text>${view!=='lqr'?`<polyline points="${points('pid')}" fill="none" stroke="#a26746" stroke-width="2.5"/>`:''}${view!=='pid'?`<polyline points="${points('lqr')}" fill="none" stroke="#4b8294" stroke-width="2.5"/>`:''}<text x="39" y="121" font-size="8" fill="#40584e">PID${pid?` · ${pid.overshoot_pct.toFixed(1)}% overshoot · ${pid.settling_time_s.toFixed(2)} s settling`:''}</text><text x="39" y="132" font-size="8" fill="#40584e">LQR${lqr?` · ${lqr.overshoot_pct.toFixed(1)}% overshoot · ${lqr.settling_time_s.toFixed(2)} s settling`:''}</text>`;
     }
     return `<rect x="24" y="27" width="272" height="88" rx="9" fill="#334a43"/>
       <text x="39" y="52" fill="#ecf1e8" font-family="monospace" font-size="12">${active?'action: move':'I can move the blue box'}</text>
@@ -262,8 +255,16 @@ window.skillsCampus = (() => {
     const update=()=>{
       const active=states.get(selected)===true;
       container.querySelector('svg').innerHTML=scene(selected,active);
-      container.querySelector('[role="status"]').textContent=lab.states[Number(active)];
-      button.textContent=active?lab.reset:lab.action;
+      const status=container.querySelector('[role="status"]');
+      if(selected==='isaac'){
+        const data=evidenceData.get(selected), i=evidenceFrames.get(selected)||0, s=data?.samples?.[i];
+        status.textContent=s?`Recorded Go2 rollout · ${s.time_s.toFixed(2)} s · root height ${s.root_z_m.toFixed(3)} m · vx ${s.v_x_mps.toFixed(3)} m/s.`:'Loading recorded Go2 rollout…';
+      } else if(selected==='carla'){
+        const data=evidenceData.get(selected), i=evidenceFrames.get(selected)||0, s=data?.samples?.[i];
+        status.textContent=s?`Recorded frame ${s.frame} · t=${s.time_s.toFixed(2)} s · lane error ${s.lateral_error_m.toFixed(4)} m · speed ${s.speed_m_s.toFixed(2)} m/s.`:'Loading recorded CARLA trajectory…';
+      } else if(selected==='matlab') status.textContent=`Measured response from the SciPy run · ${responseView.get(selected)||'both'} controllers shown.`;
+      else status.textContent=lab.states[Number(active)];
+      button.textContent=selected==='matlab'?({'both':'Show PID only','pid':'Show LQR only','lqr':'Show both'}[responseView.get(selected)||'both']):(active?lab.reset:lab.action);
     };
     button.onclick=()=>{
       const active=!states.get(selected);
@@ -277,20 +278,23 @@ window.skillsCampus = (() => {
       container.querySelector('[data-lab="'+id+'"]').focus();
     };
     update();
-    if(selected==='matlab'){
-      const svg=container.querySelector('svg');
-      let previousIndex=-1, previousRun=null;
-      const draw=()=>{
-        if(!svg.isConnected||!svg.closest('.dialog.open'))return;
-        const {index}=formationFrame();
-        if(index!==previousIndex||previousRun!==formation){
-          svg.innerHTML=scene(selected,states.get(selected)===true);
-          previousIndex=index;
-          previousRun=formation;
-        }
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
+    if(['isaac','carla','matlab'].includes(selected)){
+      button.hidden=selected==='isaac'||selected==='carla';
+      const slider=document.createElement('input'); slider.type='range'; slider.min='0'; slider.step='1'; slider.setAttribute('aria-label',selected==='isaac'?'Recorded Go2 rollout time':'Recorded CARLA lane-tracking frame');
+      slider.style.width='100%'; slider.style.margin='4px 0 8px';
+      const svg=container.querySelector('svg'); svg.after(slider);
+      const refresh=()=>{const data=evidenceData.get(selected);if(!data)return;slider.max=String(data.samples.length-1);slider.value=String(evidenceFrames.get(selected)||0);};
+      slider.oninput=()=>{evidenceFrames.set(selected,Number(slider.value));update()};
+      refresh();
+      if(!evidenceData.has(selected)){
+        const file=selected==='isaac'?'go2-rollout-samples.json':selected==='carla'?'carla-lane-tracking-samples.json':'pid-vs-lqr-response.json';
+        fetch(`./assets/project-evidence/${file}`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+          if(container.querySelector('.skills-demo h3')?.textContent!==lab.subtitle)return;
+          if(selected==='isaac'){const xs=data.samples.map(q=>q.root_x_m),ys=data.samples.map(q=>q.root_y_m);data.minX=Math.min(...xs);data.minY=Math.min(...ys);}
+          evidenceData.set(selected,data);refresh();update();
+        }).catch(()=>{container.querySelector('[role="status"]').textContent='Recorded project data could not be loaded.'});
+      }
+      if(selected==='matlab')button.onclick=()=>{const view=responseView.get(selected)||'both';responseView.set(selected,view==='both'?'pid':view==='pid'?'lqr':'both');update()};
     }
   }
   return { labs,build,render };

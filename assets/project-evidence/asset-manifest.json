@@ -1,16 +1,116 @@
 {
   "description": "Real project evidence images used in the Robotics & AI campus kiosks and interactive lab panels.",
   "images": [
-    {"id":"gazebo","path":"gazebo.png","project":"02-ros2-gazebo/autonomous-navigation","source":"05-goal-result.webp"},
-    {"id":"mujoco","path":"mujoco.png","project":"01-mujoco/franka-panda-ik","source":"06-placement.webp"},
-    {"id":"isaac","path":"isaac.png","project":"03-isaac-sim-lab/parallel-quadruped-rl","source":"07-go2-seed507-native-kit-step-125.webp"},
-    {"id":"carla","path":"carla.png","project":"04-carla/lane-tracking","source":"01-frame-0008.webp"},
-    {"id":"matlab","path":"matlab.png","project":"05-matlab-control/pid-vs-lqr","source":"01-system-overview.webp"},
-    {"id":"vision","path":"vision.png","project":"06-computer-vision/yolo-bytetrack","source":"0220-tracked-frame.webp"},
-    {"id":"deep","path":"deep.png","project":"07-deep-learning-rl/ppo-cartpole","source":"04-trained-policy-midpoint.webp"},
-    {"id":"learning","path":"learning.png","project":"08-llm-lab/qwen-lora","source":"02-training-loss.webp"},
-    {"id":"agents","path":"agents.png","project":"09-ai-agents-rag/engineering-document-rag","source":"07-evaluation.webp"},
-    {"id":"vla","path":"vla.png","project":"10-robot-learning-vla/pusht-diffusion","source":"episode-3-frame-064.webp"},
-    {"id":"infra","path":"infra.png","project":"11-ai-infrastructure/llm-quantization","source":"02-tokens-per-second.webp"}
+    {
+      "id": "gazebo",
+      "path": "gazebo.png",
+      "project": "02-ros2-gazebo/autonomous-navigation",
+      "source": "05-goal-result.webp"
+    },
+    {
+      "id": "mujoco",
+      "path": "mujoco.png",
+      "project": "01-mujoco/franka-panda-ik",
+      "source": "06-placement.webp"
+    },
+    {
+      "id": "isaac",
+      "path": "isaac.png",
+      "project": "03-isaac-sim-lab/parallel-quadruped-rl",
+      "source": "07-go2-seed507-native-kit-step-125.webp"
+    },
+    {
+      "id": "carla",
+      "path": "carla.png",
+      "project": "04-carla/lane-tracking",
+      "source": "01-frame-0008.webp"
+    },
+    {
+      "id": "matlab",
+      "path": "matlab.png",
+      "project": "05-matlab-control/pid-vs-lqr",
+      "source": "01-system-overview.webp"
+    },
+    {
+      "id": "vision",
+      "path": "vision.png",
+      "project": "06-computer-vision/yolo-bytetrack",
+      "source": "0220-tracked-frame.webp"
+    },
+    {
+      "id": "deep",
+      "path": "deep.png",
+      "project": "07-deep-learning-rl/ppo-cartpole",
+      "source": "04-trained-policy-midpoint.webp"
+    },
+    {
+      "id": "learning",
+      "path": "learning.png",
+      "project": "08-llm-lab/qwen-lora",
+      "source": "02-training-loss.webp"
+    },
+    {
+      "id": "agents",
+      "path": "agents.png",
+      "project": "09-ai-agents-rag/engineering-document-rag",
+      "source": "07-evaluation.webp"
+    },
+    {
+      "id": "vla",
+      "path": "vla.png",
+      "project": "10-robot-learning-vla/pusht-diffusion",
+      "source": "episode-3-frame-064.webp"
+    },
+    {
+      "id": "infra",
+      "path": "infra.png",
+      "project": "11-ai-infrastructure/llm-quantization",
+      "source": "02-tokens-per-second.webp"
+    }
+  ],
+  "interactiveData": [
+    {
+      "path": "go2-rollout-samples.json",
+      "project": "03-isaac-sim-lab/parallel-quadruped-rl",
+      "source": "runs/eval-01/trajectory.csv",
+      "format": "JSON",
+      "samplingHz": 5,
+      "originalSamplingHz": 50,
+      "coordinateFrame": "Isaac Sim world frame",
+      "units": {
+        "position": "m",
+        "orientation": "quaternion WXYZ",
+        "jointPosition": "rad",
+        "jointVelocity": "rad/s",
+        "time": "s"
+      }
+    },
+    {
+      "path": "carla-lane-tracking-samples.json",
+      "project": "04-carla/lane-tracking",
+      "source": "runs/gmu-05/results/trajectory.csv",
+      "format": "JSON",
+      "samplingHz": 2,
+      "originalSamplingHz": 20,
+      "coordinateFrame": "CARLA map/world frame",
+      "units": {
+        "position": "m",
+        "time": "s",
+        "speed": "m/s",
+        "steer": "normalized CARLA input"
+      }
+    },
+    {
+      "path": "pid-vs-lqr-response.json",
+      "project": "05-matlab-control/pid-vs-lqr",
+      "source": "results/response.csv and metrics.json",
+      "format": "JSON",
+      "samplingHz": 1,
+      "originalSamplingHz": 50,
+      "units": {
+        "time": "s",
+        "position": "normalized setpoint units"
+      }
+    }
   ]
 }

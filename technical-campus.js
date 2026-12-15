@@ -5,7 +5,7 @@
     {id:'mujoco',name:'MuJoCo',color:'#aa7c58',radius:19,side:'robotics',kind:'dynamics',tech:'MuJoCo, inverse kinematics, PD control, robot dynamics',projects:['Inverted pendulum control','IK-based robotic manipulation','Quadruped locomotion'],description:'A mechanics bench for comparing contact, stability and robot motion.',evidence:['Franka Panda IK Pick & Place','01-mujoco/franka-panda-ik','mujoco','Successful object placement']},
     {id:'isaac',name:'Isaac Sim & Lab',color:'#72905a',radius:22,side:'robotics',kind:'training',tech:'Isaac Sim, Isaac Lab, PhysX, PPO, sim-to-real',projects:['Parallel reinforcement learning','PPO robotic manipulation','Sim-to-real transfer'],description:'Parallel simulation cells illustrate how a policy can be trained across several environments.',evidence:['Isaac Sim Go2 Policy Rollout','03-isaac-sim-lab/parallel-quadruped-rl','isaac','Recorded Go2 simulation policy rollout']},
     {id:'carla',name:'CARLA',color:'#567a97',radius:23,side:'robotics',kind:'driving',tech:'CARLA, autonomous driving, sensor fusion, path planning',projects:['Autonomous driving perception','Lane following','Vehicle path planning'],description:'A miniature junction shows vehicle motion, signals and a planned trajectory.',evidence:['CARLA Lane Tracking','04-carla/lane-tracking','carla','CARLA lane tracking frame']},
-    {id:'matlab',name:'MATLAB & Control',color:'#a16d50',radius:19,side:'robotics',kind:'control',tech:'MATLAB, Simulink, PID, LQR, MPC, system dynamics',projects:['PID controller design','Model predictive control','Robot dynamics modeling'],description:'A controls bench pairs an existing formation demonstration with a stylized transient response.',evidence:['PID vs LQR Control','05-matlab-control/pid-vs-lqr','matlab','PID and LQR experiment overview']},
+    {id:'matlab',name:'MATLAB & Control',color:'#a16d50',radius:19,side:'robotics',kind:'control',tech:'SciPy, PID, LQR, system dynamics',projects:['PID vs LQR controller comparison'],description:'A controller bench visualizes measured PID and LQR step responses.',evidence:['PID vs LQR Control','05-matlab-control/pid-vs-lqr','matlab','PID and LQR experiment overview']},
     {id:'vision',name:'Computer Vision',color:'#4a8a92',radius:19,side:'robotics',kind:'vision',tech:'OpenCV, YOLO, SAM, RGB-D, point clouds, VLM',projects:['Real-time object detection','6D pose estimation','Vision-guided grasping'],description:'An RGB-D inspection line follows an object with a detection frame and sample depth points.',evidence:['YOLO + ByteTrack','06-computer-vision/yolo-bytetrack','vision','Tracked frame from the YOLO and ByteTrack run']},
     {id:'deep',name:'Deep Learning & RL',color:'#826b9c',radius:19,side:'ai',kind:'deep',tech:'PyTorch, CNN, Transformer, PPO, SAC, DQN',projects:['Neural network from scratch','Transformer implementation','Reinforcement learning'],description:'A network sculpture activates layer by layer beside an illustrative training curve.',evidence:['PPO CartPole','07-deep-learning-rl/ppo-cartpole','deep','Trained PPO policy rollout']},
     {id:'learning',name:'LLM Lab',color:'#886fa4',radius:20,side:'ai',kind:'llm',tech:'Hugging Face, Transformers, PEFT, LoRA, QLoRA, SFT, DPO, GRPO',projects:['GPT pretraining from scratch','Qwen LoRA fine-tuning','LLM alignment & reasoning','Model evaluation'],description:'Token packets travel between training terminals and GPU racks. The existing LoRA comparison remains interactive.',evidence:['Qwen LoRA Fine-tuning','08-llm-lab/qwen-lora','learning','Measured fine-tuning loss']},
@@ -17,11 +17,11 @@
   const legacyIds = new Set(['gazebo','mujoco','isaac','carla','matlab','learning']);
   const sceneModes = new Map();
   const sceneControls = {
-    vision:{initial:true,label:v=>v?'Hide detection box':'Show detection box',status:v=>v?'Detection box is visible.':'Detection box is hidden.'},
-    deep:{initial:true,label:v=>v?'Hide node activations':'Show node activations',status:v=>v?'Node activations are visible.':'Node activations are hidden.'},
-    agents:{initial:0,label:v=>v?'Show tool-call path':'Show evidence path',status:v=>v?'Showing the retrieval evidence path.':'Showing the tool-call path.'},
-    vla:{initial:0,label:v=>['Next: Lift','Next: Place','Restart action'][v],status:v=>['Policy phase: approach.','Policy phase: lift.','Policy phase: place.'][v]},
-    infra:{initial:true,label:v=>v?'Switch to low request load':'Switch to high request load',status:v=>v?'High request load.':'Low request load.'}
+    vision:{initial:0.50},
+    deep:{initial:0,label:v=>`Advance policy pass · layer ${v+1}/4`,status:v=>`PPO policy inference pass: layer ${v+1} of 4.`},
+    agents:{initial:0,label:v=>`Advance RAG stage · ${['Retrieve','Rerank','Generate','Validate'][v]}`,status:v=>`Engineering RAG stage: ${['Retrieve evidence','Rerank passages','Generate answer','Validate citations'][v]}.`},
+    vla:{initial:0,label:v=>['Advance action · lift','Advance action · place','Restart action · approach'][v],status:v=>['PushT rollout phase: approach.','PushT rollout phase: lift.','PushT rollout phase: place.'][v]},
+    infra:{initial:1,label:v=>`Concurrent requests · ${v}`,status:v=>`Interactive load parameter: ${v} concurrent requests. No benchmark result is inferred from this control.`}
   };
   const sceneMode=id=>sceneModes.has(id)?sceneModes.get(id):sceneControls[id]?.initial;
   const expertise = {
@@ -97,10 +97,12 @@
       const demo=append('div','');demo.className='skills-demo-host';
       legacy.render(demo,lab.id,{hideTabs:true});
     } else if(sceneControls[lab.id]){
-      const control=sceneControls[lab.id],button=append('button','',panel),status=append('p','',panel);status.setAttribute('role','status');
-      button.className='scene-action';
-      const update=()=>{const value=sceneMode(lab.id);button.textContent=control.label(value);status.textContent=control.status(value)};
-      button.onclick=()=>{const value=sceneMode(lab.id);sceneModes.set(lab.id,lab.id==='vla'?(value+1)%3:lab.id==='agents'?1-value:!value);update()};
+      const control=sceneControls[lab.id],status=append('p','',panel);status.setAttribute('role','status');
+      const button=lab.id==='vision'?null:append('button','',panel);
+      if(button)button.className='scene-action';
+      const update=()=>{const value=sceneMode(lab.id);if(button)button.textContent=control.label(value);status.textContent=control.status?control.status(value):`Recorded frame 220 · Track 34 · confidence 0.813 · ${value<=0.813?'retained':'filtered'} at this threshold.`};
+      if(lab.id==='vision'){const label=append('label','',panel);label.textContent=`Confidence threshold · ${sceneMode('vision').toFixed(2)}`;const slider=append('input','',panel);slider.type='range';slider.min='0.30';slider.max='0.95';slider.step='0.01';slider.value=String(sceneMode('vision'));slider.setAttribute('aria-label','Detection confidence threshold');slider.oninput=()=>{sceneModes.set('vision',Number(slider.value));label.textContent=`Confidence threshold · ${Number(slider.value).toFixed(2)}`;update()};}
+      if(button)button.onclick=()=>{const value=sceneMode(lab.id);sceneModes.set(lab.id,lab.id==='vla'?(value+1)%3:lab.id==='agents'?(value+1)%4:lab.id==='deep'?(value+1)%4:lab.id==='infra'?value%8+1:!value);update()};
       update();
     }
     container.replaceChildren(panel);
@@ -179,7 +181,7 @@
         box(g,2,5,-2.4,1.4,.8,1.5,color);
         for(let i=0;i<14;i++)pulse(4+(i%4)*.29,1.5+(i%3)*.18,-2+Math.floor(i/4)*.34);
         const a=arm(g,7,-4);a.scale.setScalar(1.4);
-        watch(t=>{target.position.x=5.4*Math.sin(t*.75);cage.position.x=target.position.x;cage.visible=sceneMode('vision')});
+        watch(t=>{target.position.x=5.4*Math.sin(t*.75);cage.position.x=target.position.x;cage.visible=sceneMode('vision')<=0.813});
         break;
       }
       case 'deep': {
@@ -188,7 +190,7 @@
         nodes.forEach((layer,i)=>layer.forEach((a,k)=>{
           const n=pulse(...a,color);
           if(i<nodes.length-1)for(const b of nodes[i+1].slice(k%2,k%2+2))rod(g,a,b,.04,'#77778f');
-          watch(t=>n.scale.setScalar(sceneMode('deep')?1+1.7*Math.max(0,Math.cos(t*2.2-i)):1));
+          watch(t=>n.scale.setScalar(1+(Math.floor(sceneMode('deep'))===i?1.6:0)*(.72+.28*Math.max(0,Math.cos(t*2.2)))));
         }));
         trace(1,4,6,light);
         break;
@@ -206,7 +208,7 @@
           cyl(g,a,1.65,b,1.32,.19,dark);
           routes.push({dot:stream([0,2,0],[a,1.9,b],i%2?'#f1c77e':light),tool:i%2===1});
         });
-        watch(()=>routes.forEach(route=>route.dot.visible=route.tool===(sceneMode('agents')===1)));
+        watch(()=>routes.forEach((route,i)=>{route.dot.visible=i===sceneMode('agents');route.dot.scale.setScalar(i===sceneMode('agents')?1.8:1)}));
         break;
       }
       case 'vla': {
@@ -228,7 +230,7 @@
         const leds=[...rack(-5,-3),...rack(0,-3),...rack(5,-3),...rack(-2,3),...rack(3,3)];
         box(g,-7,1.15,3,2.5,1.7,2,color);
         for(const x of [-5,0,5])stream([-7,2.2,3],[x,2.8,-1]);
-        watch(t=>leds.forEach((led,i)=>led.visible=(Math.floor(t*(sceneMode('infra')?10:3)+i*2)%7)<(sceneMode('infra')?6:2)));
+        watch(t=>leds.forEach((led,i)=>led.visible=(Math.floor(t*(2+sceneMode('infra'))+i*2)%9)<Math.min(8,sceneMode('infra'))));
         break;
       }
     }
