@@ -88,7 +88,6 @@
     const interaction=append('section','');interaction.className='card demo-interaction';
     append('h3',legacy?'Try the interactive demo':'Interact with the 3D scene',interaction);
     append('p',legacy?'Choose a demo tab below, then press its action button to switch states. The mini-demo illustrates the control or software concept; the project screenshot and report above show the actual run.':'The campus scene animates automatically. Use Pause scene / Resume scene below to stop or restart it.',interaction);
-    append('p','Move with WASD or the arrow keys; click the ground to travel. Drag to pan, right-drag to rotate, and use the zoom controls to change the view. Approach a station and press E (tap Explore on touch screens) to open its demo.',interaction);
     if(!legacy){
       const toggle=append('button','',interaction);
       const status=append('p','',interaction);status.setAttribute('role','status');
