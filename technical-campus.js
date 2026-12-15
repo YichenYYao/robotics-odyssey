@@ -1,21 +1,34 @@
 (() => {
   'use strict';
   const labs = [
-    {id:'gazebo',name:'ROS 2 & Gazebo',color:'#5c9180',radius:22,side:'robotics',kind:'navigation',tech:'ROS 2, Gazebo, MoveIt 2, Nav2, SLAM, URDF, TF2',projects:['ROS 2 autonomous navigation','MoveIt 2 robotic manipulation','SLAM & mapping'],description:'An open test yard for navigation, mapping and planning around obstacles.'},
-    {id:'mujoco',name:'MuJoCo',color:'#aa7c58',radius:19,side:'robotics',kind:'dynamics',tech:'MuJoCo, inverse kinematics, PD control, robot dynamics',projects:['Inverted pendulum control','IK-based robotic manipulation','Quadruped locomotion'],description:'A mechanics bench for comparing contact, stability and robot motion.'},
-    {id:'isaac',name:'Isaac Sim & Lab',color:'#72905a',radius:22,side:'robotics',kind:'training',tech:'Isaac Sim, Isaac Lab, PhysX, PPO, sim-to-real',projects:['Parallel reinforcement learning','PPO robotic manipulation','Sim-to-real transfer'],description:'Parallel simulation cells illustrate how a policy can be trained across several environments.'},
-    {id:'carla',name:'CARLA',color:'#567a97',radius:23,side:'robotics',kind:'driving',tech:'CARLA, autonomous driving, sensor fusion, path planning',projects:['Autonomous driving perception','Lane following','Vehicle path planning'],description:'A miniature junction shows vehicle motion, signals and a planned trajectory.'},
-    {id:'matlab',name:'MATLAB & Control',color:'#a16d50',radius:19,side:'robotics',kind:'control',tech:'MATLAB, Simulink, PID, LQR, MPC, system dynamics',projects:['PID controller design','Model predictive control','Robot dynamics modeling'],description:'A controls bench pairs an existing formation demonstration with a stylized transient response.'},
-    {id:'vision',name:'Computer Vision',color:'#4a8a92',radius:19,side:'robotics',kind:'vision',tech:'OpenCV, YOLO, SAM, RGB-D, point clouds, VLM',projects:['Real-time object detection','6D pose estimation','Vision-guided grasping'],description:'An RGB-D inspection line follows an object with a detection frame and sample depth points.'},
-    {id:'deep',name:'Deep Learning & RL',color:'#826b9c',radius:19,side:'ai',kind:'deep',tech:'PyTorch, CNN, Transformer, PPO, SAC, DQN',projects:['Neural network from scratch','Transformer implementation','Reinforcement learning'],description:'A network sculpture activates layer by layer beside an illustrative training curve.'},
-    {id:'learning',name:'LLM Lab',color:'#886fa4',radius:20,side:'ai',kind:'llm',tech:'Hugging Face, Transformers, PEFT, LoRA, QLoRA, SFT, DPO, GRPO',projects:['GPT pretraining from scratch','Qwen LoRA fine-tuning','LLM alignment & reasoning','Model evaluation'],description:'Token packets travel between training terminals and GPU racks. The existing LoRA comparison remains interactive.'},
-    {id:'agents',name:'AI Agents & RAG',color:'#517f79',radius:19,side:'ai',kind:'agents',tech:'LangGraph, LangChain, MCP, function calling, RAG, vector databases',projects:['Advanced RAG system','Multi-agent collaboration','MCP tool integration','Autonomous agent workflow'],description:'A coordinator relays visual packets between retrieval, tool and knowledge nodes. This is a simulated workflow.'},
-    {id:'vla',name:'Robot Learning & VLA',color:'#c18c54',radius:21,side:'bridge',kind:'vla',tech:'LeRobot, ACT, Diffusion Policy, OpenVLA, vision-language-action, imitation learning',projects:['Robot teleoperation','ACT imitation learning','Diffusion Policy manipulation','Vision-language-action control'],description:'Twin arms illustrate leader–follower teleoperation and a language-to-action handoff.'},
-    {id:'infra',name:'AI Infrastructure',color:'#4c697d',radius:20,side:'ai',kind:'infra',tech:'CUDA, vLLM, TensorRT, Docker, FastAPI, model quantization',projects:['High-throughput LLM serving','Model quantization','GPU inference optimization'],description:'A GPU hall fans incoming requests out from a network switch to inference racks.'},
+    {id:'gazebo',name:'ROS 2 & Gazebo',color:'#5c9180',radius:22,side:'robotics',kind:'navigation',tech:'ROS 2, Gazebo, MoveIt 2, Nav2, SLAM, URDF, TF2',projects:['ROS 2 autonomous navigation','MoveIt 2 robotic manipulation','SLAM & mapping'],description:'An open test yard for navigation, mapping and planning around obstacles.',evidence:['Autonomous navigation','02-ros2-gazebo/autonomous-navigation','gazebo','Successful Nav2 goal approach']},
+    {id:'mujoco',name:'MuJoCo',color:'#aa7c58',radius:19,side:'robotics',kind:'dynamics',tech:'MuJoCo, inverse kinematics, PD control, robot dynamics',projects:['Inverted pendulum control','IK-based robotic manipulation','Quadruped locomotion'],description:'A mechanics bench for comparing contact, stability and robot motion.',evidence:['Franka Panda IK Pick & Place','01-mujoco/franka-panda-ik','mujoco','Successful object placement']},
+    {id:'isaac',name:'Isaac Sim & Lab',color:'#72905a',radius:22,side:'robotics',kind:'training',tech:'Isaac Sim, Isaac Lab, PhysX, PPO, sim-to-real',projects:['Parallel reinforcement learning','PPO robotic manipulation','Sim-to-real transfer'],description:'Parallel simulation cells illustrate how a policy can be trained across several environments.',evidence:['Isaac Sim Go2 Policy Rollout','03-isaac-sim-lab/parallel-quadruped-rl','isaac','Recorded Go2 simulation policy rollout']},
+    {id:'carla',name:'CARLA',color:'#567a97',radius:23,side:'robotics',kind:'driving',tech:'CARLA, autonomous driving, sensor fusion, path planning',projects:['Autonomous driving perception','Lane following','Vehicle path planning'],description:'A miniature junction shows vehicle motion, signals and a planned trajectory.',evidence:['CARLA Lane Tracking','04-carla/lane-tracking','carla','CARLA lane tracking frame']},
+    {id:'matlab',name:'MATLAB & Control',color:'#a16d50',radius:19,side:'robotics',kind:'control',tech:'MATLAB, Simulink, PID, LQR, MPC, system dynamics',projects:['PID controller design','Model predictive control','Robot dynamics modeling'],description:'A controls bench pairs an existing formation demonstration with a stylized transient response.',evidence:['PID vs LQR Control','05-matlab-control/pid-vs-lqr','matlab','PID and LQR experiment overview']},
+    {id:'vision',name:'Computer Vision',color:'#4a8a92',radius:19,side:'robotics',kind:'vision',tech:'OpenCV, YOLO, SAM, RGB-D, point clouds, VLM',projects:['Real-time object detection','6D pose estimation','Vision-guided grasping'],description:'An RGB-D inspection line follows an object with a detection frame and sample depth points.',evidence:['YOLO + ByteTrack','06-computer-vision/yolo-bytetrack','vision','Tracked frame from the YOLO and ByteTrack run']},
+    {id:'deep',name:'Deep Learning & RL',color:'#826b9c',radius:19,side:'ai',kind:'deep',tech:'PyTorch, CNN, Transformer, PPO, SAC, DQN',projects:['Neural network from scratch','Transformer implementation','Reinforcement learning'],description:'A network sculpture activates layer by layer beside an illustrative training curve.',evidence:['PPO CartPole','07-deep-learning-rl/ppo-cartpole','deep','Trained PPO policy rollout']},
+    {id:'learning',name:'LLM Lab',color:'#886fa4',radius:20,side:'ai',kind:'llm',tech:'Hugging Face, Transformers, PEFT, LoRA, QLoRA, SFT, DPO, GRPO',projects:['GPT pretraining from scratch','Qwen LoRA fine-tuning','LLM alignment & reasoning','Model evaluation'],description:'Token packets travel between training terminals and GPU racks. The existing LoRA comparison remains interactive.',evidence:['Qwen LoRA Fine-tuning','08-llm-lab/qwen-lora','learning','Measured fine-tuning loss']},
+    {id:'agents',name:'AI Agents & RAG',color:'#517f79',radius:19,side:'ai',kind:'agents',tech:'LangGraph, LangChain, MCP, function calling, RAG, vector databases',projects:['Advanced RAG system','Multi-agent collaboration','MCP tool integration','Autonomous agent workflow'],description:'A coordinator relays visual packets between retrieval, tool and knowledge nodes. This is a simulated workflow.',evidence:['Engineering Document RAG','09-ai-agents-rag/engineering-document-rag','agents','RAG evaluation results']},
+    {id:'vla',name:'Robot Learning & VLA',color:'#c18c54',radius:21,side:'bridge',kind:'vla',tech:'LeRobot, ACT, Diffusion Policy, OpenVLA, vision-language-action, imitation learning',projects:['Robot teleoperation','ACT imitation learning','Diffusion Policy manipulation','Vision-language-action control'],description:'Twin arms illustrate leader–follower teleoperation and a language-to-action handoff.',evidence:['Diffusion Policy PushT','10-robot-learning-vla/pusht-diffusion','vla','PushT policy rollout']},
+    {id:'infra',name:'AI Infrastructure',color:'#4c697d',radius:20,side:'ai',kind:'infra',tech:'CUDA, vLLM, TensorRT, Docker, FastAPI, model quantization',projects:['High-throughput LLM serving','Model quantization','GPU inference optimization'],description:'A GPU hall fans incoming requests out from a network switch to inference racks.',evidence:['Qwen Dynamic INT8 Benchmark','11-ai-infrastructure/llm-quantization','infra','Measured tokens per second comparison']},
   ];
 
   const legacyIds = new Set(['gazebo','mujoco','isaac','carla','matlab','learning']);
   const paused = new Set();
+  const expertise = {
+    gazebo:'I build ROS 2 and Nav2 navigation workflows for mapping, obstacle avoidance and goal reaching. I inspect the planned route, laser data and final goal error.',
+    mujoco:'I implement inverse kinematics and trajectory control for the Franka Panda, then verify physical pick-and-place in MuJoCo. Two target placements finished with 7.3 mm and 4.8 mm landing error.',
+    isaac:'I use Isaac Sim and Isaac Lab for GPU-accelerated robot simulation, policy rollouts and structured experiment exports.',
+    carla:'I build camera-based lane tracking and vehicle control in CARLA, and analyze lane error and vehicle motion from recorded simulation runs.',
+    matlab:'I implement and compare PID and LQR controllers with SciPy. I measure overshoot, settling time, disturbance error and RMS response instead of treating one controller as best on every metric.',
+    vision:'I run YOLO object detection with ByteTrack IDs on video, and inspect the real bounding boxes, confidence scores and frame-by-frame tracks.',
+    deep:'I train and evaluate PPO on CartPole. Across 20 paired seeds, mean return was 446.95 for PPO and 21.10 for a random policy.',
+    learning:'I fine-tune cached Qwen2.5-0.5B-Instruct with PEFT LoRA on a small engineering QA set: 36 training examples, 24 optimization steps and 6 independent tests. Exact matches improved from 4/6 to 6/6.',
+    agents:'I build and evaluate engineering-document RAG with retrieval, reranking and answer generation. The current baseline retrieves a relevant top-3 passage in 5/5 tests and matches the expected answer in 3/5; inline citation validation is still in progress.',
+    vla:'I train and evaluate a Diffusion Policy for PushT in simulation using public demonstrations, then inspect the predicted action sequence and rollout frames.',
+    infra:'I benchmark the same Qwen model in FP32 and dynamic INT8 on CPU with a fixed 16-token generation. Serialized state size was 1,885 vs 861 MiB and generation speed was 11.60 vs 21.15 tokens/s.'
+  };
 
   function place({center, routes, districts, pointIn}) {
     const [cx,cz]=center;
@@ -61,37 +74,42 @@
       parent.append(el);
       return el;
     };
-    append('p',lab.description);
-    const stack=append('section','');stack.className='card';
-    append('h3','Technology stack',stack);append('p',lab.tech,stack);
-    const projects=append('section','');projects.className='card';
-    append('h3','Project ideas',projects);
-    const list=append('ul','',projects);
-    for(const project of lab.projects)append('li',project+' · To be documented',list);
-    
-    const resources=append('section','');resources.className='card';
-    append('h3','Project resources',resources);
-    append('p','GitHub · Pending a verified project link',resources);
-    append('p','Technical documentation · To be added',resources);
-    append('p',legacy?'Live demo · Existing browser demonstration below':'Live demo · Interactive 3D illustration on this page',resources);
+    append('p',expertise[lab.id]||lab.description);
+    if(lab.evidence){
+      const [title,project,key,caption]=lab.evidence;
+      const evidence=append('section','');evidence.className='card project-evidence';
+      const projectUrl=`https://github.com/YichenYYao/robotics-ai-project-showcase/tree/main/${project}`;
+      const heading=append('h3','',evidence),headingLink=append('a',`Demo · ${title}`,heading);headingLink.href=projectUrl;headingLink.target='_blank';headingLink.rel='noopener noreferrer';headingLink.className='project-heading-link';
+      const link=append('a','',evidence);link.href=projectUrl;link.target='_blank';link.rel='noopener noreferrer';link.className='evidence-image-link';link.setAttribute('aria-label',`Open ${title} project report and source on GitHub`);
+      const image=document.createElement('img');image.src=`./assets/project-evidence/${key}.png`;image.alt=caption;image.loading='lazy';link.append(image);
+      append('p',caption,evidence);
+      const source=append('a','Open project, results and code ↗',evidence);source.href=projectUrl;source.target='_blank';source.rel='noopener noreferrer';source.className='evidence-project-link';
+    }
+    const interaction=append('section','');interaction.className='card demo-interaction';
+    append('h3',legacy?'Try the interactive demo':'Interact with the 3D scene',interaction);
+    append('p',legacy?'Choose a demo tab below, then press its action button to switch states. The mini-demo illustrates the control or software concept; the project screenshot and report above show the actual run.':'The campus scene animates automatically. Use Pause scene / Resume scene below to stop or restart it.',interaction);
+    append('p','Move with WASD or the arrow keys; click the ground to travel. Drag to pan, right-drag to rotate, and use the zoom controls to change the view. Approach a station and press E (tap Explore on touch screens) to open its demo.',interaction);
     if(!legacy){
-      const toggle=append('button','',resources);
-      const status=append('p','',resources);status.setAttribute('role','status');
+      const toggle=append('button','',interaction);
+      const status=append('p','',interaction);status.setAttribute('role','status');
       const update=()=>{const stopped=paused.has(lab.id);toggle.textContent=stopped?'Resume scene':'Pause scene';status.textContent=stopped?'Scene paused.':'Scene running. Illustrative animation.';};
       toggle.onclick=()=>{if(paused.has(lab.id))paused.delete(lab.id);else paused.add(lab.id);update()};
       update();
     } else {
-      const demo=append('div','');
+      const demo=append('div','');demo.className='skills-demo-host';
       legacy.render(demo,lab.id);
     }
     container.replaceChildren(panel);
   }
   function buildPlot(plot, api) {
-    const {group,scene,box,ball,cyl,rod,arm,agv,dog,animated}=api;
+    const {group,scene,box,ball,cyl,rod,arm,agv,dog,animated,modelSlot}=api;
     const {lab,x,z,yaw}=plot;
     const g=group(scene,x,0,z);
     g.rotation.y=yaw;
     g.scale.setScalar(1.18);
+    // A compact evidence kiosk sits near the edge of each existing plot. It does not
+    // change the plot radius, spacing, or procedural exhibit footprints.
+    if(modelSlot){const kiosk=group(g,0,0,lab.radius-4.2);modelSlot('labEvidence'+lab.id[0].toUpperCase()+lab.id.slice(1),kiosk)}
     const color=lab.color, dark='#35444b', pale='#e1dbca', light='#89d9bb';
     const legacy=legacyIds.has(lab.id);
     const watch=fn=>{

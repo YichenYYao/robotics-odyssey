@@ -1,0 +1,16 @@
+{
+  "description": "Real project evidence images used in the Robotics & AI campus kiosks and interactive lab panels.",
+  "images": [
+    {"id":"gazebo","path":"gazebo.png","project":"02-ros2-gazebo/autonomous-navigation","source":"05-goal-result.webp"},
+    {"id":"mujoco","path":"mujoco.png","project":"01-mujoco/franka-panda-ik","source":"06-placement.webp"},
+    {"id":"isaac","path":"isaac.png","project":"03-isaac-sim-lab/parallel-quadruped-rl","source":"07-go2-seed507-native-kit-step-125.webp"},
+    {"id":"carla","path":"carla.png","project":"04-carla/lane-tracking","source":"01-frame-0008.webp"},
+    {"id":"matlab","path":"matlab.png","project":"05-matlab-control/pid-vs-lqr","source":"01-system-overview.webp"},
+    {"id":"vision","path":"vision.png","project":"06-computer-vision/yolo-bytetrack","source":"0220-tracked-frame.webp"},
+    {"id":"deep","path":"deep.png","project":"07-deep-learning-rl/ppo-cartpole","source":"04-trained-policy-midpoint.webp"},
+    {"id":"learning","path":"learning.png","project":"08-llm-lab/qwen-lora","source":"02-training-loss.webp"},
+    {"id":"agents","path":"agents.png","project":"09-ai-agents-rag/engineering-document-rag","source":"07-evaluation.webp"},
+    {"id":"vla","path":"vla.png","project":"10-robot-learning-vla/pusht-diffusion","source":"episode-3-frame-064.webp"},
+    {"id":"infra","path":"infra.png","project":"11-ai-infrastructure/llm-quantization","source":"02-tokens-per-second.webp"}
+  ]
+}
