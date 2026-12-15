@@ -747,6 +747,35 @@ function measure() {
       });
       curveTo(edge + sway * .63, previousY + length * .1,
         edge - sway * .28, sectionEnd - 47, edge, sectionEnd + 8);
+    } else if (sections[index].id === 'skills') {
+      // Pause beside the simulation and control skills with a small robot-at-a-console sketch.
+      const relatedSkill = document.querySelector('#skills .entry:nth-child(3)');
+      const relatedBox = relatedSkill.getBoundingClientRect();
+      const stopY = (top(relatedBox) + bottom(relatedBox)) / 2;
+      const artScale = compact ? .68 : Math.min(.9, Math.max(.62, (left - 24) / 76));
+      const artX = Math.max(8, left - 78 * artScale - 12);
+      const artY = stopY - 37 * artScale;
+      const sketch = [
+        'M 12 61 L 12 18 Q 12 14 16 14 L 56 14 Q 60 14 60 18 L 60 56',
+        'M 19 55 L 19 21 L 53 21 L 53 52 L 19 55',
+        'M 8 62 L 68 62 L 63 68 L 14 68 L 8 62',
+        'M 27 48 L 27 42 L 36 36 L 44 41 L 50 34',
+        'M 36 36 C 36 32 42 32 42 36 C 42 40 36 40 36 36',
+        'M 46 28 L 51 28 L 55 24 M 47 30 L 53 32',
+        'M 25 29 L 31 29 M 25 33 L 29 33',
+        'M 50 34 C 57 36 62 39 68 44'
+      ];
+      curveTo(edge - sway * .35, stopY - 50 * artScale,
+        artX + 78 * artScale + 12, artY + 5 * artScale,
+        artX + 68 * artScale, artY + 44 * artScale);
+      for (const stroke of sketch) {
+        commands.push(stroke.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, px, py) =>
+          point(artX + Number(px) * artScale, artY + Number(py) * artScale)));
+      }
+      markStop(stopY);
+      curveTo(artX + 78 * artScale + 15, stopY + 52 * artScale,
+        edge - sway * .5, sectionEnd - 35,
+        edge, sectionEnd + 8);
     } else {
       const inflection = sectionTop + length * (index % 2 === 0 ? .52 : .37);
       curveTo(edge + outward * sway, inflection - length * .17,
